@@ -362,7 +362,10 @@ impl ModelFile {
             let mut entry = zip
                 .by_index(i)
                 .map_err(|e| CoreError::Data(format!("{}: bad zip entry: {e}", path.display())))?;
-            let name = entry.name().to_string();
+            let name = entry
+                .name()
+                .map_err(|e| CoreError::Data(format!("{}: bad zip entry: {e}", path.display())))?
+                .into_owned();
             let mut buf = Vec::with_capacity(entry.size() as usize);
             entry
                 .read_to_end(&mut buf)
