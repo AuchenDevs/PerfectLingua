@@ -1,0 +1,23 @@
+language: en-US
+early_access: false
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+  path_instructions:
+    - path: "crates/lt/src/**"
+      instructions: "Focus on language-rule correctness, performance on the default path, and clear provenance. Do not accept hardcoded secrets or non-target language changes without justification."
+    - path: "data/**"
+      instructions: "Check license/provenance metadata and manifest hashes. Do not renumber rule IDs."
+    - path: ".github/**"
+      instructions: "Keep workflows least-privilege and avoid exposing secrets."
+chat:
+  auto_reply: true

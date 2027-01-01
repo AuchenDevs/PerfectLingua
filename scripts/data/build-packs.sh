@@ -32,7 +32,7 @@
 # (the demo build does, for build time). NL_LIGHT_MIN_FREQ sets the
 # speller frequency floor (default B).
 #
-# Used by the GitHub Pages demo (demo/scripts/build-packs.sh) and the release
+# Used by the release
 # data artifacts (scripts/release/build-data.sh), so both serve byte-identical
 # packs.
 set -euo pipefail

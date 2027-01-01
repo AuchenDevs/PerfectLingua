@@ -193,7 +193,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://auchendevs.github.io/PerfectLingua/"
+Homepage = "https://github.com/AuchenDevs/PerfectLingua"
 Repository = "https://github.com/AuchenDevs/PerfectLingua"
 
 [tool.setuptools]
@@ -293,7 +293,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://auchendevs.github.io/PerfectLingua/"
+Homepage = "https://github.com/AuchenDevs/PerfectLingua"
 Repository = "https://github.com/AuchenDevs/PerfectLingua"
 
 [tool.setuptools]

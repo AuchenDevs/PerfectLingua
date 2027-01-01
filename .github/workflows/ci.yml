@@ -10,6 +10,7 @@ env:
 
 jobs:
   test:
+    name: build-and-test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,3 +32,13 @@ jobs:
         run: |
           cargo test -p lt-data --lib manifest_verifies_against_vendored_data -q
           cargo test -p lt-http --lib languages_endpoint -q
+
+      - name: Build release server
+        run: cargo build --release -p lt-cli
+
+      - name: Upload server binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: perfectlingua-server-linux-x86_64
+          path: target/release/lt-cli
+          if-no-files-found: error

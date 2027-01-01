@@ -78,7 +78,7 @@ PY
     "type": "git",
     "url": "git+https://github.com/AuchenDevs/PerfectLingua.git"
   },
-  "homepage": "https://auchendevs.github.io/PerfectLingua/",
+  "homepage": "https://github.com/AuchenDevs/PerfectLingua",
   "keywords": [
     "proofreading",
     "grammar",

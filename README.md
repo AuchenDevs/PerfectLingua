@@ -36,7 +36,7 @@ LingoTweaker already gives a fast Rust engine and strong LanguageTool compatibil
 - **Better Australian English** — `en_AU.dict` / `MORFOLOGIK_RULE_EN_AU`, Australian spellings, decimal time, single quotes, and a local accepted-word list.
 - **Central Catalan accuracy** — updated Catalan dictionaries (3.4), 30 targeted calque rules, and `EVITA_PRONOMS_VALENCIANS` enabled for `ca-ES` only.
 - **Fast by default** — picky rules are pre-gated by tier and do not tax the default checking path.
-- **Portable** — Rust library, CLI, HTTP server, Node.js/Python bindings, and WebAssembly packages.
+- **Portable** — Rust library, CLI, HTTP server, and Node.js/Python bindings.
 
 ## Highlights
 
@@ -48,34 +48,34 @@ LingoTweaker already gives a fast Rust engine and strong LanguageTool compatibil
 
 ## Precision benchmarks
 
-Measured on the same rule corpora and host as the earlier LingoTweaker benchmark. **Higher is better** for detection; **zero** is best for false positives.
+**Corpora:** Spanish proofreading (1,059 docs), en-AU audit (153 docs), and the PerfectLingua audit regression corpus (594 rows, including clean controls). Higher detection is better; lower false positives is better.
 
-| Corpus / metric | LanguageTool 6.8 | LingoTweaker | PerfectLingua |
+| Corpus / metric | LanguageTool 6.8 | Original LingoTweaker 0.2.8 | PerfectLingua |
 |---|---:|---:|---:|
-| Spanish proofreading — deliberate mistakes caught (of 390) | 195 (50.0%) | 369 (94.6%) | **369 (94.6%)** |
-| Spanish proofreading — clean + regional false positives | 0 / 669 | 0 / 669 | **0 / 669** |
-| en-AU probes — US forms flagged with AU spelling | 28 / 33 | 28 / 33 | **31 / 33** |
-| en-AU probes — misspellings flagged | 47 / 47 | 47 / 47 | **47 / 47** |
-| Audit regression corpus — expected outcomes (594 rows) | — | — | **594 / 594** |
+| Spanish proofreading — deliberate mistakes caught (of 390) | 195 (50.0%) | 236 (60.5%) | **369 (94.6%)** |
+| Spanish proofreading — clean + regional false positives (of 669) | 0 | 0 | **0** |
+| en-AU audit — US forms flagged with AU spelling (of 33) | 28 | 0 (uses US speller) | **31** |
+| en-AU audit — misspellings flagged (of 47) | 47 | 47 | **47** |
+| en-AU audit — clean controls flagged (of 71) | 3 | 55 | **1** (shared `cafe` rule) |
+| New audit regression corpus — expected outcomes (594 rows) | — | — | **594 / 594** |
 
-The audit corpus covers 270 Spanish, 164 Catalan, and 160 en-AU rows (including clean controls), plus 561 isolated rule-example checks — all passing. Clean/correct controls produce no new-rule matches.
+PerfectLingua keeps the upstream engine's core strength while adding targeted Spanish/Catalan/en-AU rules and guardrails. The audit corpus covers 270 Spanish, 164 Catalan, and 160 en-AU rows plus 561 isolated rule examples — all passing.
 
 ## Performance benchmarks
 
-**Hardware:** 4 vCPU ARM Neoverse-N1 (aarch64), 24 GB RAM. Local loopback server, 2 worker threads, 4 concurrent clients, 3-second closed-loop runs, 3-run medians, 0 errors.
+**Hardware:** 4 vCPU ARM Neoverse-N1 (aarch64), 24 GB RAM. Local loopback server, 2 worker threads, 4 concurrent clients, 3-second closed-loop runs, 3-run medians, 0 errors. LanguageTool 6.8 figures come from the same-host 26-scenario benchmark; original LingoTweaker and PerfectLingua were measured with the same script.
 
-| Workload / metric | LanguageTool 6.8 | LingoTweaker | PerfectLingua |
+| Workload / metric | LanguageTool 6.8 | Original LingoTweaker 0.2.8 | PerfectLingua |
 |---|---:|---:|---:|
-| `es_short` — req/s · p95 latency | 64.0 · 86.6 ms | 1,172 · 5.33 ms | **1,194 · 5.28 ms** |
-| `ca_short` — req/s · p95 latency | 53.8 · 92.5 ms | 471 · 12.66 ms | **466 · 12.85 ms** |
-| `en_short` — req/s · p95 latency | 64.2 · 92.5 ms | 996 · 5.54 ms | **996 · 5.80 ms** |
-| `mixed_short` — req/s · p95 latency | 76.4 · 100.0 ms | 775 · 8.90 ms | **765 · 8.78 ms** |
-| CPU per mixed request | 30.7 ms | 2.56 ms | **2.58 ms** |
-| Peak RSS (all languages warm) | 1,179 MB | 627 MB | **623 MB** |
-| Idle RSS | 317 MB | 14.2 MB | **14.1 MB** |
+| `es_short` — req/s · p95 latency | 64.0 · 86.6 ms | 174.3 · 40.7 ms | **1,194 · 5.28 ms** |
+| `ca_short` — req/s · p95 latency | 53.8 · 92.5 ms | 202.3 · 29.7 ms | **466 · 12.85 ms** |
+| `en_short` — req/s · p95 latency | 64.2 · 92.5 ms | 528.3 · 10.1 ms | **996 · 5.80 ms** |
+| `mixed_short` — req/s · p95 latency | 76.4 · 100.0 ms | 223.6 · 32.2 ms | **765 · 8.78 ms** |
+| CPU per mixed request | 30.7 ms | 8.86 ms | **2.58 ms** |
+| Idle RSS / warmed RSS / peak RSS | 317 / 745 / 1,179 MB | 9.8 / 837 / 863 MB | **14.1 / 552 / 623 MB** |
 
 > [!NOTE]
-> LanguageTool 6.8 figures come from the same-host 26-scenario server benchmark; LingoTweaker and PerfectLingua were re-measured with the same script (3-run medians, 0 errors). PerfectLingua stays within noise of the optimized LingoTweaker engine while adding the audit rules and dictionary updates. Full 2,000-line CLI sweeps show default-path latency within ±1.7% and RSS within ±5 MB.
+> Original LingoTweaker is the upstream 0.2.8 baseline. PerfectLingua is the rebranded branch with the performance optimizations and precision overlays. Full 2,000-line CLI sweeps show default-path latency within ±1.7% and RSS within ±5 MB versus the pre-audit optimized build.
 
 ## Quick start
 
@@ -135,7 +135,7 @@ Some upstream-language unit tests require dictionaries not vendored in this thre
 | `crates/lt-pattern` / `lt-disambig` | XML rule and disambiguation engines |
 | `crates/lt-tagger` / `lt-spell` | Morphological tagging and spelling |
 | `crates/lt-data` | Vendored-data packing and discovery |
-| `crates/lt-wasm` / `lt-py` / `lt-node` | Bindings and packaging |
+| `crates/lt-py` / `lt-node` | Python and Node.js bindings |
 | `crates/perfectlingua` | Publishable Rust facade (`use lt::Engine`) |
 | `data/` | Vendored rules, dictionaries, models, manifest |
 | `scripts/` | CI, parity, data sync, release tooling |
