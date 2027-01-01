@@ -1836,8 +1836,8 @@
     },
     {
       "path": "es/rules/local-audit.xml",
-      "sha256": "6602a92c6cadcd714548c7c9a381417e9dd007c02ba7c9d783709ef2f9888237",
-      "size": 43216,
+      "sha256": "777968010734e41312410820f29af07b71bf8efcbb594e591e15e42871887d61",
+      "size": 45236,
       "source": {
         "kind": "hand-authored",
         "license": "LGPL-2.1-or-later",

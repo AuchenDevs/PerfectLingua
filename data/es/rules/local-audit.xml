@@ -371,6 +371,15 @@
       <example>Los españoles llegaron ayer.</example>
       <example>Las catalanas ganaron el torneo.</example>
     </rule>
+    <!-- Added proofreading: lowercase Spanish given names -->
+    <rule id="ES_NOMBRE_PROPIO_MINUSCULA" name="nombre propio en minúscula">
+      <pattern><marker><token case_sensitive="yes" regexp="yes">juan|josé|maría|luis|pedro|miguel|javier|antonio|manuel|francisco|david|daniel|pablo|alberto|alejandro|fernando|sergio|andrés|diego|adrián|álvaro|raúl|roberto|ricardo|eduardo|jorge|ramón|hugo|sebastián|nicolás|santiago|ana|marta|elena|laura|sofía|paula|carmen|beatriz|patricia|cristina|silvia|natalia|irene|raquel|nuria|noelia|miriam|esther|sandra|sonia|susana|teresa|isabel|andrea|valeria|claudia|julia|agustín|gabriel|gabriela|tomás|daniela|alejandra|mónica|lorena|rubén|óscar|iván|enrique|ignacio|jaime|joaquín|agustina|emilio|esteban|felipe|guillermo|lorenzo|mario|vicente</token></marker></pattern>
+      <message>Los nombres propios se escriben con mayúscula inicial. <suggestion><match no="1" case_conversion="startupper"/></suggestion></message>
+      <example correction="Juan">María y <marker>juan</marker> fueron a comprar margaritas el sábado.</example>
+      <example correction="José">Ayer vino <marker>josé</marker> con su hermana.</example>
+      <example>María y Juan fueron a comprar margaritas el sábado.</example>
+      <example>La clara del huevo y los marcos de las puertas.</example>
+    </rule>
   </category>
   <category id="DIACRITICS" name="DIACRITICS">
     <!-- P1 fp=low perf=trigger-indexed cheap picky_only=no -->
@@ -532,6 +541,15 @@
       <example correction="Sin embargo,"><marker>Sin embargo</marker> el plan funcionó.</example>
       <example>Sin embargo, no vino nadie.</example>
       <example>No vino; sin embargo, el plan funcionó.</example>
+    </rule>
+    <!-- Added proofreading: sentence without final punctuation -->
+    <rule id="ES_PUNTO_FINAL" name="falta de punto final">
+      <pattern><marker><token postag="SENT_END" regexp="yes">[A-Za-zÀ-ÿ0-9].*</token></marker></pattern>
+      <message>Probablemente falta el punto final. <suggestion><match no="1"/>.</suggestion></message>
+      <example correction="sábado.">María y Juan fueron a comprar margaritas el <marker>sábado</marker></example>
+      <example correction="casa.">El niño está en <marker>casa</marker></example>
+      <example>María y Juan fueron a comprar margaritas el sábado.</example>
+      <example>¿Vienes mañana?</example>
     </rule>
   </category>
 </rules>
