@@ -48,7 +48,7 @@ sha2 = "0.10"
 serde_json = "1"
 thiserror = "2"
 quick-xml = "0.37"
-zip = { version = "2.4", default-features = false, features = ["deflate"] }
+zip = { version = "9.0", default-features = false, features = ["deflate"] }
 regex = "1"
 fancy-regex = "0.14"
 aho-corasick = "1"
