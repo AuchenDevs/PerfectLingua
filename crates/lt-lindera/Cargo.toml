@@ -10,5 +10,5 @@ readme.workspace = true
 # `lindera-dictionary` is replaced by the patched copy in `vendor/` through the
 # workspace `[patch.crates-io]` entry, so dictionary reads go through
 # `lt_data::fs` and work from an in-memory data pack.
-lindera = { version = "6.0.0", default-features = false }
+lindera = { version = "7.5.0", default-features = false }
 lt-data = { workspace = true }

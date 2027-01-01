@@ -10,7 +10,7 @@ readme.workspace = true
 lt-core = { workspace = true }
 lt-data = { workspace = true }
 regex = { workspace = true }
-fancy-regex = "0.14"
+fancy-regex = "0.22"
 quick-xml = { workspace = true }
 # NOTE: no dev-dependency on `lt-tagger` here. `lt-tagger` depends on
 # `lt-tokenize`, so a dev-dependency back-edge makes both crates
