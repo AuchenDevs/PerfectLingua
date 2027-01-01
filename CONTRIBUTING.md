@@ -5,7 +5,7 @@ Thanks for helping improve PerfectLingua! Bug reports, precision improvements, a
 ## Local setup
 
 ```sh
-git clone https://github.com/<your-user>/PerfectLingua.git
+git clone https://github.com/AuchenDevs/PerfectLingua.git
 cd PerfectLingua
 cp .env.example .env
 set -a; . ./.env; set +a

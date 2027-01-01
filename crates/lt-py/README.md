@@ -31,7 +31,7 @@ Each `perfectlingua-data-<lang>` package exposes its directory as
 `perfectlingua_data_<lang>.data_dir()` if you prefer to pass it explicitly
 (`lt_py.Engine(..., data_dir=data_dir())`) or to set `LT_DATA_DIR` (which also
 accepts a single `.pack`/`.pack.gz` file). Per-language packs and archives are
-attached to each [GitHub Release](https://github.com/OWNER/PerfectLingua/releases)
+attached to each [GitHub Release](https://github.com/AuchenDevs/PerfectLingua/releases)
 as well. See the repository README and `data/README.md` for how the data tree is
 produced.
 

@@ -144,7 +144,7 @@ const CHINESE = {
 // Sprache" variant last within the German group); the three separate
 // Norwegian-area packs sit together in label order ("Nordum" < "Norsk
 // bokmål" < "Norsk nynorsk"). The default selection does NOT depend on this
-// order: DEFAULT_LANGUAGE (English US) below decides what the picker shows
+// order: DEFAULT_LANGUAGE (English AU) below decides what the picker shows
 // first.
 export const LANGUAGES = [
   { code: "ca-ES", pack: "ca", label: "Català", ...CATALAN },

@@ -22,5 +22,5 @@ lockup `logo-wordmark.png`. It needs Inkscape and ImageMagick; the generated
 files are committed, so the Pages build does not depend on them.
 
 The README references `logo-wordmark.png` through its absolute GitHub Pages
-URL (`https://OWNER.github.io/PerfectLingua/logo-wordmark.png`) because
+URL (`https://auchendevs.github.io/PerfectLingua/logo-wordmark.png`) because
 relative image paths break when the README is rendered on PyPI.

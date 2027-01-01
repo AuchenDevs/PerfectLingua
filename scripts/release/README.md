@@ -118,7 +118,7 @@ Secrets used by the workflow (set in the GitHub repo):
 
 npm publishes through **trusted publishing (OIDC)**, so no npm secret is
 stored. Configure it once per package on npmjs.com (Settings -> Trusted
-Publisher: organization/user `OWNER`, repository `PerfectLingua`,
+Publisher: organization/user `AuchenDevs`, repository `PerfectLingua`,
 workflow `release.yml`) — that includes every per-language name
 (`perfectlingua-data-da`, …, and `perfectlingua-data-nl-light` alongside
 `perfectlingua-data-nl`) before its first publish. The publish jobs set

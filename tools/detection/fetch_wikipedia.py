@@ -85,7 +85,7 @@ DEFAULT_TRAINING_COUNT = 4000
 # way to get in touch. An anonymous or generic agent is a fair-use problem, not a
 # technical one.
 USER_AGENT = (
-    "PerfectLingua detection fixtures (https://github.com/OWNER/PerfectLingua); "
+    "PerfectLingua detection fixtures (https://github.com/AuchenDevs/PerfectLingua); "
     "MediaWiki extracts for crates/lt-core/tests/fixtures/detection_corpus.json"
 )
 

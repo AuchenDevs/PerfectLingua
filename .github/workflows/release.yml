@@ -10,7 +10,7 @@ name: Release
 # `perfectlingua` wheel). npm uses trusted publishing (OIDC) for
 # `perfectlingua`, `perfectlingua-wasm`, `perfectlingua-data` and every
 # `perfectlingua-data-<lang>` data package (configured on npmjs.com: owner
-# `OWNER`, repo `PerfectLingua`, workflow `release.yml`),
+# `AuchenDevs`, repo `PerfectLingua`, workflow `release.yml`),
 # which only needs `id-token: write`. The `data` job uses the workflow token
 # with `contents: write` to attach assets to the GitHub Release.
 #

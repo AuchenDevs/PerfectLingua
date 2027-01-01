@@ -193,8 +193,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://OWNER.github.io/PerfectLingua/"
-Repository = "https://github.com/OWNER/PerfectLingua"
+Homepage = "https://auchendevs.github.io/PerfectLingua/"
+Repository = "https://github.com/AuchenDevs/PerfectLingua"
 
 [tool.setuptools]
 include-package-data = true
@@ -293,8 +293,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://OWNER.github.io/PerfectLingua/"
-Repository = "https://github.com/OWNER/PerfectLingua"
+Homepage = "https://auchendevs.github.io/PerfectLingua/"
+Repository = "https://github.com/AuchenDevs/PerfectLingua"
 
 [tool.setuptools]
 include-package-data = true

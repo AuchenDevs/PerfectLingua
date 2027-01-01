@@ -1,5 +1,8 @@
 # PerfectLingua
 
+[![CI](https://github.com/AuchenDevs/PerfectLingua/actions/workflows/ci.yml/badge.svg)](https://github.com/AuchenDevs/PerfectLingua/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-LGPL--2.1--or--later-blue.svg)](LICENSE)
+
 > [!IMPORTANT]
 > **PerfectLingua is an independent fork of [LingoTweaker](https://github.com/fiduswriter/LingoTweaker)**, which is itself a Rust port of [LanguageTool](https://languagetool.org).
 > PerfectLingua is not affiliated with or endorsed by LanguageTool. Upstream licenses and attribution are kept.
@@ -79,7 +82,7 @@ The audit corpus covers 270 Spanish, 164 Catalan, and 160 en-AU rows (including 
 Requirements: Rust **1.89+** (stable toolchain), `git`. Run from the repository root.
 
 ```sh
-git clone https://github.com/<your-user>/PerfectLingua.git
+git clone https://github.com/AuchenDevs/PerfectLingua.git
 cd PerfectLingua
 
 cp .env.example .env

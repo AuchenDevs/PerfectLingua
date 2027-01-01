@@ -25,7 +25,7 @@ for (const match of engine.check("I can heard you.").matches) {
 `LT_DATA_DIR` accepts a data directory or a single `.pack`/`.pack.gz` file, so
 `packPath("en")` can also be exported before constructing the engine.
 Per-language packs and extractable native archives are attached to each
-[GitHub Release](https://github.com/OWNER/PerfectLingua/releases) too. See
+[GitHub Release](https://github.com/AuchenDevs/PerfectLingua/releases) too. See
 the repository README for how the data tree is produced.
 
 PerfectLingua is an independent project and includes a port of the legacy

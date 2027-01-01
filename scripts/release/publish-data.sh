@@ -2,9 +2,9 @@
 # Build the release data artifacts and attach them to the GitHub Release for a
 # tag. Release assets are the versioned source for runtime data:
 #
-#   https://github.com/OWNER/PerfectLingua/releases/download/v<ver>/packs/<lang>.pack.gz
-#   https://github.com/OWNER/PerfectLingua/releases/download/v<ver>/data/<lang>.tar.gz
-#   https://github.com/OWNER/PerfectLingua/releases/download/v<ver>/manifest.json
+#   https://github.com/AuchenDevs/PerfectLingua/releases/download/v<ver>/packs/<lang>.pack.gz
+#   https://github.com/AuchenDevs/PerfectLingua/releases/download/v<ver>/data/<lang>.tar.gz
+#   https://github.com/AuchenDevs/PerfectLingua/releases/download/v<ver>/manifest.json
 #
 # Native consumers extract one or more `data/<lang>.tar.gz` into a directory and
 # point LT_DATA_DIR at it; wasm consumers fetch `packs/<lang>.pack.gz` and pass

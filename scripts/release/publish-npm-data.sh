@@ -76,9 +76,9 @@ PY
   "license": "LGPL-2.1-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/PerfectLingua.git"
+    "url": "git+https://github.com/AuchenDevs/PerfectLingua.git"
   },
-  "homepage": "https://OWNER.github.io/PerfectLingua/",
+  "homepage": "https://auchendevs.github.io/PerfectLingua/",
   "keywords": [
     "proofreading",
     "grammar",
