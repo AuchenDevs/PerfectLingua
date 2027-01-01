@@ -1,0 +1,4 @@
+# Local Catalan accepted words (PerfectLingua audit overlay): lexical calques
+# handled at level=picky by CA_ENTREGABLE_LLIURABLE instead of as spelling errors.
+entregable
+entregables

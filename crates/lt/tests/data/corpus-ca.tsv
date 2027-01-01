@@ -1,0 +1,165 @@
+lang	rule_id	kind	text	expected	note
+ca-ES	CA_ES_SIN_EMBARGO	incorrect	Volia venir; sin embargo, no va poder.	tanmateix	perf=A-literal-trigger:sin picky=no
+ca-ES	CA_ES_SIN_EMBARGO	incorrect	Sin embargo, el resultat és bo.	Tanmateix	perf=A-literal-trigger:sin picky=no
+ca-ES	CA_ES_SIN_EMBARGO	correct	Volia venir; tanmateix, no va poder.	OK	perf=A-literal-trigger:sin picky=no
+ca-ES	CA_ES_SIN_EMBARGO	correct	No obstant això, el resultat és bo.	OK	perf=A-literal-trigger:sin picky=no
+ca-ES	CA_ES_DESDE_LUEGO	incorrect	Desde luego, tens raó.	Sens dubte	perf=A-literal-trigger:desde picky=no
+ca-ES	CA_ES_DESDE_LUEGO	incorrect	És, desde luego, la millor opció.	sens dubte	perf=A-literal-trigger:desde picky=no
+ca-ES	CA_ES_DESDE_LUEGO	correct	Sens dubte, tens raó.	OK	perf=A-literal-trigger:desde picky=no
+ca-ES	CA_ES_DESDE_LUEGO	correct	És clar que tens raó.	OK	perf=A-literal-trigger:desde picky=no
+ca-ES	CA_ES_DE_HECHO	incorrect	De hecho, ja ho sabíem.	De fet	perf=A-literal-trigger:hecho picky=no
+ca-ES	CA_ES_DE_HECHO	incorrect	No és nou; de hecho, és antic.	de fet	perf=A-literal-trigger:hecho picky=no
+ca-ES	CA_ES_DE_HECHO	correct	De fet, ja ho sabíem.	OK	perf=A-literal-trigger:hecho picky=no
+ca-ES	CA_ES_DE_HECHO	correct	No és nou; de fet, és antic.	OK	perf=A-literal-trigger:hecho picky=no
+ca-ES	CA_ES_POR_CIERTO	incorrect	Por cierto, demà no vinc.	Per cert	perf=A-literal-trigger:cierto picky=no
+ca-ES	CA_ES_POR_CIERTO	incorrect	I, por cierto, gràcies.	per cert	perf=A-literal-trigger:cierto picky=no
+ca-ES	CA_ES_POR_CIERTO	correct	Per cert, demà no vinc.	OK	perf=A-literal-trigger:cierto picky=no
+ca-ES	CA_ES_POR_CIERTO	correct	I, per cert, gràcies.	OK	perf=A-literal-trigger:cierto picky=no
+ca-ES	CA_ES_TAL_VEZ	incorrect	Tal vez vindrà demà.	Potser	perf=A-literal-trigger:tal|a picky=no
+ca-ES	CA_ES_TAL_VEZ	incorrect	A lo mejor vindrà demà.	Potser	perf=A-literal-trigger:tal|a picky=no
+ca-ES	CA_ES_TAL_VEZ	correct	Potser vindrà demà.	OK	perf=A-literal-trigger:tal|a picky=no
+ca-ES	CA_ES_TAL_VEZ	correct	Tal vegada vindrà demà.	OK	perf=A-literal-trigger:tal|a picky=no
+ca-ES	CA_ES_LO_MISMO_CUAL	incorrect	Vull lo mismo que tu.	el mateix	perf=A-literal-trigger:lo picky=no
+ca-ES	CA_ES_LO_MISMO_CUAL	incorrect	No va venir, lo cual em va sorprendre.	la qual cosa	perf=A-literal-trigger:lo picky=no
+ca-ES	CA_ES_LO_MISMO_CUAL	correct	Vull el mateix que tu.	OK	perf=A-literal-trigger:lo picky=no
+ca-ES	CA_ES_LO_MISMO_CUAL	correct	No va venir, la qual cosa em va sorprendre.	OK	perf=A-literal-trigger:lo picky=no
+ca-ES	CA_ES_CUYO	incorrect	L'autor cuyo llibre llegeixo és català.	del qual	perf=A-literal-trigger:cuyo|cuya|cuyos|cuyas picky=no
+ca-ES	CA_ES_CUYO	incorrect	La casa cuya porta és blava és meva.	de la qual	perf=A-literal-trigger:cuyo|cuya|cuyos|cuyas picky=no
+ca-ES	CA_ES_CUYO	correct	L'autor del qual llegeixo el llibre és català.	OK	perf=A-literal-trigger:cuyo|cuya|cuyos|cuyas picky=no
+ca-ES	CA_ES_CUYO	correct	La casa la porta de la qual és blava és meva.	OK	perf=A-literal-trigger:cuyo|cuya|cuyos|cuyas picky=no
+ca-ES	CA_ES_EN_CUANTO_A	incorrect	En cuanto a la feina, tot va bé.	Quant a	perf=A-literal-trigger:cuanto picky=no
+ca-ES	CA_ES_EN_CUANTO_A	incorrect	Parlem en cuanto a això.	quant a	perf=A-literal-trigger:cuanto picky=no
+ca-ES	CA_ES_EN_CUANTO_A	correct	Quant a la feina, tot va bé.	OK	perf=A-literal-trigger:cuanto picky=no
+ca-ES	CA_ES_EN_CUANTO_A	correct	Pel que fa a això, en parlem demà.	OK	perf=A-literal-trigger:cuanto picky=no
+ca-ES	CA_ES_DE_ACUERDO_CON	incorrect	Actua de acuerdo con la norma.	d'acord amb	perf=A-literal-trigger:acuerdo picky=no
+ca-ES	CA_ES_DE_ACUERDO_CON	incorrect	De acuerdo con l'informe, cal canviar-ho.	D'acord amb	perf=A-literal-trigger:acuerdo picky=no
+ca-ES	CA_ES_DE_ACUERDO_CON	correct	Actua d'acord amb la norma.	OK	perf=A-literal-trigger:acuerdo picky=no
+ca-ES	CA_ES_DE_ACUERDO_CON	correct	D'acord amb l'informe, cal canviar-ho.	OK	perf=A-literal-trigger:acuerdo picky=no
+ca-ES	CA_ES_A_FIN_DE	incorrect	Ho dic a fin de que ho sàpigues.	a fi que	perf=A-literal-trigger:fin picky=no
+ca-ES	CA_ES_A_FIN_DE	incorrect	Ho fa a fin de guanyar temps.	a fi de	perf=A-literal-trigger:fin picky=no
+ca-ES	CA_ES_A_FIN_DE	correct	Ho dic a fi que ho sàpigues.	OK	perf=A-literal-trigger:fin picky=no
+ca-ES	CA_ES_A_FIN_DE	correct	Ho fa a fi de guanyar temps.	OK	perf=A-literal-trigger:fin picky=no
+ca-ES	CA_ES_CON_EL_OBJETIVO_DE	incorrect	Ho fem con el objetivo de millorar.	amb l'objectiu de	perf=A-literal-trigger:objetivo picky=no
+ca-ES	CA_ES_CON_EL_OBJETIVO_DE	incorrect	Con el objetivo de ajudar, hi anem.	Amb l'objectiu de	perf=A-literal-trigger:objetivo picky=no
+ca-ES	CA_ES_CON_EL_OBJETIVO_DE	correct	Ho fem amb l'objectiu de millorar.	OK	perf=A-literal-trigger:objetivo picky=no
+ca-ES	CA_ES_CON_EL_OBJETIVO_DE	correct	Amb l'objectiu d'ajudar, hi anem.	OK	perf=A-literal-trigger:objetivo picky=no
+ca-ES	CA_ES_EN_PRIMER_LUGAR	incorrect	En primer lugar, gràcies.	En primer lloc	perf=A-literal-trigger:lugar picky=no
+ca-ES	CA_ES_EN_PRIMER_LUGAR	incorrect	Cal, en primer lugar, escoltar.	en primer lloc	perf=A-literal-trigger:lugar picky=no
+ca-ES	CA_ES_EN_PRIMER_LUGAR	correct	En primer lloc, gràcies.	OK	perf=A-literal-trigger:lugar picky=no
+ca-ES	CA_ES_EN_PRIMER_LUGAR	correct	Cal, en primer lloc, escoltar.	OK	perf=A-literal-trigger:lugar picky=no
+ca-ES	CA_ES_A_CONTINUACION	incorrect	A continuación, parlarem del pressupost.	A continuació	perf=A-literal-trigger:continuación picky=no
+ca-ES	CA_ES_A_CONTINUACION	incorrect	I, a continuación, votarem.	a continuació	perf=A-literal-trigger:continuación picky=no
+ca-ES	CA_ES_A_CONTINUACION	correct	A continuació, parlarem del pressupost.	OK	perf=A-literal-trigger:continuación picky=no
+ca-ES	CA_ES_A_CONTINUACION	correct	Tot seguit, votarem.	OK	perf=A-literal-trigger:continuación picky=no
+ca-ES	CA_ES_DE_REPENTE	incorrect	De repente, va ploure.	De sobte	perf=A-literal-trigger:repente picky=no
+ca-ES	CA_ES_DE_REPENTE	incorrect	Va arribar de repente.	de sobte	perf=A-literal-trigger:repente picky=no
+ca-ES	CA_ES_DE_REPENTE	correct	De sobte, va ploure.	OK	perf=A-literal-trigger:repente picky=no
+ca-ES	CA_ES_DE_REPENTE	correct	Va arribar de cop.	OK	perf=A-literal-trigger:repente picky=no
+ca-ES	CA_ES_MIENTRAS_TANTO	incorrect	Mientras tanto, espera aquí.	Mentrestant	perf=A-literal-trigger:mientras picky=no
+ca-ES	CA_ES_MIENTRAS_TANTO	incorrect	Tu cuina; mientras tanto, jo paro taula.	mentrestant	perf=A-literal-trigger:mientras picky=no
+ca-ES	CA_ES_MIENTRAS_TANTO	correct	Mentrestant, espera aquí.	OK	perf=A-literal-trigger:mientras picky=no
+ca-ES	CA_ES_MIENTRAS_TANTO	correct	Mentre tant, jo paro taula.	OK	perf=A-literal-trigger:mientras picky=no
+ca-ES	CA_ES_TEMPORALS	incorrect	Espera hasta que torni.	fins que	perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky=no
+ca-ES	CA_ES_TEMPORALS	incorrect	Vine antes de que tanquin.	abans que	perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky=no
+ca-ES	CA_ES_TEMPORALS	incorrect	Va marxar después de que arribessis.	després que	perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky=no
+ca-ES	CA_ES_TEMPORALS	incorrect	Desde que viu aquí, està content.	Des que	perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky=no
+ca-ES	CA_ES_TEMPORALS	incorrect	En caso de que plogui, no hi anirem.	En cas que	perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky=no
+ca-ES	CA_ES_TEMPORALS	incorrect	Cada vez que ve, riu.	Cada vegada que	perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky=no
+ca-ES	CA_ES_TEMPORALS	correct	Espera fins que torni.	OK	perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky=no
+ca-ES	CA_ES_TEMPORALS	correct	Cada vegada que ve, riu.	OK	perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky=no
+ca-ES	CA_ES_CAUSALS_DEQUEISME	incorrect	Ho va aconseguir gracias a que va estudiar.	gràcies al fet que	perf=A-literal-trigger:gracias|causa|culpa|vista|pesar picky=no
+ca-ES	CA_ES_CAUSALS_DEQUEISME	incorrect	Va fallar a causa de que no hi havia xarxa.	a causa del fet que	perf=A-literal-trigger:gracias|causa|culpa|vista|pesar picky=no
+ca-ES	CA_ES_CAUSALS_DEQUEISME	incorrect	No va venir por culpa de que va perdre el tren.	per culpa del fet que	perf=A-literal-trigger:gracias|causa|culpa|vista|pesar picky=no
+ca-ES	CA_ES_CAUSALS_DEQUEISME	incorrect	En vista de que no hi ha acord, ajornem-ho.	Atès que	perf=A-literal-trigger:gracias|causa|culpa|vista|pesar picky=no
+ca-ES	CA_ES_CAUSALS_DEQUEISME	incorrect	Va venir a pesar de que plovia.	malgrat que	perf=A-literal-trigger:gracias|causa|culpa|vista|pesar picky=no
+ca-ES	CA_ES_CAUSALS_DEQUEISME	correct	Ho va aconseguir gràcies al fet que va estudiar.	OK	perf=A-literal-trigger:gracias|causa|culpa|vista|pesar picky=no
+ca-ES	CA_ES_CAUSALS_DEQUEISME	correct	Va venir malgrat que plovia.	OK	perf=A-literal-trigger:gracias|causa|culpa|vista|pesar picky=no
+ca-ES	CA_ES_EN_CAMBIO_NO_OBSTANTE	incorrect	Jo vinc; en cambio, ell no.	en canvi	perf=A-literal-trigger:cambio|obstante picky=no
+ca-ES	CA_ES_EN_CAMBIO_NO_OBSTANTE	incorrect	No obstante, ho provarem.	No obstant això	perf=A-literal-trigger:cambio|obstante picky=no
+ca-ES	CA_ES_EN_CAMBIO_NO_OBSTANTE	correct	Jo vinc; en canvi, ell no.	OK	perf=A-literal-trigger:cambio|obstante picky=no
+ca-ES	CA_ES_EN_CAMBIO_NO_OBSTANTE	correct	Tanmateix, ho provarem.	OK	perf=A-literal-trigger:cambio|obstante picky=no
+ca-ES	CA_ES_POR_LO_TANTO_ESO	incorrect	Plou; por lo tanto, no sortim.	per tant	perf=A-literal-trigger:tanto|eso picky=no
+ca-ES	CA_ES_POR_LO_TANTO_ESO	incorrect	Plou; por eso no sortim.	per això	perf=A-literal-trigger:tanto|eso picky=no
+ca-ES	CA_ES_POR_LO_TANTO_ESO	correct	Plou; per tant, no sortim.	OK	perf=A-literal-trigger:tanto|eso picky=no
+ca-ES	CA_ES_POR_LO_TANTO_ESO	correct	Plou; per això no sortim.	OK	perf=A-literal-trigger:tanto|eso picky=no
+ca-ES	CA_ES_OJALA_QUIZAS	incorrect	Ojalá vingui demà.	Tant de bo	perf=A-literal-trigger:ojalá|quizás|quizá picky=no
+ca-ES	CA_ES_OJALA_QUIZAS	incorrect	Quizás vindrà demà.	Potser	perf=A-literal-trigger:ojalá|quizás|quizá picky=no
+ca-ES	CA_ES_OJALA_QUIZAS	correct	Tant de bo vingui demà.	OK	perf=A-literal-trigger:ojalá|quizás|quizá picky=no
+ca-ES	CA_ES_OJALA_QUIZAS	correct	Potser vindrà demà.	OK	perf=A-literal-trigger:ojalá|quizás|quizá picky=no
+ca-ES	CA_ES_INTERROGATIUS	incorrect	¿Cuál vols?	Quin	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	incorrect	¿Quién ha vingut?	Qui	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	incorrect	¿Cuánto costa?	Quant	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	incorrect	¿Dónde vius?	On	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	incorrect	¿Cuándo vens?	Quan	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	incorrect	¿Cómo estàs?	Com	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	incorrect	No vinc porque plou.	perquè	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	incorrect	¿Para qué serveix?	Per a què	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	correct	Quin vols?	OK	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_INTERROGATIUS	correct	Per a què serveix?	OK	perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	No ha vingut nadie.	ningú	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	Ha vingut alguien.	algú	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	Vé siempre tard.	sempre	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	No vé nunca.	mai	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	Jo también vinc.	també	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	Jo tampoco vinc.	tampoc	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	Además, és car.	A més	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	Incluso ell ho sap.	Fins i tot	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	Vinc aunque plogui.	encara que	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	incorrect	Según l'informe, cal canviar-ho.	Segons	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	correct	No ha vingut ningú.	OK	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_ES_LEXIC_BASIC	correct	Segons l'informe, cal canviar-ho.	OK	perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky=no
+ca-ES	CA_EN_ORDRE_A	incorrect	Mesures en ordre a reduir la despesa.	per a	perf=A-literal-trigger:ordre picky=yes
+ca-ES	CA_EN_ORDRE_A	incorrect	Actuacions en ordre a garantir la seguretat.	per a	perf=A-literal-trigger:ordre picky=yes
+ca-ES	CA_EN_ORDRE_A	correct	Mesures per a reduir la despesa.	OK	perf=A-literal-trigger:ordre picky=yes
+ca-ES	CA_EN_ORDRE_A	correct	Actuacions amb vista a garantir la seguretat.	OK	perf=A-literal-trigger:ordre picky=yes
+ca-ES	CA_A_EFECTES_DE	incorrect	A efectes de permetre-ho, cal signar.	A l'efecte de	perf=A-literal-trigger:efectes picky=yes
+ca-ES	CA_A_EFECTES_DE	incorrect	S'hi inclou a efectes de còmput.	a l'efecte de	perf=A-literal-trigger:efectes picky=yes
+ca-ES	CA_A_EFECTES_DE	correct	A l'efecte de permetre-ho, cal signar.	OK	perf=A-literal-trigger:efectes picky=yes
+ca-ES	CA_A_EFECTES_DE	correct	Als efectes del còmput, s'hi inclou.	OK	perf=A-literal-trigger:efectes picky=yes
+ca-ES	CA_ESTAR_SENT_PARTICIPI	incorrect	El cas està sent investigat per la policia.	s'està investigant	perf=B-lemma+POS-trigger:estar+sent/essent+V.P.* picky=yes
+ca-ES	CA_ESTAR_SENT_PARTICIPI	incorrect	El projecte està sent revisat ara mateix.	s'està revisant	perf=B-lemma+POS-trigger:estar+sent/essent+V.P.* picky=yes
+ca-ES	CA_ESTAR_SENT_PARTICIPI	correct	El cas s'està investigant.	OK	perf=B-lemma+POS-trigger:estar+sent/essent+V.P.* picky=yes
+ca-ES	CA_ESTAR_SENT_PARTICIPI	correct	El projecte es revisa ara mateix.	OK	perf=B-lemma+POS-trigger:estar+sent/essent+V.P.* picky=yes
+ca-ES	CA_ENTREGABLE_LLIURABLE	incorrect	Cal presentar l'entregable divendres.	lliurable	perf=A-literal-trigger:entregable|entregables picky=yes
+ca-ES	CA_ENTREGABLE_LLIURABLE	incorrect	Els entregables del projecte són tres.	lliurables	perf=A-literal-trigger:entregable|entregables picky=yes
+ca-ES	CA_ENTREGABLE_LLIURABLE	correct	Cal presentar el lliurable divendres.	OK	perf=A-literal-trigger:entregable|entregables picky=yes
+ca-ES	CA_ENTREGABLE_LLIURABLE	correct	Els lliurables del projecte són tres.	OK	perf=A-literal-trigger:entregable|entregables picky=yes
+ca-ES	CA_AMB_OBJECTIU_DE_QUE	incorrect	Ho fem amb l'objectiu de que tothom hi participi.	amb l'objectiu que	perf=A-literal-trigger:objectiu picky=no
+ca-ES	CA_AMB_OBJECTIU_DE_QUE	incorrect	Ho dic amb l'objectiu de que ho sàpigues.	amb l'objectiu que	perf=A-literal-trigger:objectiu picky=no
+ca-ES	CA_AMB_OBJECTIU_DE_QUE	correct	Ho fem amb l'objectiu que tothom hi participi.	OK	perf=A-literal-trigger:objectiu picky=no
+ca-ES	CA_AMB_OBJECTIU_DE_QUE	correct	Ho dic a fi que ho sàpigues.	OK	perf=A-literal-trigger:objectiu picky=no
+ca-ES	CA_ESTAR_GERUNDI_HABITUAL	incorrect	Cada dia està treballant fins tard.	Cada dia treballa	perf=B-lemma+POS-trigger:cada+dia/setmana+estar+V.G.* picky=yes
+ca-ES	CA_ESTAR_GERUNDI_HABITUAL	incorrect	Cada setmana està entrenant al gimnàs.	Cada setmana entrena	perf=B-lemma+POS-trigger:cada+dia/setmana+estar+V.G.* picky=yes
+ca-ES	CA_ESTAR_GERUNDI_HABITUAL	correct	Cada dia treballa fins tard.	OK	perf=B-lemma+POS-trigger:cada+dia/setmana+estar+V.G.* picky=yes
+ca-ES	CA_ESTAR_GERUNDI_HABITUAL	correct	Ara mateix està treballant.	OK	perf=B-lemma+POS-trigger:cada+dia/setmana+estar+V.G.* picky=yes
+ca-ES	CA_INSTITUCIONS_MAJUSCULES	incorrect	La generalitat de catalunya ho ha aprovat.	Generalitat de Catalunya	perf=A-literal-trigger:generalitat|ajuntament|universitat|parlament (case-sensitive) picky=no
+ca-ES	CA_INSTITUCIONS_MAJUSCULES	incorrect	L'ajuntament de barcelona ho ha aprovat.	Ajuntament de Barcelona	perf=A-literal-trigger:generalitat|ajuntament|universitat|parlament (case-sensitive) picky=no
+ca-ES	CA_INSTITUCIONS_MAJUSCULES	incorrect	Estudia a la universitat pompeu fabra.	Universitat Pompeu Fabra	perf=A-literal-trigger:generalitat|ajuntament|universitat|parlament (case-sensitive) picky=no
+ca-ES	CA_INSTITUCIONS_MAJUSCULES	incorrect	El parlament de catalunya ho debatrà.	Parlament de Catalunya	perf=A-literal-trigger:generalitat|ajuntament|universitat|parlament (case-sensitive) picky=no
+ca-ES	CA_INSTITUCIONS_MAJUSCULES	correct	La Generalitat de Catalunya ho ha aprovat.	OK	perf=A-literal-trigger:generalitat|ajuntament|universitat|parlament (case-sensitive) picky=no
+ca-ES	CA_INSTITUCIONS_MAJUSCULES	correct	Estudia a la Universitat Pompeu Fabra.	OK	perf=A-literal-trigger:generalitat|ajuntament|universitat|parlament (case-sensitive) picky=no
+ca-ES	CA_TOPONIMS_BCN_MAJUSCULES	incorrect	Viu a l'hospitalet de llobregat.	L'Hospitalet de Llobregat	perf=A-literal-trigger:hospitalet|prat|masnou (case-sensitive) picky=no
+ca-ES	CA_TOPONIMS_BCN_MAJUSCULES	incorrect	Viu al prat de llobregat.	Prat de Llobregat	perf=A-literal-trigger:hospitalet|prat|masnou (case-sensitive) picky=no
+ca-ES	CA_TOPONIMS_BCN_MAJUSCULES	incorrect	Viu al masnou.	Masnou	perf=A-literal-trigger:hospitalet|prat|masnou (case-sensitive) picky=no
+ca-ES	CA_TOPONIMS_BCN_MAJUSCULES	correct	Viu a L'Hospitalet de Llobregat.	OK	perf=A-literal-trigger:hospitalet|prat|masnou (case-sensitive) picky=no
+ca-ES	CA_TOPONIMS_BCN_MAJUSCULES	correct	Viu al Prat de Llobregat.	OK	perf=A-literal-trigger:hospitalet|prat|masnou (case-sensitive) picky=no
+ca-ES	-	clean	El tren de Rodalies arriba a Mataró a les vuit.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	La Maria estudia enginyeria informàtica a la universitat.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Avui fa sol a Barcelona i demà potser plourà.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Hem de lliurar el projecte abans de divendres.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	El gat dorm damunt del sofà tot el matí.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Vols un cafè amb llet o un te verd?	OK	clean sentence, no rule should fire
+ca-ES	-	clean	La biblioteca obre de dilluns a dissabte.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Aquest llibre és més interessant que l'altre.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	No sé si vindran perquè tenen molta feina.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	El preu del bitllet ha pujat aquest mes.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Ens veiem a la plaça a dos quarts de set.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	La reunió començarà quan arribi tothom.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	He comprat pa, formatge i fruita al mercat.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	El seu germà treballa en un hospital de Girona.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Si plou, ens quedarem a casa mirant una pel·lícula.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	La cançó que sona és d'un grup català.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Cal llegir les instruccions abans de començar.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	El cotxe nou consumeix menys que l'antic.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Demà anirem a la platja si fa bon temps.	OK	clean sentence, no rule should fire
+ca-ES	-	clean	Gràcies per la teva ajuda amb el trasllat.	OK	clean sentence, no rule should fire

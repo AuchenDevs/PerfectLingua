@@ -1,0 +1,71 @@
+# Rust build output
+/target
+/target-bench
+/target/*
+target/
+*.swp
+
+# Local environment / secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Local databases and runtime state
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+state.json
+state/
+/state/
+/data/state/
+*.log
+
+# Local agent/tooling state
+.codegraph/
+.projectmem/
+docs/parity/lt-sync-status.json
+docs/parity/porting-checklist.md
+attic/
+
+# Python bytecode from the binding tests
+__pycache__/
+*.pyc
+
+# wasm-pack output and generated demo data packs
+crates/lt-wasm/pkg/
+crates/lt-wasm/pkg-node/
+crates/lt-wasm/www/pkg/
+crates/lt-wasm/www/packs/
+
+# GitHub Pages demo build artifacts
+demo/node_modules/
+demo/dist/
+demo/pkg/
+demo/public/packs/
+demo/public/rules/
+
+# Publish-only facade crate (own workspace): local build artifacts and lockfile
+crates/perfectlingua/target/
+crates/perfectlingua/Cargo.lock
+
+# napi-rs build output (generated at release time by `napi build`)
+crates/lt-node/node_modules/
+crates/lt-node/index.js
+crates/lt-node/index.d.ts
+crates/lt-node/*.node
+crates/lt-node/*.tgz
+
+# maturin / Python build output
+crates/lt-py/target/
+/target/wheels/
+
+# regenerable benchmark artifacts
+scripts/bench/results/
+
+# Generated Lindera-compiled dictionaries (see tools/lindera/)
+data/*/dictionary/
+
+# the fastText trainer built by tools/detection/build_fasttext.sh
+/target/detection-tools/
+tools/detection/ftz-probe/target/

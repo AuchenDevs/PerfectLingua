@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Original PerfectLingua audit rules (2027-01-01) for ca-ES.
+  Released under the GNU Lesser General Public License v2.1 or later,
+  the same licence as the neighbouring LanguageTool rule data.
+  Derived from public norm references (RAE/ASALE, Fundeu, IEC, AGSM);
+  not copied from LanguageTool Premium or proprietary rules.
+-->
+<rules lang="ca">
+
+ <category id="CASTELLANISMES_DISCURS" name="CASTELLANISMES_DISCURS" type="grammar">
+  <!-- CA_ES_SIN_EMBARGO priority=P0 fp_risk=low perf=A-literal-trigger:sin picky_only=no -->
+  <rule id="CA_ES_SIN_EMBARGO" name="sin embargo -&gt; tanmateix">
+   <pattern><marker><token>sin</token><token>embargo</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>tanmateix</suggestion> o «no obstant això».</message>
+   <example correction="tanmateix">Volia venir; <marker>sin embargo</marker>, no va poder.</example>
+   <example correction="Tanmateix"><marker>Sin embargo</marker>, el resultat és bo.</example>
+   <example>Volia venir; tanmateix, no va poder.</example>
+   <example>No obstant això, el resultat és bo.</example>
+  </rule>
+  <!-- CA_ES_DESDE_LUEGO priority=P0 fp_risk=low perf=A-literal-trigger:desde picky_only=no -->
+  <rule id="CA_ES_DESDE_LUEGO" name="desde luego -&gt; sens dubte">
+   <pattern><marker><token>desde</token><token>luego</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>sens dubte</suggestion> o «és clar».</message>
+   <example correction="Sens dubte"><marker>Desde luego</marker>, tens raó.</example>
+   <example correction="sens dubte">És, <marker>desde luego</marker>, la millor opció.</example>
+   <example>Sens dubte, tens raó.</example>
+   <example>És clar que tens raó.</example>
+  </rule>
+  <!-- CA_ES_DE_HECHO priority=P0 fp_risk=low perf=A-literal-trigger:hecho picky_only=no -->
+  <rule id="CA_ES_DE_HECHO" name="de hecho -&gt; de fet">
+   <pattern><marker><token>de</token><token>hecho</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>de fet</suggestion>.</message>
+   <example correction="De fet"><marker>De hecho</marker>, ja ho sabíem.</example>
+   <example correction="de fet">No és nou; <marker>de hecho</marker>, és antic.</example>
+   <example>De fet, ja ho sabíem.</example>
+   <example>No és nou; de fet, és antic.</example>
+  </rule>
+  <!-- CA_ES_POR_CIERTO priority=P0 fp_risk=low perf=A-literal-trigger:cierto picky_only=no -->
+  <rule id="CA_ES_POR_CIERTO" name="por cierto -&gt; per cert">
+   <pattern><marker><token>por</token><token>cierto</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>per cert</suggestion>.</message>
+   <example correction="Per cert"><marker>Por cierto</marker>, demà no vinc.</example>
+   <example correction="per cert">I, <marker>por cierto</marker>, gràcies.</example>
+   <example>Per cert, demà no vinc.</example>
+   <example>I, per cert, gràcies.</example>
+  </rule>
+  <!-- CA_ES_TAL_VEZ priority=P0 fp_risk=low perf=A-literal-trigger:tal|a picky_only=no -->
+  <rulegroup id="CA_ES_TAL_VEZ" name="tal vez / a lo mejor -&gt; potser">
+   <rule>
+    <pattern><marker><token>tal</token><token>vez</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>potser</suggestion> o «tal vegada».</message>
+    <suggestion>potser</suggestion>
+    <example correction="Potser"><marker>Tal vez</marker> vindrà demà.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>a</token><token>lo</token><token>mejor</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>potser</suggestion> o «tal vegada».</message>
+    <suggestion>potser</suggestion>
+    <example correction="Potser"><marker>A lo mejor</marker> vindrà demà.</example>
+    <example>Potser vindrà demà.</example>
+    <example>Tal vegada vindrà demà.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_ES_EN_PRIMER_LUGAR priority=P0 fp_risk=low perf=A-literal-trigger:lugar picky_only=no -->
+  <rule id="CA_ES_EN_PRIMER_LUGAR" name="en primer lugar -&gt; en primer lloc">
+   <pattern><marker><token>en</token><token>primer</token><token>lugar</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>en primer lloc</suggestion>.</message>
+   <example correction="En primer lloc"><marker>En primer lugar</marker>, gràcies.</example>
+   <example correction="en primer lloc">Cal, <marker>en primer lugar</marker>, escoltar.</example>
+   <example>En primer lloc, gràcies.</example>
+   <example>Cal, en primer lloc, escoltar.</example>
+  </rule>
+  <!-- CA_ES_A_CONTINUACION priority=P0 fp_risk=low perf=A-literal-trigger:continuación picky_only=no -->
+  <rule id="CA_ES_A_CONTINUACION" name="a continuación -&gt; a continuació">
+   <pattern><marker><token>a</token><token>continuación</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>a continuació</suggestion> o «tot seguit».</message>
+   <example correction="A continuació"><marker>A continuación</marker>, parlarem del pressupost.</example>
+   <example correction="a continuació">I, <marker>a continuación</marker>, votarem.</example>
+   <example>A continuació, parlarem del pressupost.</example>
+   <example>Tot seguit, votarem.</example>
+  </rule>
+  <!-- CA_ES_DE_REPENTE priority=P0 fp_risk=low perf=A-literal-trigger:repente picky_only=no -->
+  <rule id="CA_ES_DE_REPENTE" name="de repente -&gt; de sobte">
+   <pattern><marker><token>de</token><token>repente</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>de sobte</suggestion> o «de cop».</message>
+   <example correction="De sobte"><marker>De repente</marker>, va ploure.</example>
+   <example correction="de sobte">Va arribar <marker>de repente</marker>.</example>
+   <example>De sobte, va ploure.</example>
+   <example>Va arribar de cop.</example>
+  </rule>
+  <!-- CA_ES_MIENTRAS_TANTO priority=P0 fp_risk=low perf=A-literal-trigger:mientras picky_only=no -->
+  <rule id="CA_ES_MIENTRAS_TANTO" name="mientras tanto -&gt; mentrestant">
+   <pattern><marker><token>mientras</token><token>tanto</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>mentrestant</suggestion> o «mentre tant».</message>
+   <example correction="Mentrestant"><marker>Mientras tanto</marker>, espera aquí.</example>
+   <example correction="mentrestant">Tu cuina; <marker>mientras tanto</marker>, jo paro taula.</example>
+   <example>Mentrestant, espera aquí.</example>
+   <example>Mentre tant, jo paro taula.</example>
+  </rule>
+  <!-- CA_ES_EN_CAMBIO_NO_OBSTANTE priority=P0 fp_risk=low perf=A-literal-trigger:cambio|obstante picky_only=no -->
+  <rulegroup id="CA_ES_EN_CAMBIO_NO_OBSTANTE" name="en cambio / no obstante -&gt; en canvi / no obstant això">
+   <rule>
+    <pattern><marker><token>en</token><token>cambio</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>en canvi</suggestion> o «no obstant això» / «tanmateix».</message>
+    <suggestion>en canvi</suggestion>
+    <example correction="en canvi">Jo vinc; <marker>en cambio</marker>, ell no.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>no</token><token>obstante</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>en canvi</suggestion> o «no obstant això» / «tanmateix».</message>
+    <suggestion>no obstant això</suggestion>
+    <example correction="No obstant això"><marker>No obstante</marker>, ho provarem.</example>
+    <example>Jo vinc; en canvi, ell no.</example>
+    <example>Tanmateix, ho provarem.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_ES_POR_LO_TANTO_ESO priority=P0 fp_risk=low perf=A-literal-trigger:tanto|eso picky_only=no -->
+  <rulegroup id="CA_ES_POR_LO_TANTO_ESO" name="por lo tanto / por eso -&gt; per tant / per això">
+   <rule>
+    <pattern><marker><token>por</token><token>lo</token><token>tanto</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>per tant</suggestion> o «per això».</message>
+    <suggestion>per tant</suggestion>
+    <example correction="per tant">Plou; <marker>por lo tanto</marker>, no sortim.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>por</token><token>eso</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>per tant</suggestion> o «per això».</message>
+    <suggestion>per això</suggestion>
+    <example correction="per això">Plou; <marker>por eso</marker> no sortim.</example>
+    <example>Plou; per tant, no sortim.</example>
+    <example>Plou; per això no sortim.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_ES_OJALA_QUIZAS priority=P0 fp_risk=low perf=A-literal-trigger:ojalá|quizás|quizá picky_only=no -->
+  <rulegroup id="CA_ES_OJALA_QUIZAS" name="ojalá / quizás -&gt; tant de bo / potser">
+   <rule>
+    <pattern><marker><token regexp="yes">ojalá</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>tant de bo</suggestion> o «potser».</message>
+    <suggestion>tant de bo</suggestion>
+    <example correction="Tant de bo"><marker>Ojalá</marker> vingui demà.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token regexp="yes">quizás|quizá</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>tant de bo</suggestion> o «potser».</message>
+    <suggestion>potser</suggestion>
+    <example correction="Potser"><marker>Quizás</marker> vindrà demà.</example>
+    <example>Tant de bo vingui demà.</example>
+    <example>Potser vindrà demà.</example>
+   </rule>
+  </rulegroup>
+ </category>
+ <category id="CASTELLANISMES_SINTAXI" name="CASTELLANISMES_SINTAXI" type="grammar">
+  <!-- CA_ES_LO_MISMO_CUAL priority=P0 fp_risk=low perf=A-literal-trigger:lo picky_only=no -->
+  <rulegroup id="CA_ES_LO_MISMO_CUAL" name="lo mismo / lo cual -&gt; el mateix / la qual cosa">
+   <rule>
+    <pattern><marker><token>lo</token><token>mismo</token></marker></pattern>
+    <message>Castellanisme amb «lo» neutre: useu <suggestion>el mateix</suggestion> o «la qual cosa», segons el context.</message>
+    <suggestion>el mateix</suggestion>
+    <example correction="el mateix">Vull <marker>lo mismo</marker> que tu.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>lo</token><token>cual</token></marker></pattern>
+    <message>Castellanisme amb «lo» neutre: useu <suggestion>el mateix</suggestion> o «la qual cosa», segons el context.</message>
+    <suggestion>la qual cosa</suggestion>
+    <example correction="la qual cosa">No va venir, <marker>lo cual</marker> em va sorprendre.</example>
+    <example>Vull el mateix que tu.</example>
+    <example>No va venir, la qual cosa em va sorprendre.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_ES_CUYO priority=P0 fp_risk=low perf=A-literal-trigger:cuyo|cuya|cuyos|cuyas picky_only=no -->
+  <rule id="CA_ES_CUYO" name="cuyo/a/os/as -&gt; del qual / de la qual...">
+   <pattern><marker><token regexp="yes">cuyo|cuya|cuyos|cuyas</token></marker></pattern>
+   <message>Castellanisme: el relatiu possessiu català és <suggestion>del qual</suggestion> / <suggestion>de la qual</suggestion> / <suggestion>dels quals</suggestion> / <suggestion>de les quals</suggestion>.</message>
+   <example correction="del qual">L'autor <marker>cuyo</marker> llibre llegeixo és català.</example>
+   <example correction="de la qual">La casa <marker>cuya</marker> porta és blava és meva.</example>
+   <example>L'autor del qual llegeixo el llibre és català.</example>
+   <example>La casa la porta de la qual és blava és meva.</example>
+  </rule>
+  <!-- CA_ES_EN_CUANTO_A priority=P0 fp_risk=low perf=A-literal-trigger:cuanto picky_only=no -->
+  <rule id="CA_ES_EN_CUANTO_A" name="en cuanto a -&gt; quant a">
+   <pattern><marker><token>en</token><token>cuanto</token><token>a</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>quant a</suggestion> o «pel que fa a».</message>
+   <example correction="Quant a"><marker>En cuanto a</marker> la feina, tot va bé.</example>
+   <example correction="quant a">Parlem <marker>en cuanto a</marker> això.</example>
+   <example>Quant a la feina, tot va bé.</example>
+   <example>Pel que fa a això, en parlem demà.</example>
+  </rule>
+  <!-- CA_ES_DE_ACUERDO_CON priority=P0 fp_risk=low perf=A-literal-trigger:acuerdo picky_only=no -->
+  <rule id="CA_ES_DE_ACUERDO_CON" name="de acuerdo con -&gt; d'acord amb">
+   <pattern><marker><token>de</token><token>acuerdo</token><token>con</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>d'acord amb</suggestion>.</message>
+   <example correction="d'acord amb">Actua <marker>de acuerdo con</marker> la norma.</example>
+   <example correction="D'acord amb"><marker>De acuerdo con</marker> l'informe, cal canviar-ho.</example>
+   <example>Actua d'acord amb la norma.</example>
+   <example>D'acord amb l'informe, cal canviar-ho.</example>
+  </rule>
+  <!-- CA_ES_A_FIN_DE priority=P0 fp_risk=low perf=A-literal-trigger:fin picky_only=no -->
+  <rulegroup id="CA_ES_A_FIN_DE" name="a fin de (que) -&gt; a fi de (que)">
+   <rule>
+    <pattern><marker><token>a</token><token>fin</token><token>de</token><token>que</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>a fi de</suggestion> / «a fi que».</message>
+    <suggestion>a fi que</suggestion>
+    <example correction="a fi que">Ho dic <marker>a fin de que</marker> ho sàpigues.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>a</token><token>fin</token><token>de</token></marker></pattern>
+    <message>Castellanisme: en català cal dir <suggestion>a fi de</suggestion> / «a fi que».</message>
+    <suggestion>a fi de</suggestion>
+    <example correction="a fi de">Ho fa <marker>a fin de</marker> guanyar temps.</example>
+    <example>Ho dic a fi que ho sàpigues.</example>
+    <example>Ho fa a fi de guanyar temps.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_ES_CON_EL_OBJETIVO_DE priority=P0 fp_risk=low perf=A-literal-trigger:objetivo picky_only=no -->
+  <rule id="CA_ES_CON_EL_OBJETIVO_DE" name="con el objetivo de -&gt; amb l'objectiu de">
+   <pattern><marker><token>con</token><token>el</token><token>objetivo</token><token>de</token></marker></pattern>
+   <message>Castellanisme: en català cal dir <suggestion>amb l'objectiu de</suggestion>.</message>
+   <example correction="amb l'objectiu de">Ho fem <marker>con el objetivo de</marker> millorar.</example>
+   <example correction="Amb l'objectiu de"><marker>Con el objetivo de</marker> ajudar, hi anem.</example>
+   <example>Ho fem amb l'objectiu de millorar.</example>
+   <example>Amb l'objectiu d'ajudar, hi anem.</example>
+  </rule>
+  <!-- CA_ES_TEMPORALS priority=P0 fp_risk=low perf=A-literal-trigger:hasta|antes|después|desde|caso|vez picky_only=no -->
+  <rulegroup id="CA_ES_TEMPORALS" name="temporals castellanes -&gt; fins que / abans que / després que / des que / en cas que / cada vegada que">
+   <rule>
+    <pattern><marker><token>hasta</token><token>que</token></marker></pattern>
+    <message>Castellanisme temporal: useu la conjunció catalana corresponent (<suggestion>fins que</suggestion>, «abans que», «després que», «des que», «en cas que», «cada vegada que»).</message>
+    <suggestion>fins que</suggestion>
+    <example correction="fins que">Espera <marker>hasta que</marker> torni.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>antes</token><token>de</token><token>que</token></marker></pattern>
+    <message>Castellanisme temporal: useu la conjunció catalana corresponent (<suggestion>fins que</suggestion>, «abans que», «després que», «des que», «en cas que», «cada vegada que»).</message>
+    <suggestion>abans que</suggestion>
+    <example correction="abans que">Vine <marker>antes de que</marker> tanquin.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>después</token><token>de</token><token>que</token></marker></pattern>
+    <message>Castellanisme temporal: useu la conjunció catalana corresponent (<suggestion>fins que</suggestion>, «abans que», «després que», «des que», «en cas que», «cada vegada que»).</message>
+    <suggestion>després que</suggestion>
+    <example correction="després que">Va marxar <marker>después de que</marker> arribessis.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>desde</token><token>que</token></marker></pattern>
+    <message>Castellanisme temporal: useu la conjunció catalana corresponent (<suggestion>fins que</suggestion>, «abans que», «després que», «des que», «en cas que», «cada vegada que»).</message>
+    <suggestion>des que</suggestion>
+    <example correction="Des que"><marker>Desde que</marker> viu aquí, està content.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>en</token><token>caso</token><token>de</token><token>que</token></marker></pattern>
+    <message>Castellanisme temporal: useu la conjunció catalana corresponent (<suggestion>fins que</suggestion>, «abans que», «després que», «des que», «en cas que», «cada vegada que»).</message>
+    <suggestion>en cas que</suggestion>
+    <example correction="En cas que"><marker>En caso de que</marker> plogui, no hi anirem.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>cada</token><token>vez</token><token>que</token></marker></pattern>
+    <message>Castellanisme temporal: useu la conjunció catalana corresponent (<suggestion>fins que</suggestion>, «abans que», «després que», «des que», «en cas que», «cada vegada que»).</message>
+    <suggestion>cada vegada que</suggestion>
+    <example correction="Cada vegada que"><marker>Cada vez que</marker> ve, riu.</example>
+    <example>Espera fins que torni.</example>
+    <example>Cada vegada que ve, riu.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_ES_CAUSALS_DEQUEISME priority=P0 fp_risk=medium perf=A-literal-trigger:gracias|causa|culpa|vista|pesar picky_only=no -->
+  <rulegroup id="CA_ES_CAUSALS_DEQUEISME" name="gracias a que / a causa de que... -&gt; gràcies al fet que / perquè">
+   <rule>
+    <pattern><marker><token>gracias</token><token>a</token><token>que</token></marker></pattern>
+    <message>Dequeisme de calc castellà: cal <suggestion>gràcies al fet que</suggestion> / «a causa del fet que» o, més senzill, «perquè».</message>
+    <suggestion>gràcies al fet que</suggestion>
+    <example correction="gràcies al fet que">Ho va aconseguir <marker>gracias a que</marker> va estudiar.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>a</token><token>causa</token><token>de</token><token>que</token></marker></pattern>
+    <message>Dequeisme de calc castellà: cal <suggestion>gràcies al fet que</suggestion> / «a causa del fet que» o, més senzill, «perquè».</message>
+    <suggestion>a causa del fet que</suggestion>
+    <example correction="a causa del fet que">Va fallar <marker>a causa de que</marker> no hi havia xarxa.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>por</token><token>culpa</token><token>de</token><token>que</token></marker></pattern>
+    <message>Dequeisme de calc castellà: cal <suggestion>gràcies al fet que</suggestion> / «a causa del fet que» o, més senzill, «perquè».</message>
+    <suggestion>per culpa del fet que</suggestion>
+    <example correction="per culpa del fet que">No va venir <marker>por culpa de que</marker> va perdre el tren.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>en</token><token>vista</token><token>de</token><token>que</token></marker></pattern>
+    <message>Dequeisme de calc castellà: cal <suggestion>gràcies al fet que</suggestion> / «a causa del fet que» o, més senzill, «perquè».</message>
+    <suggestion>atès que</suggestion>
+    <example correction="Atès que"><marker>En vista de que</marker> no hi ha acord, ajornem-ho.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>a</token><token>pesar</token><token>de</token><token>que</token></marker></pattern>
+    <message>Dequeisme de calc castellà: cal <suggestion>gràcies al fet que</suggestion> / «a causa del fet que» o, més senzill, «perquè».</message>
+    <suggestion>malgrat que</suggestion>
+    <example correction="malgrat que">Va venir <marker>a pesar de que</marker> plovia.</example>
+    <example>Ho va aconseguir gràcies al fet que va estudiar.</example>
+    <example>Va venir malgrat que plovia.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_ES_INTERROGATIUS priority=P0 fp_risk=low perf=A-literal-trigger:cuál|quién|cuánto|dónde|cuándo|cómo|porque|para picky_only=no -->
+  <rulegroup id="CA_ES_INTERROGATIUS" name="interrogatius/relatius castellans -&gt; quin / qui / quant / on / quan / com / perquè / per a què">
+   <rule>
+    <pattern><marker><token regexp="yes">cuál|cuáles</token></marker></pattern>
+    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <suggestion>quin</suggestion>
+    <example correction="Quin">¿<marker>Cuál</marker> vols?</example>
+   </rule>
+   <rule>
+    <pattern><marker><token regexp="yes">quién|quiénes</token></marker></pattern>
+    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <suggestion>qui</suggestion>
+    <example correction="Qui">¿<marker>Quién</marker> ha vingut?</example>
+   </rule>
+   <rule>
+    <pattern><marker><token regexp="yes">cuánto|cuánta|cuántos|cuántas</token></marker></pattern>
+    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <suggestion>quant</suggestion>
+    <example correction="Quant">¿<marker>Cuánto</marker> costa?</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>dónde</token></marker></pattern>
+    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <suggestion>on</suggestion>
+    <example correction="On">¿<marker>Dónde</marker> vius?</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>cuándo</token></marker></pattern>
+    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <suggestion>quan</suggestion>
+    <example correction="Quan">¿<marker>Cuándo</marker> vens?</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>cómo</token></marker></pattern>
+    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <suggestion>com</suggestion>
+    <example correction="Com">¿<marker>Cómo</marker> estàs?</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>porque</token></marker></pattern>
+    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <suggestion>perquè</suggestion>
+    <example correction="perquè">No vinc <marker>porque</marker> plou.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>para</token><token>qué</token></marker></pattern>
+    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <suggestion>per a què</suggestion>
+    <example correction="Per a què">¿<marker>Para qué</marker> serveix?</example>
+    <example>Quin vols?</example>
+    <example>Per a què serveix?</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_EN_ORDRE_A priority=P1 fp_risk=medium perf=A-literal-trigger:ordre picky_only=yes -->
+  <rule id="CA_EN_ORDRE_A" name="en ordre a -&gt; per a / amb vista a" tags="picky">
+   <pattern><marker><token>en</token><token>ordre</token><token>a</token></marker></pattern>
+   <message>Calc administratiu: val més <suggestion>per a</suggestion> o «amb vista a» que «en ordre a».</message>
+   <example correction="per a">Mesures <marker>en ordre a</marker> reduir la despesa.</example>
+   <example correction="per a">Actuacions <marker>en ordre a</marker> garantir la seguretat.</example>
+   <example>Mesures per a reduir la despesa.</example>
+   <example>Actuacions amb vista a garantir la seguretat.</example>
+  </rule>
+  <!-- CA_A_EFECTES_DE priority=P1 fp_risk=medium perf=A-literal-trigger:efectes picky_only=yes -->
+  <rule id="CA_A_EFECTES_DE" name="a efectes de -&gt; a l'efecte de / als efectes de" tags="picky">
+   <pattern><token>a</token><marker><token>efectes</token><token>de</token></marker></pattern>
+   <message>Expressió preferible: <suggestion>l'efecte de</suggestion> després de «a» (amb infinitiu) o «als efectes de» (amb nom).</message>
+   <example correction="l'efecte de">A <marker>efectes de</marker> permetre-ho, cal signar.</example>
+   <example correction="l'efecte de">S'hi inclou a <marker>efectes de</marker> còmput.</example>
+   <example>A l'efecte de permetre-ho, cal signar.</example>
+   <example>Als efectes del còmput, s'hi inclou.</example>
+  </rule>
+  <!-- CA_ESTAR_SENT_PARTICIPI priority=P1 fp_risk=medium perf=B-lemma+POS-trigger:estar+sent/essent+V.P.* picky_only=yes -->
+  <rule id="CA_ESTAR_SENT_PARTICIPI" name="estar sent + participi -&gt; s'està + gerundi / està essent evitat" tags="picky">
+   <pattern><marker><token inflected="yes" postag="V.*" postag_regexp="yes">estar</token><token regexp="yes">sent|essent</token><token postag="V.P.*" postag_regexp="yes"/></marker></pattern>
+   <message>Perífrasi passiva de calc: val més la construcció pronominal (<suggestion>s'<match no="1"/> <match no="3" regexp_match="(?i)(a)t$" regexp_replace="$1nt"/></suggestion>) o reescriure la frase.</message>
+   <example correction="s'està investigant">El cas <marker>està sent investigat</marker> per la policia.</example>
+   <example correction="s'està revisant">El projecte <marker>està sent revisat</marker> ara mateix.</example>
+   <example>El cas s'està investigant.</example>
+   <example>El projecte es revisa ara mateix.</example>
+  </rule>
+  <!-- CA_AMB_OBJECTIU_DE_QUE priority=P1 fp_risk=low perf=A-literal-trigger:objectiu picky_only=no -->
+  <rule id="CA_AMB_OBJECTIU_DE_QUE" name="amb l'objectiu de que -&gt; amb l'objectiu que">
+   <pattern><marker><token>amb</token><token>l'</token><token>objectiu</token><token>de</token><token>que</token></marker></pattern>
+   <message>Dequeisme: cal <suggestion>amb l'objectiu que</suggestion>, sense «de».</message>
+   <example correction="amb l'objectiu que">Ho fem <marker>amb l'objectiu de que</marker> tothom hi participi.</example>
+   <example correction="amb l'objectiu que">Ho dic <marker>amb l'objectiu de que</marker> ho sàpigues.</example>
+   <example>Ho fem amb l'objectiu que tothom hi participi.</example>
+   <example>Ho dic a fi que ho sàpigues.</example>
+  </rule>
+ </category>
+ <category id="CASTELLANISMES_LEXIC" name="CASTELLANISMES_LEXIC" type="grammar">
+  <!-- CA_ES_LEXIC_BASIC priority=P1 fp_risk=low perf=A-literal-trigger:nadie|alguien|siempre|nunca|también|tampoco|además|incluso|aunque|según picky_only=no -->
+  <rulegroup id="CA_ES_LEXIC_BASIC" name="lèxic bàsic castellà -&gt; ningú / algú / sempre / mai / també / tampoc / a més / fins i tot / encara que / segons">
+   <rule>
+    <pattern><marker><token>nadie</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>ningú</suggestion>
+    <example correction="ningú">No ha vingut <marker>nadie</marker>.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>alguien</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>algú</suggestion>
+    <example correction="algú">Ha vingut <marker>alguien</marker>.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>siempre</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>sempre</suggestion>
+    <example correction="sempre">Vé <marker>siempre</marker> tard.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>nunca</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>mai</suggestion>
+    <example correction="mai">No vé <marker>nunca</marker>.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>también</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>també</suggestion>
+    <example correction="també">Jo <marker>también</marker> vinc.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>tampoco</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>tampoc</suggestion>
+    <example correction="tampoc">Jo <marker>tampoco</marker> vinc.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>además</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>a més</suggestion>
+    <example correction="A més"><marker>Además</marker>, és car.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>incluso</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>fins i tot</suggestion>
+    <example correction="Fins i tot"><marker>Incluso</marker> ell ho sap.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>aunque</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>encara que</suggestion>
+    <example correction="encara que">Vinc <marker>aunque</marker> plogui.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token>según</token></marker></pattern>
+    <message>Castellanisme lèxic: useu la paraula catalana corresponent (<suggestion>ningú</suggestion>, «algú», «sempre», «mai», «també», «tampoc», «a més», «fins i tot», «encara que», «segons»).</message>
+    <suggestion>segons</suggestion>
+    <example correction="Segons"><marker>Según</marker> l'informe, cal canviar-ho.</example>
+    <example>No ha vingut ningú.</example>
+    <example>Segons l'informe, cal canviar-ho.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_ENTREGABLE_LLIURABLE priority=P2 fp_risk=medium perf=A-literal-trigger:entregable|entregables picky_only=yes -->
+  <rule id="CA_ENTREGABLE_LLIURABLE" name="entregable -&gt; lliurable" tags="picky">
+   <pattern><marker><token regexp="yes">entregable|entregables</token></marker></pattern>
+   <message>Calc lèxic: en català tècnic val més <suggestion>lliurable</suggestion> / <suggestion>lliurables</suggestion>.</message>
+   <example correction="lliurable">Cal presentar l'<marker>entregable</marker> divendres.</example>
+   <example correction="lliurables">Els <marker>entregables</marker> del projecte són tres.</example>
+   <example>Cal presentar el lliurable divendres.</example>
+   <example>Els lliurables del projecte són tres.</example>
+  </rule>
+ </category>
+ <category id="ESTIL_PERIFRASI" name="ESTIL_PERIFRASI" type="grammar" tags="picky">
+  <!-- CA_ESTAR_GERUNDI_HABITUAL priority=P2 fp_risk=high perf=B-lemma+POS-trigger:cada+dia/setmana+estar+V.G.* picky_only=yes -->
+  <rule id="CA_ESTAR_GERUNDI_HABITUAL" name="cada dia està + gerundi -&gt; cada dia + present" tags="picky">
+   <pattern><marker><token>cada</token><token regexp="yes">dia|setmana|mes</token><token inflected="yes" postag="V.*" postag_regexp="yes">estar</token><token postag="V.G.*" postag_regexp="yes"/></marker></pattern>
+   <message>Amb valor habitual, la perífrasi «estar + gerundi» és poc genuïna: val més el present (<suggestion><match no="1"/> <match no="2"/> <match no="4" regexp_match="(?i)ant$" regexp_replace="a"/></suggestion>).</message>
+   <example correction="Cada dia treballa"><marker>Cada dia està treballant</marker> fins tard.</example>
+   <example correction="Cada setmana entrena"><marker>Cada setmana està entrenant</marker> al gimnàs.</example>
+   <example>Cada dia treballa fins tard.</example>
+   <example>Ara mateix està treballant.</example>
+  </rule>
+ </category>
+ <category id="CASING" name="CASING" type="grammar">
+  <!-- CA_INSTITUCIONS_MAJUSCULES priority=P2 fp_risk=medium perf=A-literal-trigger:generalitat|ajuntament|universitat|parlament (case-sensitive) picky_only=no -->
+  <rulegroup id="CA_INSTITUCIONS_MAJUSCULES" name="institucions en minúscula -&gt; Generalitat de Catalunya / Ajuntament de Barcelona...">
+   <rule>
+    <pattern><marker><token case_sensitive="yes">generalitat</token><token case_sensitive="yes">de</token><token case_sensitive="yes">catalunya</token></marker></pattern>
+    <message>Nom d'institució: cal majúscula inicial (<suggestion>Generalitat de Catalunya</suggestion>, «Ajuntament de Barcelona», «Universitat Pompeu Fabra», «Parlament de Catalunya»).</message>
+    <suggestion>Generalitat de Catalunya</suggestion>
+    <example correction="Generalitat de Catalunya">La <marker>generalitat de catalunya</marker> ho ha aprovat.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token case_sensitive="yes">ajuntament</token><token case_sensitive="yes">de</token><token case_sensitive="yes">barcelona</token></marker></pattern>
+    <message>Nom d'institució: cal majúscula inicial (<suggestion>Generalitat de Catalunya</suggestion>, «Ajuntament de Barcelona», «Universitat Pompeu Fabra», «Parlament de Catalunya»).</message>
+    <suggestion>Ajuntament de Barcelona</suggestion>
+    <example correction="Ajuntament de Barcelona">L'<marker>ajuntament de barcelona</marker> ho ha aprovat.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token case_sensitive="yes">universitat</token><token case_sensitive="yes">pompeu</token><token case_sensitive="yes">fabra</token></marker></pattern>
+    <message>Nom d'institució: cal majúscula inicial (<suggestion>Generalitat de Catalunya</suggestion>, «Ajuntament de Barcelona», «Universitat Pompeu Fabra», «Parlament de Catalunya»).</message>
+    <suggestion>Universitat Pompeu Fabra</suggestion>
+    <example correction="Universitat Pompeu Fabra">Estudia a la <marker>universitat pompeu fabra</marker>.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token case_sensitive="yes">parlament</token><token case_sensitive="yes">de</token><token case_sensitive="yes">catalunya</token></marker></pattern>
+    <message>Nom d'institució: cal majúscula inicial (<suggestion>Generalitat de Catalunya</suggestion>, «Ajuntament de Barcelona», «Universitat Pompeu Fabra», «Parlament de Catalunya»).</message>
+    <suggestion>Parlament de Catalunya</suggestion>
+    <example correction="Parlament de Catalunya">El <marker>parlament de catalunya</marker> ho debatrà.</example>
+    <example>La Generalitat de Catalunya ho ha aprovat.</example>
+    <example>Estudia a la Universitat Pompeu Fabra.</example>
+   </rule>
+  </rulegroup>
+  <!-- CA_TOPONIMS_BCN_MAJUSCULES priority=P2 fp_risk=medium perf=A-literal-trigger:hospitalet|prat|masnou (case-sensitive) picky_only=no -->
+  <rulegroup id="CA_TOPONIMS_BCN_MAJUSCULES" name="topònims metropolitans en minúscula -&gt; L'Hospitalet de Llobregat / el Prat de Llobregat / el Masnou">
+   <rule>
+    <pattern><marker><token case_sensitive="yes">l'</token><token case_sensitive="yes">hospitalet</token><token case_sensitive="yes">de</token><token case_sensitive="yes">llobregat</token></marker></pattern>
+    <message>Topònim: cal majúscula al nucli (<suggestion>L'Hospitalet de Llobregat</suggestion>).</message>
+    <example correction="L'Hospitalet de Llobregat">Viu a <marker>l'hospitalet de llobregat</marker>.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token case_sensitive="yes">prat</token><token case_sensitive="yes">de</token><token case_sensitive="yes">llobregat</token></marker></pattern>
+    <message>Topònim: cal majúscula al nucli (<suggestion>Prat de Llobregat</suggestion>).</message>
+    <example correction="Prat de Llobregat">Viu al <marker>prat de llobregat</marker>.</example>
+   </rule>
+   <rule>
+    <pattern><marker><token case_sensitive="yes">masnou</token></marker></pattern>
+    <message>Topònim: cal majúscula al nucli (<suggestion>Masnou</suggestion>).</message>
+    <example correction="Masnou">Viu al <marker>masnou</marker>.</example>
+    <example>Viu a L'Hospitalet de Llobregat.</example>
+    <example>Viu al Prat de Llobregat.</example>
+   </rule>
+  </rulegroup>
+ </category>
+</rules>

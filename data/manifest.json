@@ -1,0 +1,2201 @@
+{
+  "upstream_commit": "b52b760035f6feaa5f0bd7e8a66f8eaa23b3f713",
+  "file_count": 191,
+  "files": [
+    {
+      "path": "ca/ca.sor",
+      "sha256": "e3383aa8a08ba949850cb6bef6e03a299c94bb6bbea3799c50a06979f820ae2e",
+      "size": 7513,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/ca.sor",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/dictionaries/ca-ES.dict",
+      "sha256": "01fd7d0bee3f21402f589c45a16c4850eef84b0bd7bfd2c94c384b4f86c37002",
+      "size": 1466136,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES.dict",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/dictionaries/ca-ES.info",
+      "sha256": "04a9ca11a1bd61279724d4f3a3b981c78ad1257cd0d5e38b96d017f0394146d6",
+      "size": 100,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES.info",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/dictionaries/ca-ES_synth.dict",
+      "sha256": "031b1347cef9371706710c716b18f89cbbd167e2a3232e1e8c01ab879ca714d0",
+      "size": 1192312,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES_synth.dict",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/dictionaries/ca-ES_synth.info",
+      "sha256": "6a2a8466e6b31f9aab752ddda405eefe0071a1efd5bdae023a85f59df572db95",
+      "size": 99,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES_synth.info",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/dictionaries/ca-ES_tags.txt",
+      "sha256": "b4b5d4094c8e334418b36372da43df6db5af9a9d30169881e8ac449656de5fd7",
+      "size": 4315,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES_tags.txt",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/disambiguation.xml",
+      "sha256": "485ec07450d03d5be80496785afcf89b8b9b29b40a65e7692938cd77aaff3a17",
+      "size": 992696,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/disambiguation.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/hunspell/ignore.txt",
+      "sha256": "e90dfabf47beef0b2ba692fd00f4fb4b63248ca5cdbede240dce2d33e5b8025c",
+      "size": 58,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/hunspell/ignore.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/hunspell/prohibit.txt",
+      "sha256": "2c2b703a3e36edcb6ef475649eff453677a3c2a996e9d7dfd05983944ec8d9df",
+      "size": 158,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/hunspell/prohibit.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/hunspell/spelling_custom.txt",
+      "sha256": "21badfcd12110598e31fb287f9f32510356c6f5fb0231c44b8c091bccfc725ef",
+      "size": 184,
+      "source": {
+        "kind": "hand-authored",
+        "license": "LGPL-2.1-or-later",
+        "note": "Original audit rules / local accepted-word overlays (2027-01-01); public norm references; picky rules gated at level=picky"
+      }
+    },
+    {
+      "path": "ca/rules/ca-ES-valencia/grammar.xml",
+      "sha256": "6a765748ad295530980a2132e078aaa37dd879432b1420e1907c4673cc36fe7b",
+      "size": 3521,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/ca-ES-valencia/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/check_case.txt",
+      "sha256": "4d0ef7d4dca71f77d0411853972c0adb18df057509f2e6b2a117ca0b3d705ac7",
+      "size": 90696,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/check_case.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/coherency-valencia.txt",
+      "sha256": "6819062b15aeceef125db3d5aeb16053fdcad9255d67bc186ec97945b07b31e1",
+      "size": 24,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/coherency-valencia.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/coherency.txt",
+      "sha256": "d4830de5f47238d031b345f423cfefb6de4039e674456270a7f1a765db22cf04",
+      "size": 16,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/coherency.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/confusion_pairs.txt",
+      "sha256": "581d658f9a62099f288bcaacaefd3c43cdd26661caa21e9fc37fe9b223f60661",
+      "size": 34004,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/confusion_pairs.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/grammar.xml",
+      "sha256": "9c3c3e2d5a69cfd6bee0a581a106a6fcc2067eed345479493744765b334590d9",
+      "size": 9635316,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/local.xml",
+      "sha256": "66665b3d5f843d261be1623d022638a0b463c1b00b761f6d2bccfcc587f51c98",
+      "size": 38373,
+      "source": {
+        "kind": "hand-authored",
+        "license": "LGPL-2.1-or-later",
+        "note": "Original audit rules / local accepted-word overlays (2027-01-01); public norm references; picky rules gated at level=picky"
+      }
+    },
+    {
+      "path": "ca/rules/replace.txt",
+      "sha256": "416fab0b072ae80efe8a71206fdfdecbd6e275d122a84f51e3da5158077caebf",
+      "size": 119894,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_adverbs_ment.txt",
+      "sha256": "570396a600f857094c644a6c4c66ec62c3625179388c06500fd327dc61e3c1d6",
+      "size": 693,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_adverbs_ment.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_anglicism.txt",
+      "sha256": "d61659b16b0cebbb30b6d3c883f32c39110dcd8c2e804ae6cf060c34ac0fdd78",
+      "size": 25602,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_anglicism.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_balearic.txt",
+      "sha256": "47c8e31274ac09684d6106ceddffe9bdaae046f7a9aaff99c26db3c5fc786080",
+      "size": 4478,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_balearic.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_custom.txt",
+      "sha256": "5746fe9aedececf1874ec080035c043e490c3f8cff4aa175ed0dc5007e6b27b3",
+      "size": 432,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_diacritics_iec.txt",
+      "sha256": "3e13898264a0dbd18a553a1b310cfffa66198a95f8717c25997768b19a8f5dbf",
+      "size": 2349,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_diacritics_iec.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_dnv.txt",
+      "sha256": "7683b4cc3660c406a59161d0c31e6a5feecaae39036788e2dfc58aa1ea0bc57b",
+      "size": 930,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_dnv.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_dnv_colloquial.txt",
+      "sha256": "7b69a87dfacff4f2a8309fff201893ff020b408aece57f284d24aa8ca9546833",
+      "size": 4090,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_dnv_colloquial.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_dnv_secondary.txt",
+      "sha256": "6d16701df598bea690f6043cab7037b4ed33fe037df58c63eec748b23ca46fc1",
+      "size": 29143,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_dnv_secondary.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_multiwords.txt",
+      "sha256": "dc429ff1610a83df2333985ba86effb85ad790c367611a49548bbe43f45b753c",
+      "size": 54034,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_multiwords.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_operationnames.txt",
+      "sha256": "0c5f7bd36d030df1e6ad8fd10f8cd4ee1106b32176f7c266a8c283f80dd03d67",
+      "size": 1661,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_operationnames.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/replace_verbs.txt",
+      "sha256": "cd7e02a4ed4c231923f35186fe52ce2395f9b1210ee2baf255e5c887a7664c89",
+      "size": 16792,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/replace_verbs.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/synonyms.txt",
+      "sha256": "c3fb2487d179743d3fc364614810fa462353874233853d7972028249362d98ae",
+      "size": 1364,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/synonyms.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/verb_senseaccent_adj_ambaccent.txt",
+      "sha256": "6e827399cf4fcb489dc86fc490f8d321468a3009a16897d48af4acbd65ad1d9e",
+      "size": 12729,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/verb_senseaccent_adj_ambaccent.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/verb_senseaccent_nom_ambaccent.txt",
+      "sha256": "48009140dfe714fe1e1b7224695c540898b7adce6c87c4205868b55512f538eb",
+      "size": 20802,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/verb_senseaccent_nom_ambaccent.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/rules/wrongWordInContext.txt",
+      "sha256": "8ca2f80796719217cb363b72295fae27a8cee1637b6f25755ff116b97d2c7106",
+      "size": 15174,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/rules/ca/wrongWordInContext.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/spelling/ca-ES_spelling.dict",
+      "sha256": "d92173bb3ba66cf12a60088b12818a1b4412a24b3a4dc123a37ae3f1f28dd01d",
+      "size": 2086688,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES_spelling.dict",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/spelling/ca-ES_spelling.info",
+      "sha256": "74b17c3e0c18428dcef1d1ed375e1cf3d99b200fe4ff8717382f6bd7920e8de0",
+      "size": 1106,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES_spelling.info",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/spelling/ca-ES_spelling_multitoken.dict",
+      "sha256": "c6eb4eff8f944beacac8b13c9f1dda7e8f5d384904ec53b6d4ec3dd3b65d08fb",
+      "size": 6504398,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES_spelling_multitoken.dict",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/spelling/ca-ES_spelling_multitoken.info",
+      "sha256": "c72f5dc2d7c85f31eeb49c6003f3eb008cba262fb9aa678c60655e6ebd049b66",
+      "size": 873,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:catalan-pos-dict:3.4",
+        "artifact_sha256": "4afb148d5bef495ace6be1e68140658c0c1a43ccdfc9e1d0ef7d6642fb353269",
+        "artifact_inner_path": "org/languagetool/resource/ca/ca-ES_spelling_multitoken.info",
+        "license": "GPL-2.0-only (artifact POM); upstream ca/README.txt documents dual LGPL-2.1 OR GPL-2.0 - owner signed off 2026-09-23 (dual-license statements accepted)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/catalan-pos-dict/3.4/catalan-pos-dict-3.4.pom; upstream ca/README.txt"
+      }
+    },
+    {
+      "path": "ca/words/README.txt",
+      "sha256": "1ae61674fe4cfa17d9582deef4e7d721b91106db853c00efbd951028cdaeffb7",
+      "size": 209,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/README.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/added.txt",
+      "sha256": "c955e9f43c24ab0a41f7098e2d004b731022f81261cd9954ba1d33404c3df6d0",
+      "size": 1443,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/added.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/added_custom.txt",
+      "sha256": "30c7602fe9a69730e194dbe5f5b332fba6adf00f49af85d8c5358055c17d339b",
+      "size": 260,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/added_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/common_words.txt",
+      "sha256": "e390abaffb6e0c856a893db32bb6604a717bacd9560880fb43a2d8592ac2c3d5",
+      "size": 83119,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/common_words.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/compounds.txt",
+      "sha256": "d6ba1412a3f2f30b006257a55a98d1e7cc53d787fbd4e42bb1b33679fd16634f",
+      "size": 28115,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/compounds.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/do-not-synthesize.txt",
+      "sha256": "06ebdb482add2c103a3cde17eb7c1a2349437aa3ccc414bb267947188ea9c165",
+      "size": 1693,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/do-not-synthesize.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/entities.ent",
+      "sha256": "17a2584dc19f700435e9c4f397b28a5622137e50804908bf0d1f48c73af6cf31",
+      "size": 164464,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/entities.ent",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/hyphenated_words.txt",
+      "sha256": "edf27c1a27a0366a558cec82cd27bdbdcbbfde343b624f88c07c08cc093b4545",
+      "size": 194849,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/hyphenated_words.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/multiwords.txt",
+      "sha256": "be46f0a8ba5570913983d5f2ae1de83b4924d3084fecb02545f5a08003e2cf3e",
+      "size": 475497,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/multiwords.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/removed.txt",
+      "sha256": "3a8875b27481437f7ae7aaff0d407bbe1756dcee8f49846298e3df49be34d68f",
+      "size": 250,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/removed.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/removed_custom.txt",
+      "sha256": "b840a31465a40eaf6401e4262db9d9980cd81246e7ef23357cbc54bb6e8da31c",
+      "size": 223,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/removed_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/spelling-special.txt",
+      "sha256": "7567275cac5fd31617808fc393b3881f92a1761aa4361086c93c8580cc627adb",
+      "size": 87,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/spelling-special.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/spelling.txt",
+      "sha256": "fd9f9135f80231af6be307cdba7d50935fac5c9c3ded497c089e7abc2a06d4c8",
+      "size": 600,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/spelling.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/tagset.txt",
+      "sha256": "8a21dab37eee58cbc6cd943d3a69fd18b208be8ef0764f4baf35a3552240d254",
+      "size": 946,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/tagset.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "ca/words/verbs_classification.txt",
+      "sha256": "b5849cf7e997c2b0a33ab085d974d39b787dbadc03e637b6342d42df91863371",
+      "size": 202226,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/resource/ca/verbs_classification.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "core/Roman.sor",
+      "sha256": "11002fdb8c7039c1a71a5ba8f3a2b405548e993f8668066363d6e1fea58ca4b1",
+      "size": 944,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/resource/Roman.sor",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "core/disambiguation-global.xml",
+      "sha256": "5d248730a31a8ea0aad0638702d3f6208b04e2d537b7d7bc4a775ddf95b22758",
+      "size": 46111,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/resource/disambiguation-global.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "core/segment.srx",
+      "sha256": "93c166d02f9461d037e93d207429594396a0aaf24e249b161150646e5b60b5e6",
+      "size": 234987,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/resource/segment.srx",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "core/spelling_global.txt",
+      "sha256": "87899534d3a6924161f391e619f4ae7f22aa161aa2f08a9e3d57439e42324fe1",
+      "size": 474200,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/resource/spelling_global.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/dictionaries/english.dict",
+      "sha256": "f2a0ea88cff225d1073321ad8ad795c9aa8eb08613f1d74a88895bfe9b992142",
+      "size": 625361,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/english.dict",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/languagetool/english-pos-dict/0.6/english-pos-dict-0.6.pom"
+      }
+    },
+    {
+      "path": "en/dictionaries/english.info",
+      "sha256": "41cbd7b6d67d7b4af8240d560974f992a58da7a9e3f31d1e1f7521cea6cc1589",
+      "size": 99,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/english.info",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/languagetool/english-pos-dict/0.6/english-pos-dict-0.6.pom"
+      }
+    },
+    {
+      "path": "en/dictionaries/english_synth.dict",
+      "sha256": "b86fc704dbaa9d8088d2c66963ac66d295bf786827e80bc9b91a994ac698b318",
+      "size": 591310,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/english_synth.dict",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/languagetool/english-pos-dict/0.6/english-pos-dict-0.6.pom"
+      }
+    },
+    {
+      "path": "en/dictionaries/english_synth.info",
+      "sha256": "4ad141c83a5a5aef1354059327bb4f2c3aa38fd468e53232c3999dd119396523",
+      "size": 98,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/english_synth.info",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/languagetool/english-pos-dict/0.6/english-pos-dict-0.6.pom"
+      }
+    },
+    {
+      "path": "en/dictionaries/english_tags.txt",
+      "sha256": "1670adb3abfffb3ca9f02e78a614f386b7f16c8374b0afdbf19db1dd141de872",
+      "size": 543,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/english_tags.txt",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/languagetool/english-pos-dict/0.6/english-pos-dict-0.6.pom"
+      }
+    },
+    {
+      "path": "en/disambiguation.xml",
+      "sha256": "61b02a3b577c03e7a1197968238404f56915fcb862096fbf745ab3b3c77f7edc",
+      "size": 840186,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/disambiguation.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/en.sor",
+      "sha256": "ad78ab088ceb4a5b1858020facd818ac1df5433cead09e784833047691333d11",
+      "size": 7147,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/en.sor",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/en_AU.dict",
+      "sha256": "0213938d6a8c4f7723e8a1919ab43f067d889a841e0289dcddbc010e4982fd64",
+      "size": 716861,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_AU.dict",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_AU.info",
+      "sha256": "9e18f1cfb30b0d717196792217559ae14628aa11ffb90b2a818cba94003e96fd",
+      "size": 531,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_AU.info",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_CA.dict",
+      "sha256": "5bc4ea96428b9738a54a9c5891fe6b428cf817a299fe3f7903855243945cb2c8",
+      "size": 718706,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_CA.dict",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_CA.info",
+      "sha256": "85d7f84821de62b8cec7f29877cb52a8e03432122dd3d409668e09fd88ffda05",
+      "size": 436,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_CA.info",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_GB.dict",
+      "sha256": "9f059749aaa293dfd9bd64967adef1fbb4980eaa30ee6196a7b015d1b1241032",
+      "size": 720262,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_GB.dict",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_GB.info",
+      "sha256": "41784595e6048ad138966b88b7651779acb75c6bd1bb31e9a26a78ccaddde4b3",
+      "size": 518,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_GB.info",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_NZ.dict",
+      "sha256": "0298288f30a5fc9d33f755947a8e34734cfb81a5bccfca32d59437d5f4c1cd9d",
+      "size": 716647,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_NZ.dict",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_NZ.info",
+      "sha256": "c7c232c3492980728ab10e8061b591614cd664d20408dd50a63f764c3445a5ba",
+      "size": 682,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_NZ.info",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_US.dict",
+      "sha256": "9ca20ca1dd0bda6d6484331ab72459ffe49bd2624e506c63b1b47651c28451d2",
+      "size": 718075,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_US.dict",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/en_US.info",
+      "sha256": "7590576c518b51e0b87b05df9339499d5d7875fc141c5dc941266e1b2a718258",
+      "size": 759,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.languagetool:english-pos-dict:0.6",
+        "artifact_sha256": "2a3e96b49854e5275f8eb7a1bb5b3b85b82f687fed272f3043882ccc0b1634b1",
+        "artifact_inner_path": "org/languagetool/resource/en/hunspell/en_US.info",
+        "license": "LGPL-2.1-only (artifact POM); underlying hunspell dictionary provenance not documented upstream - owner signed off 2026-09-23 (acceptance recorded; provenance not verified)",
+        "license_verified": false,
+        "license_source": "upstream english-pos-dict POM; no hunspell license note in the LT checkout"
+      }
+    },
+    {
+      "path": "en/hunspell/ignore.txt",
+      "sha256": "ccd3991b486c0475a62f5f393439629c96f2a12a32012e644ee20b2e742dde35",
+      "size": 95877,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/ignore.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/prohibit.txt",
+      "sha256": "4bf35dc9dcb5e3c50935d447a06205eb7daa0ed160ecbc1a5112401f3c1641ea",
+      "size": 5025,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/prohibit.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/prohibit_custom.txt",
+      "sha256": "896e19eb9311d26e9e90b763e92b71f44e71ad21841bec07224dc5ebfefdb996",
+      "size": 112,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/prohibit_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling.txt",
+      "sha256": "1de4127c9427f0535e21d8e1a07da4eea7e40a7202a586fe93f698e1f9bd5308",
+      "size": 5891,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_custom.txt",
+      "sha256": "450257ba28a2cde9f4e05dd2a4b52c0027dd49cb7d906519311451d98818752e",
+      "size": 104,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_en-AU.txt",
+      "sha256": "79bb6480bbedef11b5168abbd70c091e88c38ff30867e5289ce21764d8542d55",
+      "size": 629,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-AU.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_en-AU_custom.txt",
+      "sha256": "e8ba4c634eee74bd475c9af14560e1c32300cb880ffd1131a12179a6761200a8",
+      "size": 423,
+      "source": {
+        "kind": "hand-authored",
+        "license": "LGPL-2.1-or-later",
+        "note": "Original audit rules / local accepted-word overlays (2027-01-01); public norm references; picky rules gated at level=picky"
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_en-CA.txt",
+      "sha256": "2d835a9c8e44cf676863f0c6c251221288a2c0133c08b3743eaa5cc6ac505507",
+      "size": 513,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-CA.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_en-GB.txt",
+      "sha256": "8490d4b9c54ef4b7785488f024856961db77deb848849299854cda6368d75146",
+      "size": 771,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-GB.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_en-NZ.txt",
+      "sha256": "73dabac2dae3bb20b5a7443e6a770c45d1b2696907dc5256c41b5e8bbe244210",
+      "size": 601,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-NZ.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_en-US.txt",
+      "sha256": "276bb0166ccd4818fa68a8f0708e74fbbd2b955547e209fe97fbef7d0791107b",
+      "size": 661,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-US.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_en-ZA.txt",
+      "sha256": "041bd4bf67f387f0dee8698985114498c23f32b7fb07fa75cbcc56d11e5e1268",
+      "size": 614,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_en-ZA.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/hunspell/spelling_merged.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/hunspell/spelling_merged.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/models/en-chunker.bin",
+      "sha256": "7861a0c2f134d9c12a022a1ba501e88bc7039f6db72b4140e1bafd1fb5ef76cc",
+      "size": 2560304,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "edu.washington.cs.knowitall:opennlp-chunk-models:1.5",
+        "artifact_sha256": "e7090de37093d2b91a0136f9e1e9cf60567bc27f72781cfdd083d86e342d7cb0",
+        "artifact_inner_path": "en-chunker.bin",
+        "license": "Apache-2.0 (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/edu/washington/cs/knowitall/opennlp-chunk-models/1.5/opennlp-chunk-models-1.5.pom"
+      }
+    },
+    {
+      "path": "en/models/en-pos-maxent.bin",
+      "sha256": "645a094f45a866687a617385233fd23ae8b0f5fa8b1b76996781a50c17bdcf3d",
+      "size": 5696197,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "edu.washington.cs.knowitall:opennlp-postag-models:1.5",
+        "artifact_sha256": "4d58462b891dbe478a8a68c8a93749af5bedd874af1974596a72f5667fffc8c9",
+        "artifact_inner_path": "en-pos-maxent.bin",
+        "license": "Apache-2.0 (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/edu/washington/cs/knowitall/opennlp-postag-models/1.5/opennlp-postag-models-1.5.pom"
+      }
+    },
+    {
+      "path": "en/models/en-token.bin",
+      "sha256": "2d0dd64ffb3d084382d7bdb65e7bd004c5001ba5503c36413d97c3e46321437c",
+      "size": 439890,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "edu.washington.cs.knowitall:opennlp-tokenize-models:1.5",
+        "artifact_sha256": "1c10141d547b9ae1de1238d5a9ec69db043289cd6f8caf0d7d2f14bbfcda9502",
+        "artifact_inner_path": "en-token.bin",
+        "license": "Apache-2.0 (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/edu/washington/cs/knowitall/opennlp-tokenize-models/1.5/opennlp-tokenize-models-1.5.pom"
+      }
+    },
+    {
+      "path": "en/rules/coherency.txt",
+      "sha256": "7892dccc45b0470f77f4b60d27e95cd91879885f48c0eb55a3885a2a2ba08b6a",
+      "size": 61245,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/coherency.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/contractions.txt",
+      "sha256": "8244e543b9743c5e53b830c3e788a7b50098960c73011c0252ee1cda79daebe0",
+      "size": 2927,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/contractions.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/det_a.txt",
+      "sha256": "658248ca07325973372506c99460c2563bf63281cf887de247d1bc60c545c18d",
+      "size": 8281,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/det_a.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/det_an.txt",
+      "sha256": "2f4d8329de649f1a5b3f6d9b116d8396b34f2efcf2d1b61cfa8056e16d42a952",
+      "size": 23085,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/det_an.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/diacritics.txt",
+      "sha256": "116f50bf038c50dcdc425fb877a3b2ed3476d9afb337914f4fc13c08871a2a39",
+      "size": 35462,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/diacritics.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-AU/grammar.xml",
+      "sha256": "f57b27d3b5930613dc22f0acd76a55f65a87813e4e9227aeabc1b25023f90850",
+      "size": 9223,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-AU/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-AU/local.xml",
+      "sha256": "d579828f59e709dffdc368995f4f93d2dfee4e58c5e890616b6cde1e73e67c2a",
+      "size": 46615,
+      "source": {
+        "kind": "hand-authored",
+        "license": "LGPL-2.1-or-later",
+        "note": "Original audit rules / local accepted-word overlays (2027-01-01); public norm references; picky rules gated at level=picky"
+      }
+    },
+    {
+      "path": "en/rules/en-CA/grammar.xml",
+      "sha256": "9f2a0b2bc31ba1c3cc265c7aec504a6465adb95a3dcd2c8db259a8d8b65e4acf",
+      "size": 10278,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-CA/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-GB/grammar.xml",
+      "sha256": "44585c22123ce849feffa699f1abae6ed2999f115ac9dc5ae93cddcb64d1a9be",
+      "size": 33878,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-GB/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-GB/replace.txt",
+      "sha256": "a4612d53f2445b5daf23cc959c9b26746c3d53df277f6e7704954ae1a7aa0b78",
+      "size": 2578,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-GB/replace.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-GB/style.xml",
+      "sha256": "fd3b38aa4d27c15417c4d8cee80c5e13057d573ca3ae2f880d5a0d0ab24fb8c8",
+      "size": 30583,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-GB/style.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-NZ/grammar.xml",
+      "sha256": "f57b27d3b5930613dc22f0acd76a55f65a87813e4e9227aeabc1b25023f90850",
+      "size": 9223,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-NZ/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-NZ/replace.txt",
+      "sha256": "a6b5bf265333b4ed4042c92181062fa1f3da0889610ecdac2c973a6c90745f34",
+      "size": 133,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-NZ/replace.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-US/grammar.xml",
+      "sha256": "3892f807ed8bc04cf7236d0660d6748cb5a2a255e4b7ca3cd11e7d3170687183",
+      "size": 53364,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-US/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-US/replace.txt",
+      "sha256": "d58b75555cf1283b6cbf80c08e41ff77e0a745abf5f6a7abdbc28e09dbbb76b9",
+      "size": 1939,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-US/replace.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/en-US/style.xml",
+      "sha256": "80ad00c87ad992adc66b7101140b11e5ad200122291fb442a5f54bad60a21ba5",
+      "size": 27458,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/en-US/style.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/grammar-l2-de.xml",
+      "sha256": "5e93fb6af3aa1e12cce335ba3b40c6b85a6bf7bbc8f631fdd0572bfb3df32c0b",
+      "size": 12289,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/grammar-l2-de.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/grammar-l2-fr.xml",
+      "sha256": "7ebab797ce181fbe37dad0c6c5100ccd08c27b9fe3b8327120e9d31acc71d9e0",
+      "size": 1932,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/grammar-l2-fr.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/grammar.xml",
+      "sha256": "e1e3c75fa2304925962f7b798e4e051c559f8484d06dfb8cf1fbd6bc31b4f0bb",
+      "size": 8299856,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/redundancies.txt",
+      "sha256": "83971b92ca0be865ed3dc05c1e62328a5887472a4e1478b20535d5cdcb1dc371",
+      "size": 23595,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/redundancies.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/remote-rule-filters.xml",
+      "sha256": "ea57b4f63374d19363ac30e29516c4c10f50293ed2a232b019c1ea029dfe4de5",
+      "size": 182589,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/remote-rule-filters.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/replace.txt",
+      "sha256": "0441eed8b4143cae9e9ef2cc213da65eb3c9602f1f8dd970a90ac197488083a0",
+      "size": 9845,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/replace.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/replace_custom.txt",
+      "sha256": "5746fe9aedececf1874ec080035c043e490c3f8cff4aa175ed0dc5007e6b27b3",
+      "size": 432,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/replace_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/replace_profanity.txt",
+      "sha256": "3c4ce23d58640f39e9d9d0bc0b2e619541ecf3488b6ffbb4a9c82e3b38ba197b",
+      "size": 6446,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/replace_profanity.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/style.xml",
+      "sha256": "c9fe4a6491b17d16172ec637c47da9111fe5f2d7099f5f46bbfe00db92461a46",
+      "size": 763772,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/style.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/synonyms.txt",
+      "sha256": "1278b27a6e5462766a0608a3698a1fbf672372f27841fb9e031ec7108866a6f5",
+      "size": 2070,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/synonyms.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/wordiness.txt",
+      "sha256": "8aa69517b8aab6a8b75238ae6d95fcf46ba3c927de9e7338a2aa2fb5c3cac60a",
+      "size": 28458,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/wordiness.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/rules/wrongWordInContext.txt",
+      "sha256": "784ac0287d6a31cb142cb6c12de25b700099c3b4ecc02be4231ef0e278b5e87d",
+      "size": 2576,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/rules/en/wrongWordInContext.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/added.txt",
+      "sha256": "ac48758904839439ff46c2b893cd7c6e80237d6a5bf073f591ab6c175835a7a2",
+      "size": 11519,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/added.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/added_custom.txt",
+      "sha256": "30c7602fe9a69730e194dbe5f5b332fba6adf00f49af85d8c5358055c17d339b",
+      "size": 260,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/added_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/agid-readme.txt",
+      "sha256": "d985252641fc2aa7545d70cfdd4dbaf24f5f947965f4333d8b86fdcbbf7720b3",
+      "size": 14942,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/agid-readme.txt",
+        "license": "Word-list provenance documentation (AGID (c) Kevin Atkinson; Moby/WordNet terms); exact terms undocumented - owner signed off 2026-09-23 (acceptance recorded; terms not verified)",
+        "license_verified": false,
+        "license_source": "upstream en/agid-readme.txt"
+      }
+    },
+    {
+      "path": "en/words/common_words.txt",
+      "sha256": "7e5e13beeb538ae737f2072aeaf8a097c15d8d5d4a4826413860c56097fde0dd",
+      "size": 77900,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/common_words.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/compounds.txt",
+      "sha256": "be0a491fba8bf0b8c8c4d5e4b5b3f8c6cc4bef6264c69dc3a5d918691fc1657d",
+      "size": 142748,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/compounds.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/confusion_set_candidates.txt",
+      "sha256": "d4ce1b75c3b3de7b0d08f65e0d7bc449c78f648fcbb65eff85fd736161b38612",
+      "size": 19567,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/confusion_set_candidates.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/confusion_sets.txt",
+      "sha256": "2d4affcb4a6c94311f90412c9634108822cf7598066303a68e00be329c18eda4",
+      "size": 96230,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/confusion_sets.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/confusion_sets_extended.txt",
+      "sha256": "7fc757f24917bc051ac4c8505e18a277c76615130a595e3d7421cdf76c9b3324",
+      "size": 810248,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/confusion_sets_extended.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/confusion_sets_l2_de.txt",
+      "sha256": "433a3903321cb163dae1d53d8a7bdc63d655d11380cfde263755c612f0f533df",
+      "size": 13152,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/confusion_sets_l2_de.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/confusion_sets_l2_es.txt",
+      "sha256": "d600fe35771ff20d6865ec961a79ebf97353ab67a3b5d413350e5ebee11eeabc",
+      "size": 5142,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/confusion_sets_l2_es.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/confusion_sets_l2_fr.txt",
+      "sha256": "344934aa7b3b56fa89afbe6f19bcb82ecf6aaf6f9b12d9290935f46c4a463205",
+      "size": 37483,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/confusion_sets_l2_fr.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/confusion_sets_l2_nl.txt",
+      "sha256": "0962c4cd89c37b0f1bbceb51f01eedfd2bdf19b3004a4571b0d737d506103643",
+      "size": 2115,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/confusion_sets_l2_nl.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/confusion_sets_l2_nl_wip.txt",
+      "sha256": "4e7ee270f795a471e1db74ed778e6730603ee7779e3218b97018b2e7b78b779f",
+      "size": 93345,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/confusion_sets_l2_nl_wip.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/do-not-synthesize.txt",
+      "sha256": "77a8448dd1175c3a874f8fea039419043c5029b47c11d53643ccd935a0d09f50",
+      "size": 461,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/do-not-synthesize.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/en-US-GB.txt",
+      "sha256": "027da1d54eb2b35862f9145ffde8e0d8110b93dc2fd5c68708bc3629d4287728",
+      "size": 116515,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/en-US-GB.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/errors.txt",
+      "sha256": "c237f3269446e0435e64d9257c93f3ae4609301bcbefc45ea6b0d365be1e1abc",
+      "size": 83,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/errors.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/filter-archaic.txt",
+      "sha256": "e24bfd4e4b8a730fa739eef675ab1eb961dd442c82e731bfd628100ad118726c",
+      "size": 584,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/filter-archaic.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/filter-minus.txt",
+      "sha256": "92bc7e328f3684346497998cad59ab23bee7b436590e77e2ecfb50c1097b63dc",
+      "size": 102025,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/filter-minus.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/multiwords.txt",
+      "sha256": "969a01138b389c71500606bed85f2330426a4bb8ae30c31215afc124bce6bd17",
+      "size": 154039,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/multiwords.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/numbers.txt",
+      "sha256": "ef17c65eb8fb6942dc933775728b554d40a274437cfb65e04e58fb29f8685895",
+      "size": 1908,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/numbers.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/partlycountable.txt",
+      "sha256": "7e224d8f8af7e7ae0e532d7f7b9edf4e850119b44cf25f81936c5a03af6669d1",
+      "size": 28123,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/partlycountable.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/pos-readme.txt",
+      "sha256": "cda4a732ed9abf953fbfa9abab1d5dab4a2a42eb94a6a002e26ea405ae1c4340",
+      "size": 4045,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/pos-readme.txt",
+        "license": "Word-list provenance documentation (Moby Part-of-Speech II / WordNet); exact terms undocumented - owner signed off 2026-09-23 (acceptance recorded; terms not verified)",
+        "license_verified": false,
+        "license_source": "upstream en/pos-readme.txt"
+      }
+    },
+    {
+      "path": "en/words/removed.txt",
+      "sha256": "d34555d63c6a7c97cce1e48feef71e960acd2cf003d2863460c78a3d9da75b0c",
+      "size": 903,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/removed.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/removed_custom.txt",
+      "sha256": "b840a31465a40eaf6401e4262db9d9980cd81246e7ef23357cbc54bb6e8da31c",
+      "size": 223,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/removed_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/specific_case.txt",
+      "sha256": "aa82462f1dcdee4afa873e818911aab45b88f8edda0b830b295b3c416cfce53f",
+      "size": 86973,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/specific_case.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/tagset.txt",
+      "sha256": "e64d19125792926f8bd8af98b465fa5f130eb54ea322139e97e56dfe0c80f21c",
+      "size": 3336,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/tagset.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/uncountable.txt",
+      "sha256": "a33960047b0626bd498bc55e87aa4f29fe66741f48c095f4070ee0e43e38e53d",
+      "size": 63541,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/uncountable.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "en/words/word_definitions.txt",
+      "sha256": "a11b79986b4dd9d80caf4fd8333d322cc09eac80fd5fd5b225bae2a17775a0d8",
+      "size": 33748,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/en/src/main/resources/org/languagetool/resource/en/word_definitions.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/dictionaries/es-ES.dict",
+      "sha256": "a3026f6457f2bf7bbf501f7d1c10a3a54bcdb10c8387da107532c934d75a39d3",
+      "size": 2603354,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:spanish-pos-dict:2.5",
+        "artifact_sha256": "f5cf2f9939c0fd17dd0cad75a8fd05893c7a0c035bbf159b5dc8f81740271b9a",
+        "artifact_inner_path": "org/languagetool/resource/es/es-ES.dict",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/spanish-pos-dict/2.5/spanish-pos-dict-2.5.pom"
+      }
+    },
+    {
+      "path": "es/dictionaries/es-ES.info",
+      "sha256": "10e0e91608037639f2fb6d1def77f481cd93a631cfaee4853dcfe14558f3ece5",
+      "size": 664,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:spanish-pos-dict:2.5",
+        "artifact_sha256": "f5cf2f9939c0fd17dd0cad75a8fd05893c7a0c035bbf159b5dc8f81740271b9a",
+        "artifact_inner_path": "org/languagetool/resource/es/es-ES.info",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/spanish-pos-dict/2.5/spanish-pos-dict-2.5.pom"
+      }
+    },
+    {
+      "path": "es/dictionaries/es-ES_synth.dict",
+      "sha256": "25665f3ab9690f8c15e7c6efddf2973bd887545b79e43f08545554813a3c4c95",
+      "size": 1895870,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:spanish-pos-dict:2.5",
+        "artifact_sha256": "f5cf2f9939c0fd17dd0cad75a8fd05893c7a0c035bbf159b5dc8f81740271b9a",
+        "artifact_inner_path": "org/languagetool/resource/es/es-ES_synth.dict",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/spanish-pos-dict/2.5/spanish-pos-dict-2.5.pom"
+      }
+    },
+    {
+      "path": "es/dictionaries/es-ES_synth.info",
+      "sha256": "c76f93f31b93ac5f11e569c23fe574d3d81649d3fe498c838dbeabbde6ceb651",
+      "size": 99,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:spanish-pos-dict:2.5",
+        "artifact_sha256": "f5cf2f9939c0fd17dd0cad75a8fd05893c7a0c035bbf159b5dc8f81740271b9a",
+        "artifact_inner_path": "org/languagetool/resource/es/es-ES_synth.info",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/spanish-pos-dict/2.5/spanish-pos-dict-2.5.pom"
+      }
+    },
+    {
+      "path": "es/dictionaries/es-ES_tags.txt",
+      "sha256": "56d69729f576d88e2ea7aff7b50d853be978f615f8555f6d4bba7ab9abfb1ce5",
+      "size": 25101,
+      "source": {
+        "kind": "maven-artifact",
+        "coords": "org.softcatala:spanish-pos-dict:2.5",
+        "artifact_sha256": "f5cf2f9939c0fd17dd0cad75a8fd05893c7a0c035bbf159b5dc8f81740271b9a",
+        "artifact_inner_path": "org/languagetool/resource/es/es-ES_tags.txt",
+        "license": "LGPL-2.1-only (artifact POM)",
+        "license_verified": true,
+        "license_source": "https://repo1.maven.org/maven2/org/softcatala/spanish-pos-dict/2.5/spanish-pos-dict-2.5.pom"
+      }
+    },
+    {
+      "path": "es/disambiguation.xml",
+      "sha256": "d2caa2b8613c0d6b0274586595064361845b34b03971770c803e39838ae77602",
+      "size": 339156,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/disambiguation.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/es.sor",
+      "sha256": "34e4e1aa9571dd76282f3fd8656b2b29cf7c1c283d36a91d2b79d38b7fa69d26",
+      "size": 5763,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/es.sor",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/hunspell/ignore.txt",
+      "sha256": "d1721c849ce8bc7287bde94954d1cb3b67575b8ff16d07923ee1c4e2a886017a",
+      "size": 476,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/hunspell/ignore.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/hunspell/prohibit.txt",
+      "sha256": "08bcc37896c36d64e7e1b066a304c0749d01ce974a116cbb0599639738081563",
+      "size": 270,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/hunspell/prohibit.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/hunspell/spelling.txt",
+      "sha256": "b767c65a6f8ca830bb7bc1c7944695ff40c6d133e11f31e03e3f4ee09194bcd8",
+      "size": 71408,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/hunspell/spelling.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/confusion_pairs.txt",
+      "sha256": "1fd1fe134e54961e7a6ed8272c5f99874440841298a0e33b66595705d236ef6a",
+      "size": 27701,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/confusion_pairs.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/el.txt",
+      "sha256": "fda90977cc8fc4bd01fa9b577552edf16f6dfb0e6e8b5a527b9399965a80f9a4",
+      "size": 656,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/el.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/grammar.xml",
+      "sha256": "84675ae011c41b691b4ab8c11b9ef8880f53864f7335a084fd469068aaf62ef6",
+      "size": 2138747,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/grammar.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/local-audit.xml",
+      "sha256": "6602a92c6cadcd714548c7c9a381417e9dd007c02ba7c9d783709ef2f9888237",
+      "size": 43216,
+      "source": {
+        "kind": "hand-authored",
+        "license": "LGPL-2.1-or-later",
+        "note": "Original audit rules / local accepted-word overlays (2027-01-01); public norm references; picky rules gated at level=picky"
+      }
+    },
+    {
+      "path": "es/rules/local.xml",
+      "sha256": "dc62879400139feedfe136f083a5e97b9f1c884025f6f20889cb382cc62b4baa",
+      "size": 22030,
+      "source": {
+        "kind": "hand-authored",
+        "license": "LGPL-2.1-or-later",
+        "license_source": "PerfectLingua project LICENSE",
+        "note": "Hand-authored Spanish local rules (Phase 4): demonstrative agreement with phrase corrections, lexical subject-verb agreement, subjunctive/indicative selection, conditional apodosis, and a-tu pronoun; see docs/spanish-rule-coverage.md"
+      }
+    },
+    {
+      "path": "es/rules/remote-rule-filters.xml",
+      "sha256": "b038ccaade4f15010c6f6c5dbbddacd400359e1cf70fb311d6379af737921a23",
+      "size": 76665,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/remote-rule-filters.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/replace.txt",
+      "sha256": "cf0c742753478ff30ad03367f8ea01525acab39913b1752b37d06a6cd5179bb2",
+      "size": 6541,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/replace.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/replace_custom.txt",
+      "sha256": "5746fe9aedececf1874ec080035c043e490c3f8cff4aa175ed0dc5007e6b27b3",
+      "size": 432,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/replace_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/replace_verbs.txt",
+      "sha256": "1580320fb5a81889b32970a63f1075cc57cbac5ee4b8375379c5eb514fef80df",
+      "size": 843,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/replace_verbs.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/style.xml",
+      "sha256": "e45426d2d1070d89ca43b906a31052d11d45582f8cfd79b77abe848e24aa8abe",
+      "size": 49905,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/style.xml",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/synonyms.txt",
+      "sha256": "9d5201f80c303bde34ef956c5211c58163fce247db15f5d3dd8051cd12aeaba8",
+      "size": 2629,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/synonyms.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/wikipedia.txt",
+      "sha256": "a0a6ad102bf64d7723752f2c6a00c21848b0b5ba6f33e3649a71a007c324bec8",
+      "size": 8506,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/wikipedia.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/rules/wrongWordInContext.txt",
+      "sha256": "0f0472a6364601e60825088ac73cb4959500a26ce5b3fdf0185f21d1d873a7a5",
+      "size": 691,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/rules/es/wrongWordInContext.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/added.txt",
+      "sha256": "683a17d2a9518e25675706190045198f0fbe5a07f00ab4f6f1b553254212006a",
+      "size": 242605,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/added.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/added_custom.txt",
+      "sha256": "30c7602fe9a69730e194dbe5f5b332fba6adf00f49af85d8c5358055c17d339b",
+      "size": 260,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/added_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/common_words.txt",
+      "sha256": "d2aa7c2399a819276e19e5ee729cde9990ba0c14bdc695eec02105ce6c5b4bb2",
+      "size": 83073,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/common_words.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/compounds.txt",
+      "sha256": "25918e9cd40a23a5db5746b885b454cdbfc88d55797eccaadbb577c194bbc939",
+      "size": 8543,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/compounds.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/confusion_set_candidates.txt",
+      "sha256": "d3dfff13cf42ed8003fbaa504ab217a79b9630ca51d0a003e35628e2c3b1652c",
+      "size": 1582,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/confusion_set_candidates.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/confusion_sets.txt",
+      "sha256": "e05f802d8340a1ab97d7689383113518da667a2a1183932ea7bd01271e460238",
+      "size": 1710,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/confusion_sets.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/entities.ent",
+      "sha256": "4cbfd5bc898ab3bab2e4e25b9313a9812a6b017a13c43d7450d0b37d2cbcc2db",
+      "size": 91285,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/entities.ent",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/hyphenated_words.txt",
+      "sha256": "6088c25b42a82cc2cd325e43ea39999fac20da5af262cc951bad0661531317e1",
+      "size": 4832,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/hyphenated_words.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/multiwords.txt",
+      "sha256": "52cee88c075bb2f23f70897ec48c0e86baf5360394d2e9a1b2ecf4aeac1dbc26",
+      "size": 414478,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/multiwords.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/removed.txt",
+      "sha256": "366590275f6a2f58da431f4ce088d871b945648030fdc4a43cabcc1be5802fb9",
+      "size": 784,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/removed.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/removed_custom.txt",
+      "sha256": "b840a31465a40eaf6401e4262db9d9980cd81246e7ef23357cbc54bb6e8da31c",
+      "size": 223,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/removed_custom.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/tagset.txt",
+      "sha256": "ef75b9a4346e7f06134978bc03e254451c632aadcfabc3f9a2c79aebbb605bfd",
+      "size": 2951,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/tagset.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/test-tagged.txt",
+      "sha256": "dcd34892f8c8effb398b49f3541521b7aeafe884a43405e1c4deab1d46943ebd",
+      "size": 48,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/test-tagged.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/test.txt",
+      "sha256": "d10bd68fd20bcea27a4f720ba94bb6e4d32fd2cec8d2778ca33c7c41e3987b84",
+      "size": 15,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/test.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "es/words/verb_noun.txt",
+      "sha256": "41312a1c5994ee462dcab51e4a4fe556749a83514605cae3612db7f538f3a636",
+      "size": 49363,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/resource/es/verb_noun.txt",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "messages/MessagesBundle.properties",
+      "sha256": "ae2951dc5a2c13819f3761133df2072095fa64b0be2f3eed88e4a12943128414",
+      "size": 14268,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/MessagesBundle.properties",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "messages/MessagesBundle_ca.properties",
+      "sha256": "8ac07835bd48f36312f5df1f0cc93c048850d8c822d3733705aecbd1e0b4aeac",
+      "size": 16055,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/ca/src/main/resources/org/languagetool/MessagesBundle_ca.properties",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "messages/MessagesBundle_en.properties",
+      "sha256": "ae2951dc5a2c13819f3761133df2072095fa64b0be2f3eed88e4a12943128414",
+      "size": 14268,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/MessagesBundle_en.properties",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "messages/MessagesBundle_es.properties",
+      "sha256": "04554cf1ddc007d4f48137212a0102a4bfbaeab49e5022a76d09cc0ed6ba6460",
+      "size": 16165,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-language-modules/es/src/main/resources/org/languagetool/MessagesBundle_es.properties",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "schemas/bitext.xsd",
+      "sha256": "631725e4882f017d5adde62fe754a84a7ce01a9cbddabdde0c08111a5eddee48",
+      "size": 6038,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/rules/bitext.xsd",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "schemas/disambiguation.xsd",
+      "sha256": "47caff47a90585f9ab4f8972df4e1b841cfd4c8105123b1bdef40ce715a4a21a",
+      "size": 6584,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/resource/disambiguation.xsd",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "schemas/pattern.xsd",
+      "sha256": "776ab05bf717a5733b71d81a6dd26251b19aee87fd00337e47ecd6c7fead3cad",
+      "size": 13066,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/rules/pattern.xsd",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    },
+    {
+      "path": "schemas/rules.xsd",
+      "sha256": "e5540a15dc1ddb9452a1603a19ad3e71f555a6233c470570df8bb7419d879ef0",
+      "size": 15178,
+      "source": {
+        "kind": "upstream",
+        "upstream_path": "languagetool-core/src/main/resources/org/languagetool/rules/rules.xsd",
+        "license": "LGPL-2.1-or-later (LanguageTool resource; per-file license varies, see licenses/README.md and THIRD_PARTY_NOTICES.md)",
+        "license_verified": false
+      }
+    }
+  ],
+  "generated_by": "tools/lt-sync/lt_sync.py add-local"
+}

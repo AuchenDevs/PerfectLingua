@@ -1,0 +1,39 @@
+# A POS tag dictionary that's used as an addition (or as a fix) to catalan.dict
+# These words are candidates to be added (or fixed) in catalan.dict in the future
+# File Encoding: UTF-8
+# Format: fullform baseform postags (tab separated)
+########## Dictionary fixes ##########
+########## Additions ##########
+Eisenkot	Eisenkot	NPCNSP0
+Natzaret	Natzaret	NPCSG00
+antiàrab	antiàrab	AQ0CS0
+antiàrabs	antiàrab	AQ0CP0
+cajun	cajun	AQ0CS0
+cajuns	cajun	AQ0CP0
+cubanoamericana	cubanoamericà	AQ0FS0
+cubanoamericanes	cubanoamericà	AQ0FP0
+cubanoamericans	cubanoamericà	AQ0MP0
+cubanoamericà	cubanoamericà	AQ0MS0
+ecoindústria	ecoindústria	NCFS000
+ecoindústries	ecoindústria	NCFP000
+extrabíblic	extrabíblic	AQ0MS0
+extrabíblica	extrabíblic	AQ0FS0
+extrabíblics	extrabíblic	AQ0MP0
+extrabíbliques	extrabíblic	AQ0FP0
+microdrama	microdrama	NCMS000
+microdrames	microdrama	NCMP000
+musulmanocristiana	musulmanocristià	AQ0FS0
+musulmanocristianes	musulmanocristià	AQ0FP0
+musulmanocristians	musulmanocristià	AQ0MP0
+musulmanocristià	musulmanocristià	AQ0MS0
+postalfabetisme	postalfabetisme	NCMS000
+preceràmic	preceràmic	AQ0MS0
+preceràmica	preceràmic	AQ0FS0
+preceràmics	preceràmic	AQ0MP0
+preceràmiques	preceràmic	AQ0FP0
+prepublicacions	prepublicació	NCFP000
+prepublicació	prepublicació	NCFS000
+superinclusiu	superinclusiu	AQ0MS0
+superinclusius	superinclusiu	AQ0MP0
+superinclusiva	superinclusiu	AQ0FS0
+superinclusives	superinclusiu	AQ0FP0

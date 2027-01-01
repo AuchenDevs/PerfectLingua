@@ -1,0 +1,28 @@
+[package]
+name = "lt-http"
+description = "LanguageTool v2-compatible HTTP API for PerfectLingua"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# Not publishable: depends on the internal `lt` facade crate (name taken).
+publish = false
+
+[features]
+# Compile-time default for the minimal three-language deployment when
+# LT_LANGUAGES is unset (the allowlist still only filters the HTTP catalogue;
+# all language modules remain compiled into `lt`).
+minimal-languages = []
+
+[dependencies]
+lt = { workspace = true }
+lt-core = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_urlencoded = { workspace = true }
+regex = { workspace = true }
+
+[dev-dependencies]
+axum-test = "17"
+tower = { version = "0.5", features = ["util"] }

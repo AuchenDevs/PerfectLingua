@@ -1,0 +1,23 @@
+[package]
+name = "lt-wasm"
+description = "wasm-bindgen bindings for the PerfectLingua engine"
+version = "0.2.8"
+edition = "2021"
+license = "LGPL-2.1-or-later"
+# Not published on crates.io: the wasm bindings ship through npm as
+# `perfectlingua-wasm` (see scripts/release/publish-wasm.sh).
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+lt = { workspace = true }
+lt-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = { workspace = true }
+js-sys = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+console_error_panic_hook = { workspace = true }

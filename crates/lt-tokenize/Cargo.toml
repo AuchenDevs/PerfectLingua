@@ -1,0 +1,19 @@
+[package]
+name = "lt-tokenize"
+description = "Sentence splitting and word tokenization with UTF-8 byte offsets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+lt-core = { workspace = true }
+lt-data = { workspace = true }
+regex = { workspace = true }
+fancy-regex = "0.14"
+quick-xml = { workspace = true }
+# NOTE: no dev-dependency on `lt-tagger` here. `lt-tagger` depends on
+# `lt-tokenize`, so a dev-dependency back-edge makes both crates
+# unpublishable to crates.io (dev-dependencies take part in publish
+# resolution). The contraction test that needs the real tagger lives in
+# `crates/lt-tagger/tests/english_tokenizer.rs` instead.

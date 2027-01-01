@@ -1,0 +1,35 @@
+# Local accepted-word overlay for en-AU (loaded after upstream spelling_en-AU.txt).
+# Australian terms and variants that should not be spelling errors (audit 2027-01-01 §5).
+arvo
+servo
+brekkie
+ute
+utes
+doona
+esky
+cuppa
+eggplant
+zucchini
+capsicum
+coriander
+prawn
+lollies
+footpath
+postcode
+enrolment
+fulfilment
+instalment
+skilful
+ageing
+likeable
+sizeable
+storey
+storeys
+kerb
+tyre
+cheque
+pyjamas
+mum
+programme
+programmes
+mom

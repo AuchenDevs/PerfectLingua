@@ -1,0 +1,32 @@
+[package]
+name = "lt"
+description = "Public facade crate for PerfectLingua: Engine, EngineBuilder, re-exports"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# Not publishable: the crates.io name `lt` belongs to a third party. The
+# publishable facade is `perfectlingua` (crates/perfectlingua, lib name `lt`).
+publish = false
+
+[dependencies]
+lt-core = { workspace = true }
+lt-tokenize = { workspace = true }
+lt-tagger = { workspace = true }
+lt-spell = { workspace = true }
+lt-chunk = { workspace = true }
+lt-disambig = { workspace = true }
+lt-data = { workspace = true }
+lt-lindera = { workspace = true }
+lt-pattern = { workspace = true }
+regex = { workspace = true }
+aho-corasick = { workspace = true }
+fancy-regex = { workspace = true }
+rustc-hash = { workspace = true }
+unicode-normalization = { workspace = true }
+# Language identification. Not exposed from `lt-core`, which is published to
+# crates.io; the `Model` trait lives there and this is the implementation.
+fasttext-pure-rs = { workspace = true }
+
+[dev-dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

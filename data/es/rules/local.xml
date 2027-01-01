@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hand-authored Spanish rules added by PerfectLingua.
+
+  This file is NOT part of the upstream LanguageTool rule set. It lives in a
+  separate file so `tools/lt-sync/lt_sync.py import` never overwrites local
+  improvements (the manifest records it as `hand-authored`). The engine loads
+  it in addition to `grammar.xml`/`style.xml`; see `new_spanish` in
+  `crates/lt/src/pipeline.rs` and `docs/differences.md` #8 for the resulting
+  divergence from the Java engine.
+
+  Coverage: demonstrative pronoun subjects whose verb disagrees in number.
+  Java only catches this when a full noun phrase follows the demonstrative
+  (`AGREEMENT_SUBJECT_VERB_SG_PL`), so `Estos es ...` and `Este son ...` go
+  unreported there. Personal pronouns (`Ella son ...`) are already handled by
+  the upstream `AGREEMENT_PRONOUNSUBJECT_VERB`.
+
+  `esto/eso/aquello` (neuter) are deliberately excluded: `Esto son los
+  motivos` is accepted by RAE, so flagging it would create false positives.
+-->
+<rules lang="es">
+    <category id="AGREEMENT_DEMONSTRATIVE" name="Concordancia demostrativo-verbo" type="inconsistency">
+        <rulegroup id="AGREEMENT_DEMONSTRATIVE_VERB" name="concordancia demostrativo-verbo">
+            <!-- plural demonstrative + singular verb: `Estos es ...` -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">estos|estas|esos|esas|aquellos|aquellas</token>
+                    <marker>
+                        <token postag="V.[IS].3S." postag_regexp="yes" inflected="yes" regexp="yes">estar|ser|seguir|continuar|tener|parecer|mostrar|ofrecer|merecer<exception postag="V.[ISM]..P..|_possible_NP|.*LOC_ADV.*" postag_regexp="yes"/></token>
+                    </marker>
+                </pattern>
+                <message>Posible error de concordancia: el sujeto es plural, pero el verbo está en singular.</message>
+                <suggestion><match no="3" postag="(V.[IS].3)S." postag_regexp="yes" postag_replace="$1P."/></suggestion>
+                <example correction="son">Estos <marker>es</marker> un problema.</example>
+                <example correction="son">Estas <marker>es</marker> muy buenas.</example>
+                <example correction="están">Esos <marker>está</marker> muy buenos.</example>
+                <example correction="tienen">Aquellos <marker>tiene</marker> sed.</example>
+                <example>Estos son un problema.</example>
+                <example>Estas son muy buenas.</example>
+            </rule>
+            <!-- singular demonstrative + plural verb + plural predicate:
+                 the complete correction is plural demonstrative + plural verb
+                 (`Esa son las razones` -> `Esas son las razones`). -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <marker>
+                        <token regexp="yes">este|esta|ese|esa|aquel|aquella</token>
+                        <token postag="V.[IS].3P." postag_regexp="yes" regexp="yes" inflected="yes">estar|ser|seguir|continuar|tener|parecer|mostrar|ofrecer|merecer<exception postag="V.[ISM]..S..|_possible_NP|.*LOC_ADV.*" postag_regexp="yes"/></token>
+                    </marker>
+                    <token min="0" max="2" postag="RG|.*LOC_ADV.*" postag_regexp="yes"/>
+                    <token postag="D...P.|N..P.*|A...P.*|P...P.*|VMP00P." postag_regexp="yes"/>
+                </pattern>
+                <message>Posible error de concordancia: el verbo está en plural; el demostrativo debe ir también en plural.</message>
+                <suggestion><match no="2" postag="(DD0.)S(0)" postag_regexp="yes" postag_replace="$1P$2"/> <match no="3"/></suggestion>
+                <example correction="Esas son">Esa son las razones.</example>
+                <example correction="Esos son">Ese son los motivos.</example>
+                <example correction="Estas son">Esta son muy buenas.</example>
+                <example correction="Estos son">Este son buenos.</example>
+                <example>Esas son las razones.</example>
+                <example>Esos son los motivos.</example>
+            </rule>
+            <!-- singular demonstrative + plural verb + singular/neutral predicate:
+                 the verb must be singular (`Esta son muy buena` -> `Esta es...`). -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">este|esta|ese|esa|aquel|aquella</token>
+                    <marker>
+                        <token postag="V.[IS].3P." postag_regexp="yes" regexp="yes" inflected="yes">estar|ser|seguir|continuar|tener|parecer|mostrar|ofrecer|merecer<exception postag="V.[ISM]..S..|_possible_NP|.*LOC_ADV.*" postag_regexp="yes"/></token>
+                    </marker>
+                    <token min="0" max="2" postag="RG|.*LOC_ADV.*" postag_regexp="yes"/>
+                    <token postag="D...S.|N..S.*|A...S.*|P...S.*|VMP00S." postag_regexp="yes"/>
+                </pattern>
+                <message>Posible error de concordancia: el sujeto es singular, pero el verbo está en plural.</message>
+                <suggestion><match no="3" postag="(V.[IS].3)P." postag_regexp="yes" postag_replace="$1S."/></suggestion>
+                <example correction="es">Esta <marker>son</marker> muy buena.</example>
+                <example correction="es">Ese <marker>son</marker> un problema.</example>
+                <example correction="está">Este <marker>están</marker> muy bueno.</example>
+                <example correction="tiene">Esta <marker>tienen</marker> sed.</example>
+                <example>Esta es muy buena.</example>
+                <example>Ese es un problema.</example>
+            </rule>
+            <!-- `Este son`: `son` is also a masculine noun, so the
+                 disambiguator reads `Este son` as the valid noun phrase
+                 "this tune" and drops the verb reading. Match it on the noun
+                 reading, but only when another singular phrase follows: a verb
+                 right after `son` is the valid `Este son es ...`. -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token postag="DD0MS0">este</token>
+                    <marker>
+                        <token postag="NCMS000">son</token>
+                    </marker>
+                    <token min="0" max="2" postag="RG|.*LOC_ADV.*" postag_regexp="yes"/>
+                    <token postag="D...S.|N..S.*|A...S.*|P...S.*|VMP00S." postag_regexp="yes"/>
+                </pattern>
+                <message>Posible error de concordancia: «Este» es singular, pero «son» es plural.</message>
+                <suggestion>es</suggestion>
+                <example correction="es">Este <marker>son</marker> un problema.</example>
+                <example>Este son es bonito.</example>
+                <example>Este son, un clásico, es bonito.</example>
+            </rule>
+            <!-- `Este son` + plural predicate: complete correction changes the
+                 demonstrative to plural and keeps the plural verb `son`. -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <marker>
+                        <token postag="DD0MS0">este</token>
+                        <token postag="NCMS000">son</token>
+                    </marker>
+                    <token min="0" max="2" postag="RG|.*LOC_ADV.*" postag_regexp="yes"/>
+                    <token postag="D...P.|N..P.*|A...P.*|P...P.*|VMP00P." postag_regexp="yes"/>
+                </pattern>
+                <message>Posible error de concordancia: «Este» es singular y debe concordar en plural con «son» y el predicado.</message>
+                <suggestion><match no="2" postag="(DD0.)S(0)" postag_regexp="yes" postag_replace="$1P$2"/> <match no="3"/></suggestion>
+                <example correction="Estos son">Este son los motivos.</example>
+                <example correction="Estos son">Este son muy buenos.</example>
+                <example>Estos son los motivos.</example>
+                <example>Este son es bonito.</example>
+            </rule>
+            <!-- plural demonstrative + singular verb + singular adjective:
+                 the complete correction is singular demonstrative + singular verb
+                 (`Estas es muy buena` -> `Esta es muy buena`). -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <marker>
+                        <token regexp="yes">estos|estas|esos|esas|aquellos|aquellas</token>
+                        <token postag="V.[IS].3S." postag_regexp="yes" regexp="yes" inflected="yes">estar|ser|seguir|continuar|tener|parecer|mostrar|ofrecer|merecer<exception postag="V.[ISM]..P..|_possible_NP|.*LOC_ADV.*" postag_regexp="yes"/></token>
+                    </marker>
+                    <token min="0" max="2" postag="RG|.*LOC_ADV.*" postag_regexp="yes"/>
+                    <token postag="A...S.*|VMP00S." postag_regexp="yes"/>
+                </pattern>
+                <message>Posible error de concordancia: el demostrativo es plural, pero el verbo y el adjetivo están en singular.</message>
+                <suggestion><match no="2" postag="(DD0.)P(0)" postag_regexp="yes" postag_replace="$1S$2"/> <match no="3"/></suggestion>
+                <example correction="Esta es">Estas es muy buena.</example>
+                <example correction="Ese está">Esos está muy bueno.</example>
+                <example correction="Aquel es">Aquellos es bueno.</example>
+                <example>Esta es muy buena.</example>
+                <example>Estas son muy buenas.</example>
+            </rule>
+        </rulegroup>
+    </category>
+
+    <category id="AGREEMENT_SUBJECT_VERB_LOCAL" name="Concordancia sujeto-verbo (local)" type="inconsistency">
+        <rulegroup id="AGREEMENT_SUBJECT_VERB_LEXICAL" name="concordancia sujeto-verbo con verbos léxicos">
+            <!-- Singular determiner + singular noun + third-person plural verb.
+                 Excludes collectives and the verbs already handled upstream. -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token postag="D...S." postag_regexp="yes"/>
+                    <token postag="N..S.*" postag_regexp="yes"><exception regexp="yes">gente|equipo|público|grupo|familia|gobierno|policía|pareja|jurado|comité|personal|multitud|mayoría|minoría|mitad|resto|conjunto|serie|docena|montón|cantidad|número|selección|administración|empresa|clase|tropa|ejército|pueblo|país|estado|organización|asociación|institución|entidad|sociedad|comunidad|prensa|audiencia|población|nación|iglesia|justicia|sanidad|educación|cultura|economía|política|ciencia|tecnología|industria|seguridad|salud|vida|naturaleza|especie|ropa|comida|mercancía|dinero|información|música|literatura|pintura|medicina|vez|día|dia|noche|mañana|manana|tarde|semana|mes|año|ano|hora|momento|rato|temporada|siglo|década|decada|domingo|lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|primavera|verano|otoño|otono|invierno</exception></token>
+                    <marker>
+                        <token postag="V.I.3P." postag_regexp="yes" inflected="yes" regexp="yes">[\p{L}]+<exception postag="V.I.3S.|_possible_NP|.*LOC_ADV.*" postag_regexp="yes"/><exception inflected="yes" regexp="yes">estar|ser|seguir|continuar|tener|parecer|mostrar|ofrecer|merecer|haber</exception></token>
+                    </marker>
+                </pattern>
+                <message>Posible error de concordancia: el sujeto es singular, pero el verbo está en plural.</message>
+                <suggestion><match no="4" postag="(V.I.3)P." postag_regexp="yes" postag_replace="$1S."/></suggestion>
+                <example correction="juega">El niño <marker>juegan</marker> en el parque.</example>
+                <example correction="explica">El profesor <marker>explican</marker> bien.</example>
+                <example correction="funciona">La máquina <marker>funcionan</marker> bien.</example>
+                <example correction="aprueba">El estudiante <marker>aprueban</marker> el examen.</example>
+                <example>El niño juega en el parque.</example>
+                <example>El profesor explica bien.</example>
+                <example>La máquina funciona bien.</example>
+                <example>La gente juega en el parque.</example>
+                <example>El equipo juegan bien.</example>
+            </rule>
+            <!-- Plural determiner + plural noun + third-person singular verb. -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token postag="D...P." postag_regexp="yes"/>
+                    <token postag="N..P.*" postag_regexp="yes"/>
+                    <marker>
+                        <token postag="V.I.3S." postag_regexp="yes" inflected="yes" regexp="yes">[\p{L}]+<exception postag="V.I.3P.|_possible_NP|.*LOC_ADV.*" postag_regexp="yes"/><exception inflected="yes" regexp="yes">estar|ser|seguir|continuar|tener|parecer|mostrar|ofrecer|merecer|haber</exception></token>
+                    </marker>
+                </pattern>
+                <message>Posible error de concordancia: el sujeto es plural, pero el verbo está en singular.</message>
+                <suggestion><match no="4" postag="(V.I.3)S." postag_regexp="yes" postag_replace="$1P."/></suggestion>
+                <example correction="trabajan">Muchas personas <marker>trabaja</marker> aquí.</example>
+                <example correction="aprueban">Pocos estudiantes <marker>aprobó</marker> el examen.</example>
+                <example correction="vienen">Mis amigos <marker>viene</marker> mañana.</example>
+                <example correction="estudian">Tus hermanas <marker>estudia</marker> medicina.</example>
+                <example correction="explican">Los profesores <marker>explica</marker> bien.</example>
+                <example correction="funcionan">Las máquinas <marker>funciona</marker> correctamente.</example>
+                <example>Muchas personas trabajan aquí.</example>
+                <example>Pocos estudiantes aprobaron el examen.</example>
+                <example>Los profesores explican bien.</example>
+                <example>Las máquinas funcionan correctamente.</example>
+                <example>Los Estados Unidos es un país.</example>
+            </rule>
+        </rulegroup>
+    </category>
+    <category id="SUBJUNTIVO_INDICATIVO" name="Subjuntivo e indicativo" type="grammar">
+        <rulegroup id="SUBJUNTIVO_INDICATIVO" name="selección de subjuntivo o indicativo">
+            <!-- Ojalá + present indicative -> present subjunctive. -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">[Oo]jal[aá]</token>
+                    <marker>
+                        <token postag="V.IP[123][SP]." postag_regexp="yes"><exception regexp="yes">venga|vengas|vengamos|vengáis|vengais|vengan|hay</exception></token>
+                    </marker>
+                </pattern>
+                <message>Con «ojalá» se usa el subjuntivo, no el indicativo.</message>
+                <suggestion><match no="3" postag="(V.)IP([123][SP].)" postag_regexp="yes" postag_replace="$1SP$2"/></suggestion>
+                <example correction="llueva">Ojalá <marker>llueve</marker> mañana.</example>
+                <example correction="venga">Ojalá <marker>viene</marker> pronto.</example>
+                <example correction="tengamos">Ojalá <marker>tenemos</marker> suerte.</example>
+                <example correction="haga">Ojalá <marker>hace</marker> sol.</example>
+                <example>Ojalá llueva mañana.</example>
+                <example>Ojalá venga pronto.</example>
+                <example>Ojalá tengamos suerte.</example>
+                <example>Ojalá haga sol.</example>
+            </rule>
+            <!-- Esperar que + present indicative -> present subjunctive. -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">[Ee]spero|[Ee]speramos</token>
+                    <token>que</token>
+                    <marker>
+                        <token postag="V.IP[123][SP]." postag_regexp="yes"><exception regexp="yes">venga|vengas|vengamos|vengáis|vengais|vengan|hay</exception></token>
+                    </marker>
+                </pattern>
+                <message>Con «esperar que» se usa el subjuntivo, no el indicativo.</message>
+                <suggestion><match no="4" postag="(V.)IP([123][SP].)" postag_regexp="yes" postag_replace="$1SP$2"/></suggestion>
+                <example correction="vengas">Espero que <marker>vienes</marker> a la fiesta.</example>
+                <example correction="llegue">Esperamos que <marker>llega</marker> pronto.</example>
+                <example correction="tenga">Espero que <marker>tiene</marker> tiempo.</example>
+                <example>Espero que vengas a la fiesta.</example>
+                <example>Esperamos que llegue pronto.</example>
+                <example>Espero que tenga tiempo.</example>
+            </rule>
+            <!-- Negated opinion verb + que + present indicative -> present subjunctive. -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token>No</token>
+                    <token regexp="yes">creo|creemos|pienso|pensamos|opino|opinamos</token>
+                    <token>que</token>
+                    <marker>
+                        <token postag="V.IP[123][SP]." postag_regexp="yes"><exception regexp="yes">venga|vengas|vengamos|vengáis|vengais|vengan|hay</exception></token>
+                    </marker>
+                </pattern>
+                <message>Con una opinión negada + «que» se usa el subjuntivo, no el indicativo.</message>
+                <suggestion><match no="5" postag="(V.)IP([123][SP].)" postag_regexp="yes" postag_replace="$1SP$2"/></suggestion>
+                <example correction="tenga">No creo que <marker>tiene</marker> razón.</example>
+                <example correction="venga">No pienso que <marker>viene</marker> hoy.</example>
+                <example>No creo que tenga razón.</example>
+                <example>No pienso que venga hoy.</example>
+            </rule>
+            <!-- Si + imperfect subjunctive + comma + future indicative in the
+                 apodosis -> conditional. Allows preverbal clitics/pronouns and
+                 short mid-clause material; high-precision normative pattern. -->
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">[Ss]i</token>
+                    <token min="0" max="3" postag="P.*|RN|RG|.*LOC_ADV.*" postag_regexp="yes"/>
+                    <token postag="V.SI[123][SP]." postag_regexp="yes"/>
+                    <token min="0" max="6" postag=".*" postag_regexp="yes"><exception postag="_PUNCT.*|SENT_END|PARA_END" postag_regexp="yes"/></token>
+                    <token regexp="yes">,</token>
+                    <token min="0" max="3" postag="P.*|RN|RG|.*LOC_ADV.*" postag_regexp="yes"/>
+                    <marker>
+                        <token postag="V.IF[123][SP]." postag_regexp="yes"/>
+                    </marker>
+                </pattern>
+                <message>En la apódosis de una condición con imperfecto de subjuntivo se usa el condicional, no el futuro.</message>
+                <suggestion><match no="8" postag="(V.)IF([123][SP].)" postag_regexp="yes" postag_replace="$1IC$2"/></suggestion>
+                <example correction="compraría">Si tuviera dinero, <marker>compraré</marker> una casa.</example>
+                <example correction="iría">Si tuviera tiempo, <marker>iré</marker> al gimnasio.</example>
+                <example correction="sería">Si pudiéramos salir, <marker>será</marker> mejor.</example>
+                <example correction="haría">Si me lo pidieras, lo <marker>haré</marker>.</example>
+                <example correction="acompañarían">Si ellos quisieran, nos <marker>acompañarán</marker>.</example>
+                <example correction="diría">Si lo supiera, te lo <marker>diré</marker>.</example>
+                <example>Si tuviera dinero, compraría una casa.</example>
+                <example>Si tuviera tiempo, iría al gimnasio.</example>
+                <example>Si llueve, nos quedaremos en casa.</example>
+                <example>Si me lo pidieras, lo haría.</example>
+            </rule>
+        </rulegroup>
+    </category>
+    <category id="PRONOMBRES_PREPOSICIONALES" name="Pronombres tras preposición" type="grammar">
+        <rulegroup id="A_TU_PREPOSICION" name="preposición + tú">
+            <rule>
+                <pattern>
+                    <marker>
+                        <token postag="SPS00">a</token>
+                        <token postag="PP2CSN00">tú</token>
+                    </marker>
+                </pattern>
+                <message>Tras la preposición «a» se usa el pronombre «ti», no «tú».</message>
+                <suggestion><match no="1" case_conversion="preserve"/> <match no="2" regexp_match="(?iu)tú" regexp_replace="ti" case_conversion="preserve"/></suggestion>
+                <example correction="a ti">Te quiero <marker>a tú</marker>.</example>
+                <example correction="A ti">A tú te lo dije.</example>
+                <example>Te quiero a ti.</example>
+                <example>A ti te lo dije.</example>
+                <example>Según tú, es mejor esperar.</example>
+            </rule>
+        </rulegroup>
+    </category>
+</rules>

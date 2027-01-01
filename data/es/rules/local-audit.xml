@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Original PerfectLingua audit rules (2027-01-01) for es-ES.
+  Released under the GNU Lesser General Public License v2.1 or later,
+  the same licence as the neighbouring LanguageTool rule data.
+  Derived from public norm references (RAE/ASALE, Fundeu, IEC, AGSM);
+  not copied from LanguageTool Premium or proprietary rules.
+-->
+<rules lang="es">
+
+  <category id="GRAMMAR" name="GRAMMAR">
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_MAS_MEJOR_PEOR" name="más mejor/peor: doble comparativo">
+      <antipattern><token>cuanto</token><token>más</token><token regexp="yes">mejor|peor|mayor|menor</token></antipattern>
+      <pattern><marker><token>más</token><token regexp="yes">mejor|peor|mayor|menor</token></marker></pattern>
+      <message>Doble comparativo: «mejor/peor» ya es comparativo; sobra «más». <suggestion><match no="2"/></suggestion></message>
+      <example correction="mejor">Este resultado es <marker>más mejor</marker> que el anterior.</example>
+      <example correction="peor">La segunda opción es <marker>más peor</marker> todavía.</example>
+      <example>Este resultado es mejor que el anterior.</example>
+      <example>Cuanto más mejor, dijeron.</example>
+    </rule>
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_A_PESAR_QUE" name="a pesar que (queísmo)">
+      <pattern><marker><token>a</token><token>pesar</token><token>que</token></marker></pattern>
+      <message>Falta la preposición: se dice «a pesar de que». <suggestion>a pesar de que</suggestion></message>
+      <example correction="A pesar de que"><marker>A pesar que</marker> llovía, salimos a pasear.</example>
+      <example correction="a pesar de que">Lo hizo <marker>a pesar que</marker> no quería.</example>
+      <example>A pesar de que llovía, salimos a pasear.</example>
+      <example>A pesar del mal tiempo, salimos.</example>
+    </rule>
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_EN_VEZ_QUE" name="en vez que (queísmo)">
+      <pattern><marker><token>en</token><token>vez</token><token>que</token></marker></pattern>
+      <message>Falta la preposición: «en vez de que». <suggestion>en vez de que</suggestion></message>
+      <example correction="En vez de que"><marker>En vez que</marker> te quejes, propón algo.</example>
+      <example correction="en vez de que">Lo hizo <marker>en vez que</marker> esperar.</example>
+      <example>En vez de que te quejes, propón algo.</example>
+      <example>En vez de esperar, actuó.</example>
+    </rule>
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_A_FIN_QUE" name="a fin que (queísmo)">
+      <pattern><marker><token>a</token><token>fin</token><token>que</token></marker></pattern>
+      <message>Falta la preposición: «a fin de que». <suggestion>a fin de que</suggestion></message>
+      <example correction="A fin de que"><marker>A fin que</marker> todos lo entiendan, lo repito.</example>
+      <example correction="a fin de que">Lo explico <marker>a fin que</marker> quede claro.</example>
+      <example>A fin de que todos lo entiendan, lo repito.</example>
+      <example>A fin de cuentas, salió bien.</example>
+    </rule>
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_CON_OBJETO_QUE" name="con objeto que (queísmo)">
+      <pattern><marker><token>con</token><token>objeto</token><token>que</token></marker></pattern>
+      <message>Falta la preposición: «con objeto de que». <suggestion>con objeto de que</suggestion></message>
+      <example correction="Con objeto de que"><marker>Con objeto que</marker> se apruebe, hay que votar.</example>
+      <example correction="con objeto de que">Se reúne <marker>con objeto que</marker> se decida hoy.</example>
+      <example>Con objeto de que se apruebe, hay que votar.</example>
+      <example>Con objeto de decidir, se reúne hoy.</example>
+    </rule>
+    <!-- P0 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_DEQUEISMO_VERBOS_2" name="dequeísmo: afirmar/negar/admitir… de que">
+      <pattern><token inflected="yes" regexp="yes" postag="V.*" postag_regexp="yes">afirmar|negar|admitir|reconocer|señalar|indicar|manifestar|declarar|sostener|suponer|sospechar</token><marker><token>de</token><token>que</token></marker></pattern>
+      <message>Posible dequeísmo: este verbo introduce la subordinada con «que», sin «de». <suggestion>que</suggestion></message>
+      <example correction="que">Afirmó <marker>de que</marker> vendría mañana.</example>
+      <example correction="que">Negó <marker>de que</marker> lo hubiera visto.</example>
+      <example>Afirmó que vendría mañana.</example>
+      <example>Se aseguró de que todo estaba listo.</example>
+    </rule>
+    <!-- P0 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_QUEISMO_VERBOS_2" name="queísmo: olvidarse/acordarse/percatarse que">
+      <pattern><token postag="PP.*|P0.*" postag_regexp="yes"/><token inflected="yes" regexp="yes">olvidar|acordar|percatar|cerciorar</token><marker><token>que</token></marker></pattern>
+      <message>Este verbo pronominal rige «de que», no solo «que». <suggestion>de que</suggestion></message>
+      <example correction="de que">Me olvidé <marker>que</marker> era hoy la entrega.</example>
+      <example correction="de que">Se percató <marker>que</marker> faltaba una firma.</example>
+      <example>Me olvidé de que era hoy la entrega.</example>
+      <example>Se acordó de que tenía una cita.</example>
+    </rule>
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_DARSE_CUENTA_QUE" name="darse cuenta que (queísmo)">
+      <pattern><token inflected="yes">dar</token><token>cuenta</token><marker><token>que</token></marker></pattern>
+      <message>Se dice «darse cuenta de que». <suggestion>de que</suggestion></message>
+      <example correction="de que">Me di cuenta <marker>que</marker> llegaba tarde.</example>
+      <example correction="de que">Se dieron cuenta <marker>que</marker> faltaba dinero.</example>
+      <example>Me di cuenta de que llegaba tarde.</example>
+      <example>Se dio cuenta del error.</example>
+    </rule>
+    <!-- P0 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_LAISMO_DE_VERBO" name="laísmo: la/las + decir/preguntar/responder">
+      <pattern><marker><token regexp="yes">la|las</token></marker><token inflected="yes" regexp="yes">decir|preguntar|responder|hablar</token></pattern>
+      <message>Laísmo: el complemento indirecto femenino es «le/les», no «la/las». <suggestion>le</suggestion><suggestion>les</suggestion></message>
+      <example correction="Le"><marker>La</marker> dije que viniera a las cinco.</example>
+      <example correction="Les"><marker>Las</marker> pregunté si querían café.</example>
+      <example>Le dije que viniera a las cinco.</example>
+      <example>La vi ayer en el mercado.</example>
+    </rule>
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_ENTRE_TU_Y_YO" name="entre tú y yo">
+      <pattern><marker><token>entre</token><token>tú</token><token>y</token><token>yo</token></marker></pattern>
+      <message>Tras preposición: «entre ti y mí». <suggestion>entre ti y mí</suggestion></message>
+      <example correction="Entre ti y mí"><marker>Entre tú y yo</marker>, no me convence.</example>
+      <example correction="entre ti y mí">Esto queda <marker>entre tú y yo</marker>.</example>
+      <example>Entre ti y mí, no me convence.</example>
+      <example>Tú y yo iremos juntos.</example>
+    </rule>
+    <!-- P0 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_PRONOMBRE_TRAS_PREP" name="con/sin/para/por + tú/yo">
+      <pattern><token regexp="yes">con|sin|para|por</token><marker><token regexp="yes">tú|yo</token></marker></pattern>
+      <message>Tras preposición se usan «ti/mí» (y «contigo/conmigo»). <suggestion>ti</suggestion><suggestion>mí</suggestion><suggestion>contigo</suggestion><suggestion>conmigo</suggestion></message>
+      <example correction="ti">Esto es para <marker>tú</marker>, no para mí.</example>
+      <example correction="mí">Sin <marker>yo</marker> no habrían terminado.</example>
+      <example>Esto es para ti, no para mí.</example>
+      <example>Según tú, eso es correcto.</example>
+    </rule>
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_SER_DE_ACUERDO" name="ser de acuerdo (por estar de acuerdo)">
+      <pattern><marker><token inflected="yes">ser</token><token>de</token><token>acuerdo</token></marker></pattern>
+      <message>Se dice «estar de acuerdo», no «ser de acuerdo». <suggestion>estoy de acuerdo</suggestion><suggestion>estás de acuerdo</suggestion><suggestion>está de acuerdo</suggestion><suggestion>estamos de acuerdo</suggestion><suggestion>estáis de acuerdo</suggestion><suggestion>están de acuerdo</suggestion></message>
+      <example correction="Estoy de acuerdo"><marker>Soy de acuerdo</marker> con esa propuesta.</example>
+      <example correction="Estamos de acuerdo"><marker>Somos de acuerdo</marker> en casi todo.</example>
+      <example>Estoy de acuerdo con esa propuesta.</example>
+      <example>Está de acuerdo con la norma vigente.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_ESTAR_CAPAZ" name="estar capaz (por ser capaz)">
+      <pattern><marker><token inflected="yes">estar</token><token regexp="yes">capaz|capaces</token></marker></pattern>
+      <message>Se dice «ser capaz de» o «estar capacitado para». <suggestion>Es capaz</suggestion><suggestion>Son capaces</suggestion><suggestion>Está capacitado</suggestion></message>
+      <example correction="Es capaz"><marker>Está capaz</marker> de resolverlo solo.</example>
+      <example correction="Son capaces"><marker>Están capaces</marker> de hacerlo mejor.</example>
+      <example>Es capaz de resolverlo solo.</example>
+      <example>Está capacitado para resolverlo.</example>
+    </rule>
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_HABER_IMPERSONAL_PLURAL" name="habrán/habrían + plural (haber impersonal)">
+      <pattern><marker><token regexp="yes">habrán|habrían|hubieran|hubiesen</token></marker><token regexp="yes">muchos|muchas|varios|varias|pocos|pocas|demasiados|demasiadas|tantos|tantas</token></pattern>
+      <message>«Haber» impersonal va en singular: «habrá/habría muchos». <suggestion>habrá</suggestion><suggestion>habría</suggestion><suggestion>hubiera</suggestion></message>
+      <example correction="Habrá"><marker>Habrán</marker> muchos invitados en la fiesta.</example>
+      <example correction="Habría"><marker>Habrían</marker> varias soluciones posibles.</example>
+      <example>Habrá muchos invitados en la fiesta.</example>
+      <example>Ellos habrían venido si hubieran podido.</example>
+    </rule>
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_DESDE_HACE_QUE" name="desde hace que">
+      <pattern><marker><token>desde</token><token>hace</token><token>que</token></marker></pattern>
+      <message>Se dice «desde que» o «hace … que», no «desde hace que». <suggestion>desde que</suggestion><suggestion>hace que</suggestion></message>
+      <example correction="Desde que"><marker>Desde hace que</marker> vivo aquí, todo cambió.</example>
+      <example correction="desde que">Trabaja aquí <marker>desde hace que</marker> llegó.</example>
+      <example>Desde que vivo aquí, todo cambió.</example>
+      <example>Hace dos años que vivo aquí.</example>
+    </rule>
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_MUY_OPTIMO" name="muy/más + óptimo/pésimo/máximo…">
+      <pattern><marker><token regexp="yes">muy|más|tan</token><token regexp="yes">óptimo|óptima|pésimo|pésima|máximo|máxima|mínimo|mínima|supremo|suprema</token></marker></pattern>
+      <message>«Óptimo/pésimo/máximo…» ya expresan grado extremo; no admiten «muy/más/tan». <suggestion>óptimo</suggestion><suggestion>pésimo</suggestion><suggestion>máximo</suggestion><suggestion>mínimo</suggestion></message>
+      <example correction="óptimo">El resultado fue <marker>muy óptimo</marker>.</example>
+      <example correction="mínimo">Es el <marker>más mínimo</marker> detalle.</example>
+      <example>El resultado fue óptimo.</example>
+      <example>Es el mínimo detalle exigible.</example>
+    </rule>
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_MAS_SUPERLATIVO_ISIMO" name="más/muy + -ísimo">
+      <pattern><marker><token regexp="yes">más|muy</token><token postag="A.*" postag_regexp="yes" regexp="yes">.*ísim[oa]s?</token></marker></pattern>
+      <message>No se combina «más/muy» con el superlativo en «-ísimo». <suggestion>gravísimo</suggestion><suggestion>importantísimo</suggestion></message>
+      <example correction="gravísimo">Es <marker>más gravísimo</marker> de lo que pensaba.</example>
+      <example correction="importantísimo">Fue <marker>muy importantísimo</marker> para todos.</example>
+      <example>Es gravísimo, más de lo que pensaba.</example>
+      <example>Fue importantísimo para todos.</example>
+    </rule>
+    <!-- P2 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_DE_SEGUIDO" name="de seguido" tags="picky">
+      <pattern><marker><token>de</token><token>seguido</token></marker></pattern>
+      <message>Preferible «seguido/seguidos» o «sin parar». <suggestion>seguido</suggestion><suggestion>seguidos</suggestion><suggestion>sin parar</suggestion></message>
+      <example correction="seguidos">Trabajó tres días <marker>de seguido</marker>.</example>
+      <example correction="sin parar">Habla <marker>de seguido</marker> sin respirar.</example>
+      <example>Trabajó tres días seguidos.</example>
+      <example>Habla sin parar.</example>
+    </rule>
+  </category>
+  <category id="AGREEMENT_VERBS" name="AGREEMENT_VERBS">
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_GENTE_VERBO_PLURAL" name="la gente + verbo en plural">
+      <pattern><token>la</token><token>gente</token><marker><token regexp="yes">son|están|tienen|pueden|deben|quieren|dicen|van|hacen|saben</token></marker></pattern>
+      <message>«La gente» es singular colectivo: el verbo va en singular. <suggestion>es</suggestion><suggestion>está</suggestion><suggestion>tiene</suggestion><suggestion>puede</suggestion><suggestion>debe</suggestion><suggestion>quiere</suggestion><suggestion>dice</suggestion><suggestion>va</suggestion><suggestion>hace</suggestion><suggestion>sabe</suggestion></message>
+      <example correction="es">La gente <marker>son</marker> muy amable aquí.</example>
+      <example correction="tiene">La gente <marker>tienen</marker> prisa por la mañana.</example>
+      <example>La gente es muy amable aquí.</example>
+      <example>La gente que vino ayer tiene prisa.</example>
+    </rule>
+    <!-- P0 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_CADA_UNO_VERBO_PLURAL" name="cada uno + verbo en plural">
+      <pattern><token>cada</token><token regexp="yes">uno|una</token><marker><token regexp="yes">tienen|son|están|pueden|deben|quieren</token></marker></pattern>
+      <message>«Cada uno/una» exige verbo en singular. <suggestion>tiene</suggestion><suggestion>es</suggestion><suggestion>está</suggestion><suggestion>puede</suggestion><suggestion>debe</suggestion><suggestion>quiere</suggestion></message>
+      <example correction="tiene">Cada uno <marker>tienen</marker> su propio ritmo.</example>
+      <example correction="es">Cada una <marker>son</marker> responsables de su parte.</example>
+      <example>Cada uno tiene su propio ritmo.</example>
+      <example>Cada una de las alumnas es responsable de su parte.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_UNO_DE_LOS_QUE" name="uno de los que + verbo en singular">
+      <pattern><token regexp="yes">uno|una</token><token>de</token><token regexp="yes">los|las</token><token>que</token><marker><token regexp="yes">vino|fue|es|tiene|dijo|hizo</token></marker></pattern>
+      <message>Tras «uno de los que» el verbo de la subordinada va normalmente en plural. <suggestion>vinieron</suggestion><suggestion>fueron</suggestion><suggestion>son</suggestion><suggestion>tienen</suggestion><suggestion>dijeron</suggestion><suggestion>hicieron</suggestion></message>
+      <example correction="vinieron">Es uno de los que <marker>vino</marker> ayer a la reunión.</example>
+      <example correction="tienen">Es una de las que <marker>tiene</marker> más experiencia.</example>
+      <example>Es uno de los que vinieron ayer a la reunión.</example>
+      <example>Es el único de los que vino ayer.</example>
+    </rule>
+  </category>
+  <category id="PREPOSITIONS" name="PREPOSITIONS">
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_ANTES_QUE_INFINITIVO" name="antes que + infinitivo">
+      <pattern><token>antes</token><marker><token>que</token></marker><token postag="V.N.*" postag_regexp="yes"/></pattern>
+      <message>Ante infinitivo se usa «antes de», no «antes que». <suggestion>de</suggestion></message>
+      <example correction="de">Antes <marker>que</marker> salir, apaga las luces.</example>
+      <example correction="de">Lávate las manos antes <marker>que</marker> comer.</example>
+      <example>Antes de salir, apaga las luces.</example>
+      <example>Llegó antes que tú.</example>
+    </rule>
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_DESPUES_QUE_INFINITIVO" name="después que + infinitivo">
+      <pattern><token>después</token><marker><token>que</token></marker><token postag="V.N.*" postag_regexp="yes"/></pattern>
+      <message>Ante infinitivo se usa «después de», no «después que». <suggestion>de</suggestion></message>
+      <example correction="de">Después <marker>que</marker> terminar, iremos a casa.</example>
+      <example correction="de">Descansó después <marker>que</marker> correr diez kilómetros.</example>
+      <example>Después de terminar, iremos a casa.</example>
+      <example>Llegó después que tú.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_IR_EN_CASA" name="ir/llegar/venir en casa">
+      <pattern><token inflected="yes" regexp="yes">ir|llegar|venir|volver</token><marker><token>en</token></marker><token>casa</token></pattern>
+      <message>Con verbos de movimiento y destino se usa «a»: «ir a casa». <suggestion>a</suggestion></message>
+      <example correction="a">Voy <marker>en</marker> casa de mi madre esta tarde.</example>
+      <example correction="a">Llegó <marker>en</marker> casa a las ocho.</example>
+      <example>Voy a casa de mi madre esta tarde.</example>
+      <example>Estoy en casa ahora.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_HACER_MENCION_A" name="hacer mención a">
+      <pattern><token inflected="yes">hacer</token><token>mención</token><marker><token>a</token></marker></pattern>
+      <message>«Hacer mención» rige «de»; también «mencionar» + objeto directo. <suggestion>de</suggestion></message>
+      <example correction="de">Hizo mención <marker>a</marker> tu trabajo en la charla.</example>
+      <example correction="de">Hacen mención <marker>a</marker> la norma en el informe.</example>
+      <example>Hizo mención de tu trabajo en la charla.</example>
+      <example>Mencionó tu trabajo en la charla.</example>
+    </rule>
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_BAJO_PUNTO_DE_VISTA" name="bajo mi/el punto de vista">
+      <pattern><marker><token>bajo</token></marker><token regexp="yes">mi|tu|su|nuestro|vuestro|el</token><token>punto</token><token>de</token><token>vista</token></pattern>
+      <message>Se dice «desde mi punto de vista», no «bajo». <suggestion>desde</suggestion></message>
+      <example correction="Desde"><marker>Bajo</marker> mi punto de vista, es un error.</example>
+      <example correction="Desde"><marker>Bajo</marker> el punto de vista legal, procede.</example>
+      <example>Desde mi punto de vista, es un error.</example>
+      <example>Bajo el puente pasa un río.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_DE_ACUERDO_A" name="de acuerdo a (preferible de acuerdo con, es-ES)" tags="picky">
+      <pattern><marker><token>de</token><token>acuerdo</token><token>a</token></marker></pattern>
+      <message>En el español peninsular se prefiere «de acuerdo con». <suggestion>de acuerdo con</suggestion></message>
+      <example correction="De acuerdo con"><marker>De acuerdo a</marker> la norma, procede.</example>
+      <example correction="de acuerdo con">Actuó <marker>de acuerdo a</marker> lo pactado.</example>
+      <example>De acuerdo con la norma, procede.</example>
+      <example>Estoy de acuerdo.</example>
+    </rule>
+  </category>
+  <category id="INCORRECT_EXPRESSIONS" name="INCORRECT_EXPRESSIONS">
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_EN_ORDEN_A" name="en orden a (calco de in order to)">
+      <pattern><marker><token>en</token><token>orden</token><token>a</token></marker></pattern>
+      <message>Calco del inglés: mejor «para» o «a fin de». <suggestion>para</suggestion><suggestion>a fin de</suggestion></message>
+      <example correction="Para"><marker>En orden a</marker> mejorar, hay que practicar.</example>
+      <example correction="para">Lo hizo <marker>en orden a</marker> evitar problemas.</example>
+      <example>Para mejorar, hay que practicar.</example>
+      <example>Está en orden alfabético.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_APLICAR_A_PUESTO" name="aplicar a (un puesto/beca)" tags="picky">
+      <pattern><marker><token inflected="yes">aplicar</token><token>a</token></marker><token postag="D.*" postag_regexp="yes"/></pattern>
+      <message>Calco del inglés: «presentarse a» / «solicitar», no «aplicar a». <suggestion>presentarme a</suggestion><suggestion>presentarse a</suggestion><suggestion>se presentó a</suggestion><suggestion>solicitar</suggestion></message>
+      <example correction="Se presentó a"><marker>Aplicó a</marker> una beca de investigación.</example>
+      <example correction="presentarme a">Quiero <marker>aplicar a</marker> ese puesto.</example>
+      <example>Se presentó a una beca de investigación.</example>
+      <example>Se aplicó a estudiar toda la tarde.</example>
+    </rule>
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_HACER_SENTIDO" name="hacer sentido (calco)" tags="picky">
+      <pattern><marker><token inflected="yes">hacer</token><token>sentido</token></marker></pattern>
+      <message>Calco del inglés: «tener sentido». <suggestion>tener sentido</suggestion><suggestion>tiene sentido</suggestion><suggestion>tuvo sentido</suggestion></message>
+      <example correction="tiene sentido">Eso no <marker>hace sentido</marker> en este contexto.</example>
+      <example correction="Tiene sentido"><marker>Hace sentido</marker> lo que dices.</example>
+      <example>Eso no tiene sentido en este contexto.</example>
+      <example>El poema tiene sentido figurado.</example>
+    </rule>
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_TOMAR_LUGAR" name="tomar lugar (calco)" tags="picky">
+      <pattern><marker><token inflected="yes">tomar</token><token>lugar</token></marker></pattern>
+      <message>Calco del inglés: «tener lugar / celebrarse». <suggestion>tener lugar</suggestion><suggestion>tendrá lugar</suggestion><suggestion>tuvo lugar</suggestion></message>
+      <example correction="tendrá lugar">La reunión <marker>tomará lugar</marker> mañana.</example>
+      <example correction="tuvo lugar">El acto <marker>tomó lugar</marker> en el salón.</example>
+      <example>La reunión tendrá lugar mañana.</example>
+      <example>Tomó asiento junto a la ventana.</example>
+    </rule>
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_EN_BREVES" name="en breves (por en breve)">
+      <pattern><marker><token>en</token><token>breves</token></marker><token><exception regexp="yes">momentos|instantes|minutos|días|semanas</exception></token></pattern>
+      <message>Se dice «en breve», no «en breves» (salvo «en breves momentos»). <suggestion>en breve</suggestion></message>
+      <example correction="en breve">Llegará <marker>en breves</marker> a la estación.</example>
+      <example correction="en breve">Te llamo <marker>en breves</marker>.</example>
+      <example>Llegará en breve a la estación.</example>
+      <example>En breves momentos comenzará.</example>
+    </rule>
+  </category>
+  <category id="TYPOGRAPHY" name="TYPOGRAPHY">
+    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_ESPACIO_ANTES_COMA" name="espacio antes de la coma">
+      <pattern><marker><token/><token spacebefore="yes">,</token></marker></pattern>
+      <message>No debe haber espacio antes de la coma. <suggestion><match no="1"/>,</suggestion></message>
+      <example correction="Hola,"><marker>Hola ,</marker> ¿cómo estás?</example>
+      <example correction="María,"><marker>María ,</marker> ven aquí un momento.</example>
+      <example>Hola, ¿cómo estás?</example>
+      <example>María, ven aquí un momento.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_ESPACIO_ANTES_PUNTO" name="espacio antes del punto">
+      <pattern><marker><token><exception regexp="yes">\d+</exception></token><token spacebefore="yes">.</token></marker></pattern>
+      <message>No debe haber espacio antes del punto. <suggestion><match no="1"/>.</suggestion></message>
+      <example correction="terminé.">Ya <marker>terminé .</marker></example>
+      <example correction="mañana.">Nos vemos <marker>mañana .</marker></example>
+      <example>Ya terminé.</example>
+      <example>Nos vemos mañana...</example>
+    </rule>
+    <!-- P2 fp=med perf=regex picky_only=yes -->
+    <rule id="ES_DOBLE_CIERRE_INTERROGACION" name="?? / !! repetidos" tags="picky">
+      <regexp mark="1">(\?\?+|!!+)</regexp>
+      <message>En textos cuidados basta un signo de cierre. <suggestion>?</suggestion><suggestion>!</suggestion></message>
+      <example correction="?">¿De verdad<marker>??</marker> No me lo creo.</example>
+      <example correction="!">¡Qué bien<marker>!!</marker> Me alegro.</example>
+      <example>¿De verdad? No me lo creo.</example>
+      <example>¡Qué bien! Me alegro.</example>
+    </rule>
+    <!-- P2 fp=med perf=regex picky_only=yes -->
+    <rule id="ES_COMILLAS_ANGLESAS" name="comillas inglesas en texto es-ES" tags="picky">
+      <regexp mark="1">("[^"]+")</regexp>
+      <message>En español se prefieren las comillas angulares «…». <suggestion><match no="1" regexp_match="^.(.*).$" regexp_replace="«$1»"/></suggestion></message>
+      <example correction="«hola»">Dijo <marker>"hola"</marker> y se fue.</example>
+      <example correction="«Rayuela»">El libro <marker>"Rayuela"</marker> es famoso.</example>
+      <example>Dijo «hola» y se fue.</example>
+      <example>El libro «Rayuela» es famoso.</example>
+    </rule>
+    <!-- P2 fp=med perf=regex picky_only=yes -->
+    <rule id="ES_GUION_DIALOGO" name="guion corto de diálogo" tags="picky">
+      <pattern><token postag="SENT_START"/><marker><token>-</token></marker></pattern>
+      <message>El diálogo se marca con raya (—), no con guion. <suggestion>—</suggestion></message>
+      <example correction="—"><marker>-</marker>Hola, ¿cómo estás?</example>
+      <example correction="—"><marker>-</marker>No lo sé, respondió.</example>
+      <example>—Hola, ¿cómo estás?</example>
+      <example>—No lo sé, respondió.</example>
+    </rule>
+  </category>
+  <category id="CASING" name="CASING">
+    <!-- P0 fp=med perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_MAYUSCULA_IDIOMA" name="idiomas con mayúscula tras en/de">
+      <pattern><token regexp="yes">en|de</token><marker><token case_sensitive="yes" regexp="yes">Español|Inglés|Catalán|Francés|Alemán|Portugués|Italiano</token></marker></pattern>
+      <message>Los nombres de idiomas se escriben con minúscula. <suggestion><match no="2" case_conversion="alllower"/></suggestion></message>
+      <example correction="español">El informe está en <marker>Español</marker> y en Inglés.</example>
+      <example correction="catalán">Tradujo el texto de <marker>Catalán</marker> a Francés.</example>
+      <example>El informe está en español y en inglés.</example>
+      <example>El Español es un diario histórico.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_MAYUSCULA_GENTILICIO" name="gentilicios con mayúscula" tags="picky">
+      <pattern><token regexp="yes">los|las|el|la</token><marker><token case_sensitive="yes" regexp="yes">Españoles|Españolas|Catalanes|Catalanas|Madrileños|Madrileñas|Andaluces|Gallegos|Valencianos</token></marker></pattern>
+      <message>Los gentilicios se escriben con minúscula. <suggestion><match no="2" case_conversion="alllower"/></suggestion></message>
+      <example correction="españoles">Los <marker>Españoles</marker> llegaron ayer.</example>
+      <example correction="catalanas">Las <marker>Catalanas</marker> ganaron el torneo.</example>
+      <example>Los españoles llegaron ayer.</example>
+      <example>Las catalanas ganaron el torneo.</example>
+    </rule>
+  </category>
+  <category id="DIACRITICS" name="DIACRITICS">
+    <!-- P1 fp=low perf=trigger-indexed cheap picky_only=no -->
+    <rule id="ES_TILDE_GUION_TRUHAN" name="guión/truhán con tilde (norma actual: guion/truhan)">
+      <pattern><marker><token regexp="yes">guión|guíon|truhán</token></marker></pattern>
+      <message>Según la norma actual, «guion» y «truhan» se escriben sin tilde. <suggestion>guion</suggestion><suggestion>truhan</suggestion></message>
+      <example correction="guion">El <marker>guión</marker> de la película es bueno.</example>
+      <example correction="truhan">Es un <marker>truhán</marker> de mucho cuidado.</example>
+      <example>El guion de la película es bueno.</example>
+      <example>El río pasa por el pueblo.</example>
+    </rule>
+  </category>
+  <category id="PREFERABLE_EXPRESSIONS" name="PREFERABLE_EXPRESSIONS">
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_A_NIVEL_DE" name="a nivel de (uso abusivo)" tags="picky">
+      <pattern><marker><token>a</token><token>nivel</token><token>de</token></marker><token><exception regexp="yes">mar|calle|suelo|agua|altura</exception></token></pattern>
+      <message>«A nivel de» solo es propio en sentido literal; mejor «en el ámbito de / en cuanto a». <suggestion>en el ámbito de</suggestion><suggestion>en cuanto a</suggestion></message>
+      <example correction="En el ámbito de"><marker>A nivel de</marker> empresa, todo funciona.</example>
+      <example correction="En el ámbito de"><marker>A nivel de</marker> gestión, es sencillo.</example>
+      <example>Está a nivel del mar.</example>
+      <example>La casa está a nivel de calle.</example>
+    </rule>
+    <!-- P2 fp=low perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_PRIMERAMENTE" name="primeramente" tags="picky">
+      <pattern><marker><token>primeramente</token></marker></pattern>
+      <message>Preferible «en primer lugar». <suggestion>en primer lugar</suggestion></message>
+      <example correction="En primer lugar"><marker>Primeramente</marker>, quiero dar las gracias.</example>
+      <example correction="En primer lugar"><marker>Primeramente</marker> hay que revisar el texto.</example>
+      <example>En primer lugar, quiero dar las gracias.</example>
+      <example>En primer lugar lo hizo él; después, ella.</example>
+    </rule>
+    <!-- P2 fp=low perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_A_DIA_DE_HOY" name="a día de hoy" tags="picky">
+      <pattern><marker><token>a</token><token>día</token><token>de</token><token>hoy</token></marker></pattern>
+      <message>Expresión redundante: basta «hoy» o «actualmente». <suggestion>hoy</suggestion><suggestion>actualmente</suggestion></message>
+      <example correction="Hoy"><marker>A día de hoy</marker> no hay respuesta.</example>
+      <example correction="Actualmente"><marker>A día de hoy</marker> sigue vigente.</example>
+      <example>Hoy no hay respuesta.</example>
+      <example>Actualmente sigue vigente.</example>
+    </rule>
+    <!-- P2 fp=low perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_CABE_DESTACAR" name="cabe destacar / cabe señalar" tags="picky">
+      <pattern><marker><token>cabe</token><token regexp="yes">destacar|señalar|mencionar|resaltar</token></marker></pattern>
+      <message>Muletilla: mejor afirmar directamente. <suggestion>destaca</suggestion><suggestion>conviene destacar</suggestion><suggestion>conviene señalar</suggestion><suggestion>conviene mencionar</suggestion><suggestion>conviene resaltar</suggestion></message>
+      <example correction="Destaca"><marker>Cabe destacar</marker> que el plazo venció.</example>
+      <example correction="Conviene señalar"><marker>Cabe señalar</marker> que no hubo acuerdo.</example>
+      <example>Destaca que el plazo venció.</example>
+      <example>Cabe en la caja.</example>
+    </rule>
+    <!-- P2 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_CHEQUEAR" name="chequear (anglicismo, es-ES)" tags="picky">
+      <pattern><marker><token inflected="yes">chequear</token></marker></pattern>
+      <message>Anglicismo: en es-ES, «comprobar / revisar». <suggestion>comprobar</suggestion><suggestion>revisar</suggestion><suggestion>comprueba</suggestion><suggestion>revisa</suggestion></message>
+      <example correction="comprobar">Hay que <marker>chequear</marker> los datos antes.</example>
+      <example correction="Revisa"><marker>Chequea</marker> el correo, por favor.</example>
+      <example>Hay que comprobar los datos antes.</example>
+      <example>Revisa el correo, por favor.</example>
+    </rule>
+    <!-- P2 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_ONLINE" name="online (preferible en línea)" tags="picky">
+      <pattern><marker><token regexp="yes">online|on-line</token></marker></pattern>
+      <message>Preferible «en línea» en textos formales. <suggestion>en línea</suggestion></message>
+      <example correction="en línea">La reunión será <marker>online</marker> mañana.</example>
+      <example correction="en línea">Compra <marker>online</marker> con envío gratis.</example>
+      <example>La reunión será en línea mañana.</example>
+      <example>La compra en línea tiene envío gratis.</example>
+    </rule>
+    <!-- P2 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_JUGAR_UN_PAPEL" name="jugar un papel (calco)" tags="picky">
+      <pattern><marker><token inflected="yes">jugar</token><token>un</token><token>papel</token></marker></pattern>
+      <message>Calco: «desempeñar un papel / tener un papel». <suggestion>desempeñar un papel</suggestion><suggestion>desempeña un papel</suggestion><suggestion>desempeñó un papel</suggestion></message>
+      <example correction="Desempeña un papel"><marker>Juega un papel</marker> clave en el equipo.</example>
+      <example correction="Desempeñó un papel"><marker>Jugó un papel</marker> decisivo.</example>
+      <example>Desempeña un papel clave en el equipo.</example>
+      <example>Juega al fútbol los sábados.</example>
+    </rule>
+    <!-- P2 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_POR_CONTRA" name="por contra" tags="picky">
+      <pattern><marker><token>por</token><token>contra</token></marker></pattern>
+      <message>Preferible «en cambio / por el contrario». <suggestion>en cambio</suggestion><suggestion>por el contrario</suggestion></message>
+      <example correction="En cambio"><marker>Por contra</marker>, el otro grupo aceptó.</example>
+      <example correction="en cambio">Ella, <marker>por contra</marker>, no vino.</example>
+      <example>En cambio, el otro grupo aceptó.</example>
+      <example>El otro grupo, en cambio, aceptó.</example>
+    </rule>
+    <!-- P2 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_DE_CARA_A" name="de cara a (uso abusivo)" tags="picky">
+      <antipattern><token inflected="yes" regexp="yes">poner|mirar|estar|quedar</token><token>de</token><token>cara</token><token>a</token></antipattern>
+      <pattern><marker><token regexp="yes">[Dd]e</token><token>cara</token><token>a</token></marker></pattern>
+      <message>Muletilla: mejor «ante / con vistas a / para». <suggestion>ante</suggestion><suggestion>con vistas a</suggestion><suggestion>para</suggestion></message>
+      <example correction="Para"><marker>De cara a</marker> mañana, hay que prepararse.</example>
+      <example correction="Ante"><marker>De cara a</marker> la reunión, revisa el orden del día.</example>
+      <example>Para mañana, hay que prepararse.</example>
+      <example>Se puso de cara a la pared.</example>
+    </rule>
+    <!-- P2 fp=low perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_A_LA_MAYOR_BREVEDAD" name="a la mayor brevedad" tags="picky">
+      <pattern><marker><token>a</token><token>la</token><token>mayor</token><token>brevedad</token></marker></pattern>
+      <message>Fórmula burocrática: «cuanto antes». <suggestion>cuanto antes</suggestion></message>
+      <example correction="cuanto antes">Responda <marker>a la mayor brevedad</marker>.</example>
+      <example correction="cuanto antes">Envíelo <marker>a la mayor brevedad</marker> posible.</example>
+      <example>Responda cuanto antes.</example>
+      <example>Envíelo lo antes posible.</example>
+    </rule>
+    <!-- P2 fp=high perf=regex picky_only=yes -->
+    <rule id="ES_PASIVA_CON_SER_POR" name="pasiva con ser + por (estilo)" tags="picky">
+      <pattern><token inflected="yes">ser</token><token postag="V.P.*" postag_regexp="yes"/><marker><token>por</token></marker></pattern>
+      <message>Pasiva calcada: en español suele preferirse la activa o la pasiva refleja (sin sugerencia automática). <suggestion></suggestion></message>
+      <example correction="">El informe fue realizado <marker>por</marker> el equipo.</example>
+      <example correction="">La casa fue construida <marker>por</marker> un arquitecto.</example>
+      <example>El equipo realizó el informe.</example>
+      <example>Se construyó la casa en 1900.</example>
+    </rule>
+  </category>
+  <category id="REDUNDANCIES" name="REDUNDANCIES">
+    <!-- P2 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_SUBIR_ARRIBA" name="subir arriba / bajar abajo / salir fuera" tags="picky">
+      <pattern><token inflected="yes" regexp="yes">subir|bajar|salir|entrar</token><marker><token regexp="yes">arriba|abajo|fuera|dentro</token></marker></pattern>
+      <message>Pleonasmo: el adverbio ya está implícito en el verbo (sugerencia: eliminarlo). <suggestion></suggestion></message>
+      <example correction="">Sube <marker>arriba</marker> y trae el libro.</example>
+      <example correction="">Sal <marker>fuera</marker> un momento.</example>
+      <example>Sube y trae el libro.</example>
+      <example>Sal un momento.</example>
+    </rule>
+    <!-- P2 fp=low perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_VOLVER_A_REPETIR" name="volver a repetir" tags="picky">
+      <pattern><marker><token inflected="yes">volver</token><token>a</token><token inflected="yes">repetir</token></marker></pattern>
+      <message>Redundancia: «repetir» ya implica volver a hacer. <suggestion>repetir</suggestion><suggestion>repitió</suggestion><suggestion>repite</suggestion><suggestion>lo repitas</suggestion></message>
+      <example correction="lo repitas">No <marker>vuelvas a repetirlo</marker> otra vez.</example>
+      <example correction="Repitió"><marker>Volvió a repetir</marker> la explicación.</example>
+      <example>No lo repitas otra vez.</example>
+      <example>Repitió la explicación.</example>
+    </rule>
+    <!-- P2 fp=low perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_PREVER_CON_ANTELACION" name="prever con antelación" tags="picky">
+      <pattern><token inflected="yes">prever</token><marker><token>con</token><token>antelación</token></marker></pattern>
+      <message>Redundancia: «prever» ya es anticipar (sugerencia: eliminar). <suggestion></suggestion></message>
+      <example correction="">Hay que preverlo <marker>con antelación</marker>.</example>
+      <example correction="">Lo previó <marker>con antelación</marker> suficiente.</example>
+      <example>Hay que preverlo.</example>
+      <example>Lo previó con tiempo.</example>
+    </rule>
+  </category>
+  <category id="PUNCTUATION" name="PUNCTUATION">
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_VOCATIVO_INICIAL_SIN_COMA" name="vocativo inicial sin coma" tags="picky">
+      <pattern><token postag="SENT_START"/><marker><token postag="NP.*" postag_regexp="yes"/><token regexp="yes">ven|mira|escucha|oye|dime|espera</token></marker><token postag="PP.*|D.*|RG|.*LOC_ADV.*|V.*|SPS00" postag_regexp="yes"/></pattern>
+      <message>El vocativo inicial va separado por coma: «María, ven». <suggestion><match no="2"/>, <match no="3" case_conversion="alllower"/></suggestion></message>
+      <example correction="María, ven"><marker>María ven</marker> aquí un momento.</example>
+      <example correction="Pedro, escucha"><marker>Pedro escucha</marker> lo que te digo.</example>
+      <example>María, ven aquí un momento.</example>
+      <example>Pedro escucha música en casa.</example>
+    </rule>
+    <!-- P1 fp=med perf=trigger-indexed cheap picky_only=yes -->
+    <rule id="ES_COMA_SIN_EMBARGO" name="sin embargo inicial sin coma" tags="picky">
+      <pattern><token postag="SENT_START"/><marker><token>Sin</token><token>embargo</token></marker><token><exception>,</exception></token></pattern>
+      <message>«Sin embargo» inicial va seguido de coma. <suggestion>Sin embargo,</suggestion></message>
+      <example correction="Sin embargo,"><marker>Sin embargo</marker> no vino nadie.</example>
+      <example correction="Sin embargo,"><marker>Sin embargo</marker> el plan funcionó.</example>
+      <example>Sin embargo, no vino nadie.</example>
+      <example>No vino; sin embargo, el plan funcionó.</example>
+    </rule>
+  </category>
+</rules>

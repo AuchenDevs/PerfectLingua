@@ -1,0 +1,161 @@
+lang	rule_id	kind	text	expected	note
+en-AU	AU_LICENCE_NOUN	incorrect	Please show me your license.	licence	expect AU_LICENCE_NOUN; correction=licence
+en-AU	AU_LICENCE_NOUN	correct	Please show me your licence.		no AU_LICENCE_NOUN expected
+en-AU	AU_LICENCE_NOUN	incorrect	Her driving license expired in March.	licence	expect AU_LICENCE_NOUN; correction=licence
+en-AU	AU_LICENCE_NOUN	correct	Her driving licence expired in March.		no AU_LICENCE_NOUN expected
+en-AU	AU_LICENCE_NOUN	incorrect	Both licenses were renewed online.	licences	expect AU_LICENCE_NOUN; correction=licences
+en-AU	AU_LICENCE_NOUN	correct	Both licences were renewed online.		no AU_LICENCE_NOUN expected
+en-AU	AU_LICENCE_NOUN	incorrect	Fishing licenses are sold at the counter.	licences	expect AU_LICENCE_NOUN; correction=licences
+en-AU	AU_LICENCE_NOUN	correct	Fishing licences are sold at the counter.		no AU_LICENCE_NOUN expected
+en-AU	AU_LICENSE_VERB	incorrect	The council agreed to licence the venue.	license	expect AU_LICENSE_VERB; correction=license
+en-AU	AU_LICENSE_VERB	correct	The council agreed to license the venue.		no AU_LICENSE_VERB expected
+en-AU	AU_LICENSE_VERB	incorrect	You must licence the dog each year.	license	expect AU_LICENSE_VERB; correction=license
+en-AU	AU_LICENSE_VERB	correct	You must license the dog each year.		no AU_LICENSE_VERB expected
+en-AU	AU_PRACTICE_NOUN	incorrect	It is common practise in this office.	practice	expect AU_PRACTICE_NOUN; correction=practice
+en-AU	AU_PRACTICE_NOUN	correct	It is common practice in this office.		no AU_PRACTICE_NOUN expected
+en-AU	AU_PRACTICE_NOUN	incorrect	She joined a medical practise in Geelong.	practice	expect AU_PRACTICE_NOUN; correction=practice
+en-AU	AU_PRACTICE_NOUN	correct	She joined a medical practice in Geelong.		no AU_PRACTICE_NOUN expected
+en-AU	AU_PRACTISE_VERB	incorrect	You should practice the piano daily.	practise	expect AU_PRACTISE_VERB; correction=practise
+en-AU	AU_PRACTISE_VERB	correct	You should practise the piano daily.		no AU_PRACTISE_VERB expected
+en-AU	AU_PRACTISE_VERB	incorrect	They practice law in Brisbane.	practise	expect AU_PRACTISE_VERB; correction=practise
+en-AU	AU_PRACTISE_VERB	correct	They practise law in Brisbane.		no AU_PRACTISE_VERB expected
+en-AU	AU_ANALYSE_YSE	incorrect	We will analyze the results.	analyse	expect AU_ANALYSE_YSE; correction=analyse
+en-AU	AU_ANALYSE_YSE	correct	We will analyse the results.		no AU_ANALYSE_YSE expected
+en-AU	AU_ANALYSE_YSE	incorrect	The drug can paralyze the muscle.	paralyse	expect AU_ANALYSE_YSE; correction=paralyse
+en-AU	AU_ANALYSE_YSE	correct	The drug can paralyse the muscle.		no AU_ANALYSE_YSE expected
+en-AU	AU_DEFENCE_OFFENCE	incorrect	The defense rested its case.	defence	expect AU_DEFENCE_OFFENCE; correction=defence
+en-AU	AU_DEFENCE_OFFENCE	correct	The defence rested its case.		no AU_DEFENCE_OFFENCE expected
+en-AU	AU_DEFENCE_OFFENCE	incorrect	It is an offense to litter here.	offence	expect AU_DEFENCE_OFFENCE; correction=offence
+en-AU	AU_DEFENCE_OFFENCE	correct	It is an offence to litter here.		no AU_DEFENCE_OFFENCE expected
+en-AU	AU_OUR_SPELLING	incorrect	What color is the car?	colour	expect AU_OUR_SPELLING; correction=colour
+en-AU	AU_OUR_SPELLING	correct	What colour is the car?		no AU_OUR_SPELLING expected
+en-AU	AU_OUR_SPELLING	incorrect	She did me a favor.	favour	expect AU_OUR_SPELLING; correction=favour
+en-AU	AU_OUR_SPELLING	correct	She did me a favour.		no AU_OUR_SPELLING expected
+en-AU	AU_RE_SPELLING	incorrect	Meet at the town center.	centre	expect AU_RE_SPELLING; correction=centre
+en-AU	AU_RE_SPELLING	correct	Meet at the town centre.		no AU_RE_SPELLING expected
+en-AU	AU_RE_SPELLING	incorrect	The bottle holds one liter.	litre	expect AU_RE_SPELLING; correction=litre
+en-AU	AU_RE_SPELLING	correct	The bottle holds one litre.		no AU_RE_SPELLING expected
+en-AU	AU_DOUBLE_L	incorrect	We traveled to Perth by train.	travelled	expect AU_DOUBLE_L; correction=travelled
+en-AU	AU_DOUBLE_L	correct	We travelled to Perth by train.		no AU_DOUBLE_L expected
+en-AU	AU_DOUBLE_L	incorrect	The flight was canceled at noon.	cancelled	expect AU_DOUBLE_L; correction=cancelled
+en-AU	AU_DOUBLE_L	correct	The flight was cancelled at noon.		no AU_DOUBLE_L expected
+en-AU	AU_SINGLE_L_NOUNS	incorrect	Enrollment opens on Monday.	Enrolment	expect AU_SINGLE_L_NOUNS; correction=Enrolment
+en-AU	AU_SINGLE_L_NOUNS	correct	Enrolment opens on Monday.		no AU_SINGLE_L_NOUNS expected
+en-AU	AU_SINGLE_L_NOUNS	incorrect	She paid the first installment today.	instalment	expect AU_SINGLE_L_NOUNS; correction=instalment
+en-AU	AU_SINGLE_L_NOUNS	correct	She paid the first instalment today.		no AU_SINGLE_L_NOUNS expected
+en-AU	AU_ISE_PREFERENCE	incorrect	Please organize the files.	organise	expect AU_ISE_PREFERENCE; correction=organise
+en-AU	AU_ISE_PREFERENCE	correct	Please organise the files.		no AU_ISE_PREFERENCE expected
+en-AU	AU_ISE_PREFERENCE	incorrect	The organization published its report.	organisation	expect AU_ISE_PREFERENCE; correction=organisation
+en-AU	AU_ISE_PREFERENCE	correct	The organisation published its report.		no AU_ISE_PREFERENCE expected
+en-AU	AU_PROGRAMME	incorrect	The concert programme lists three works.	program	expect AU_PROGRAMME; correction=program
+en-AU	AU_PROGRAMME	correct	The concert program lists three works.		no AU_PROGRAMME expected
+en-AU	AU_PROGRAMME	incorrect	Check the TV programme guide.	program	expect AU_PROGRAMME; correction=program
+en-AU	AU_PROGRAMME	correct	Check the TV program guide.		no AU_PROGRAMME expected
+en-AU	AU_STOREY	incorrect	They live in a three story building.	storey	expect AU_STOREY; correction=storey
+en-AU	AU_STOREY	correct	They live in a three storey building.		no AU_STOREY expected
+en-AU	AU_STOREY	incorrect	It is a two story house.	storey	expect AU_STOREY; correction=storey
+en-AU	AU_STOREY	correct	It is a two storey house.		no AU_STOREY expected
+en-AU	AU_KERB_TYRE_CHEQUE	incorrect	Park close to the curb.	kerb	expect AU_KERB_TYRE_CHEQUE; correction=kerb
+en-AU	AU_KERB_TYRE_CHEQUE	correct	Park close to the kerb.		no AU_KERB_TYRE_CHEQUE expected
+en-AU	AU_KERB_TYRE_CHEQUE	incorrect	She wrote a check for the rent.	cheque	expect AU_KERB_TYRE_CHEQUE; correction=cheque
+en-AU	AU_KERB_TYRE_CHEQUE	correct	She wrote a cheque for the rent.		no AU_KERB_TYRE_CHEQUE expected
+en-AU	AU_GREY_MISC	incorrect	The sky was gray all morning.	grey	expect AU_GREY_MISC; correction=grey
+en-AU	AU_GREY_MISC	correct	The sky was grey all morning.		no AU_GREY_MISC expected
+en-AU	AU_GREY_MISC	incorrect	He wore striped pajamas.	pyjamas	expect AU_GREY_MISC; correction=pyjamas
+en-AU	AU_GREY_MISC	correct	He wore striped pyjamas.		no AU_GREY_MISC expected
+en-AU	AU_AE_OE	incorrect	She was treated for anemia.	anaemia	expect AU_AE_OE; correction=anaemia
+en-AU	AU_AE_OE	correct	She was treated for anaemia.		no AU_AE_OE expected
+en-AU	AU_AE_OE	incorrect	The pediatric ward is upstairs.	paediatric	expect AU_AE_OE; correction=paediatric
+en-AU	AU_AE_OE	correct	The paediatric ward is upstairs.		no AU_AE_OE expected
+en-AU	AU_CATALOGUE	incorrect	Browse the catalog online.	catalogue	expect AU_CATALOGUE; correction=catalogue
+en-AU	AU_CATALOGUE	correct	Browse the catalogue online.		no AU_CATALOGUE expected
+en-AU	AU_CATALOGUE	incorrect	The film's dialog is sharp.	dialogue	expect AU_CATALOGUE; correction=dialogue
+en-AU	AU_CATALOGUE	correct	The film's dialogue is sharp.		no AU_CATALOGUE expected
+en-AU	AU_DATE_MONTH_DAY	incorrect	It starts on January 1, 2027.	1 January 2027	expect AU_DATE_MONTH_DAY; correction=1 January 2027
+en-AU	AU_DATE_MONTH_DAY	correct	It starts on 1 January 2027.		no AU_DATE_MONTH_DAY expected
+en-AU	AU_DATE_MONTH_DAY	incorrect	She was born on March 5, 1990.	5 March 1990	expect AU_DATE_MONTH_DAY; correction=5 March 1990
+en-AU	AU_DATE_MONTH_DAY	correct	She was born on 5 March 1990.		no AU_DATE_MONTH_DAY expected
+en-AU	AU_DATE_ORDINAL	incorrect	It starts on 1st January.	1	expect AU_DATE_ORDINAL; correction=1
+en-AU	AU_DATE_ORDINAL	correct	It starts on 1 January.		no AU_DATE_ORDINAL expected
+en-AU	AU_DATE_ORDINAL	incorrect	The deadline is 23rd June.	23	expect AU_DATE_ORDINAL; correction=23
+en-AU	AU_DATE_ORDINAL	correct	The deadline is 23 June.		no AU_DATE_ORDINAL expected
+en-AU	AU_PERCENT_SPACE	incorrect	About 50 % of voters agreed.	%	expect AU_PERCENT_SPACE; correction=%
+en-AU	AU_PERCENT_SPACE	correct	About 50% of voters agreed.		no AU_PERCENT_SPACE expected
+en-AU	AU_PERCENT_SPACE	incorrect	It rose by 2.5 % this year.	%	expect AU_PERCENT_SPACE; correction=%
+en-AU	AU_PERCENT_SPACE	correct	It rose by 2.5% this year.		no AU_PERCENT_SPACE expected
+en-AU	AU_PER_CENT	incorrect	Fifty percent agreed.	per cent	expect AU_PER_CENT; correction=per cent
+en-AU	AU_PER_CENT	correct	Fifty per cent agreed.		no AU_PER_CENT expected
+en-AU	AU_PER_CENT	incorrect	A small percent declined.	per cent	expect AU_PER_CENT; correction=per cent
+en-AU	AU_PER_CENT	correct	A small per cent declined.		no AU_PER_CENT expected
+en-AU	AU_TIME_FORMAT	incorrect	The meeting is at 9:30 PM.	9.30 pm	expect AU_TIME_FORMAT; correction=9.30 pm
+en-AU	AU_TIME_FORMAT	correct	The meeting is at 9.30 pm.		no AU_TIME_FORMAT expected
+en-AU	AU_TIME_FORMAT	incorrect	Trains leave at 7:05 AM.	7.05 am	expect AU_TIME_FORMAT; correction=7.05 am
+en-AU	AU_TIME_FORMAT	correct	Trains leave at 7.05 am.		no AU_TIME_FORMAT expected
+en-AU	AU_SINGLE_QUOTES	incorrect	She said “hello” to us.	‘	expect AU_SINGLE_QUOTES; correction=‘
+en-AU	AU_SINGLE_QUOTES	correct	She said ‘hello’ to us.		no AU_SINGLE_QUOTES expected
+en-AU	AU_SINGLE_QUOTES	incorrect	The sign read “closed”.	‘	expect AU_SINGLE_QUOTES; correction=‘
+en-AU	AU_SINGLE_QUOTES	correct	The sign read ‘closed’.		no AU_SINGLE_QUOTES expected
+en-AU	AU_LOGICAL_PUNCTUATION	incorrect	He called it ‘a shambles,’ then left.	’,	expect AU_LOGICAL_PUNCTUATION; correction=’,
+en-AU	AU_LOGICAL_PUNCTUATION	correct	He called it ‘a shambles’, then left.		no AU_LOGICAL_PUNCTUATION expected
+en-AU	AU_LOGICAL_PUNCTUATION	incorrect	She labelled it ‘urgent.’	’.	expect AU_LOGICAL_PUNCTUATION; correction=’.
+en-AU	AU_LOGICAL_PUNCTUATION	correct	She labelled it ‘urgent’.		no AU_LOGICAL_PUNCTUATION expected
+en-AU	AU_OXFORD_COMMA	incorrect	We bought apples, pears, and oranges.		expect AU_OXFORD_COMMA; correction=
+en-AU	AU_OXFORD_COMMA	correct	We bought apples, pears and oranges.		no AU_OXFORD_COMMA expected
+en-AU	AU_OXFORD_COMMA	incorrect	She thanked her parents, Ana, and Tom.		expect AU_OXFORD_COMMA; correction=
+en-AU	AU_OXFORD_COMMA	correct	She thanked her parents, Ana and Tom.		no AU_OXFORD_COMMA expected
+en-AU	AU_ON_THE_WEEKEND	incorrect	We went camping at the weekend.	on	expect AU_ON_THE_WEEKEND; correction=on
+en-AU	AU_ON_THE_WEEKEND	correct	We went camping on the weekend.		no AU_ON_THE_WEEKEND expected
+en-AU	AU_ON_THE_WEEKEND	incorrect	She works at the weekend.	on	expect AU_ON_THE_WEEKEND; correction=on
+en-AU	AU_ON_THE_WEEKEND	correct	She works on the weekend.		no AU_ON_THE_WEEKEND expected
+en-AU	AU_GOT_GOTTEN	incorrect	Prices have gotten higher.	got	expect AU_GOT_GOTTEN; correction=got
+en-AU	AU_GOT_GOTTEN	correct	Prices have got higher.		no AU_GOT_GOTTEN expected
+en-AU	AU_GOT_GOTTEN	incorrect	She has gotten a new job.	got	expect AU_GOT_GOTTEN; correction=got
+en-AU	AU_GOT_GOTTEN	correct	She has got a new job.		no AU_GOT_GOTTEN expected
+en-AU	AU_VOCAB_US_PLACES	incorrect	Walk on the sidewalk.	footpath	expect AU_VOCAB_US_PLACES; correction=footpath
+en-AU	AU_VOCAB_US_PLACES	correct	Walk on the footpath.		no AU_VOCAB_US_PLACES expected
+en-AU	AU_VOCAB_US_PLACES	incorrect	The sidewalk was icy.	footpath	expect AU_VOCAB_US_PLACES; correction=footpath
+en-AU	AU_VOCAB_US_PLACES	correct	The footpath was icy.		no AU_VOCAB_US_PLACES expected
+en-AU	AU_VOCAB_US_PLACES	incorrect	Leave it in the parking lot.	car park	expect AU_VOCAB_US_PLACES; correction=car park
+en-AU	AU_VOCAB_US_PLACES	correct	Leave it in the car park.		no AU_VOCAB_US_PLACES expected
+en-AU	AU_VOCAB_US_PLACES	incorrect	The parking lot was full.	car park	expect AU_VOCAB_US_PLACES; correction=car park
+en-AU	AU_VOCAB_US_PLACES	correct	The car park was full.		no AU_VOCAB_US_PLACES expected
+en-AU	AU_VOCAB_US_PLACES	incorrect	Enter your zip code.	postcode	expect AU_VOCAB_US_PLACES; correction=postcode
+en-AU	AU_VOCAB_US_PLACES	correct	Enter your postcode.		no AU_VOCAB_US_PLACES expected
+en-AU	AU_VOCAB_US_PLACES	incorrect	What is the zip code for Dubbo?	postcode	expect AU_VOCAB_US_PLACES; correction=postcode
+en-AU	AU_VOCAB_US_PLACES	correct	What is the postcode for Dubbo?		no AU_VOCAB_US_PLACES expected
+en-AU	AU_VOCAB_US_HOME	incorrect	Turn off the faucet.	tap	expect AU_VOCAB_US_HOME; correction=tap
+en-AU	AU_VOCAB_US_HOME	correct	Turn off the tap.		no AU_VOCAB_US_HOME expected
+en-AU	AU_VOCAB_US_HOME	incorrect	My mom lives in Adelaide.	mum	expect AU_VOCAB_US_HOME; correction=mum
+en-AU	AU_VOCAB_US_HOME	correct	My mum lives in Adelaide.		no AU_VOCAB_US_HOME expected
+en-AU	AU_VACATION_FALL	incorrect	We are on vacation in Cairns.	holiday	expect AU_VACATION_FALL; correction=holiday
+en-AU	AU_VACATION_FALL	correct	We are on holiday in Cairns.		no AU_VACATION_FALL expected
+en-AU	AU_VACATION_FALL	incorrect	She took a vacation in July.	holiday	expect AU_VACATION_FALL; correction=holiday
+en-AU	AU_VACATION_FALL	correct	She took a holiday in July.		no AU_VACATION_FALL expected
+en-AU	AU_VACATION_FALL	incorrect	Leaves turn in the fall.	autumn	expect AU_VACATION_FALL; correction=autumn
+en-AU	AU_VACATION_FALL	correct	Leaves turn in the autumn.		no AU_VACATION_FALL expected
+en-AU	AU_VACATION_FALL	incorrect	It cools down in the fall.	autumn	expect AU_VACATION_FALL; correction=autumn
+en-AU	AU_VACATION_FALL	correct	It cools down in the autumn.		no AU_VACATION_FALL expected
+en-AU	AU_REGISTER_INFORMAL	incorrect	See you this arvo.	afternoon	expect AU_REGISTER_INFORMAL; correction=afternoon
+en-AU	AU_REGISTER_INFORMAL	correct	See you this afternoon.		no AU_REGISTER_INFORMAL expected
+en-AU	AU_REGISTER_INFORMAL	incorrect	Stop at the servo for fuel.	service station	expect AU_REGISTER_INFORMAL; correction=service station
+en-AU	AU_REGISTER_INFORMAL	correct	Stop at the service station for fuel.		no AU_REGISTER_INFORMAL expected
+en-AU	-	clean	The colour of the harbour was grey this morning.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	Please organise the enrolment forms before Friday.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	She travelled to the centre of town by tram.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	The licence must be renewed before 1 January 2027.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	They practise law and run a small practice in Geelong.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	About 50% of residents agreed with the proposal.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	The meeting starts at 9.30 pm on the weekend.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	We analysed the program data and cancelled the second trial.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	His mum bought eggplant, zucchini and capsicum at the market.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	Walk on the footpath and park in the car park.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	She said ‘hello’ and labelled it ‘urgent’.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	The three storey building has a lift and a tap in each unit.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	He wrote a cheque and checked the tyre pressure near the kerb.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	Autumn leaves fell while we were on holiday in Hobart.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	The catalogue lists dialogue from the film.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	Fifty per cent of the class passed the test.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	Prices have got higher since last year.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	The paediatric ward treats anaemia and leukaemia.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	We bought apples, pears and oranges at the servo.		clean AU sentence; no AU rule expected (register rule off by default)
+en-AU	-	clean	See you this arvo for a cuppa at home.		clean AU sentence; no AU rule expected (register rule off by default)

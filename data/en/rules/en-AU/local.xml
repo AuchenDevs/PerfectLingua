@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Original PerfectLingua audit rules (2027-01-01) for en-AU.
+  Released under the GNU Lesser General Public License v2.1 or later,
+  the same licence as the neighbouring LanguageTool rule data.
+  Derived from public norm references (RAE/ASALE, Fundeu, IEC, AGSM);
+  not copied from LanguageTool Premium or proprietary rules.
+-->
+<rules lang="en">
+
+<category id="CONFUSED_WORDS" name="Commonly Confused Words" type="inconsistency">
+<rulegroup id="AU_LICENCE_NOUN" name="license as noun -&gt; licence"><!-- priority=P0 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><antipattern><token postag_regexp="yes" postag="TO|MD"/><token postag="RB" min="0"/><token>license</token></antipattern>
+<pattern><marker><token negate_pos="yes" postag_regexp="yes" postag="VB|VBD|VBG|VBN|VBP|VBZ">license</token></marker></pattern>
+<message>In Australian English the noun is spelled with a 'c'. Use <suggestion>licence</suggestion>.</message>
+<example correction="licence">Please show me your <marker>license</marker>.</example>
+<example>Please show me your licence.</example>
+<example correction="licence">Her driving <marker>license</marker> expired in March.</example>
+<example>Her driving licence expired in March.</example>
+</rule>
+<rule><pattern><marker><token negate_pos="yes" postag_regexp="yes" postag="VB|VBD|VBG|VBN|VBP|VBZ">licenses</token></marker></pattern>
+<message>In Australian English the plural noun is spelled with a 'c'. Use <suggestion>licences</suggestion>.</message>
+<example correction="licences">Both <marker>licenses</marker> were renewed online.</example>
+<example>Both licences were renewed online.</example>
+<example correction="licences">Fishing <marker>licenses</marker> are sold at the counter.</example>
+<example>Fishing licences are sold at the counter.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_LICENSE_VERB" name="licence as verb -&gt; license"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><token postag_regexp="yes" postag="TO|MD"/><marker><token>licence</token></marker></pattern>
+<message>In Australian English the verb is spelled with an 's'. Use <suggestion>license</suggestion>.</message>
+<example correction="license">The council agreed to <marker>licence</marker> the venue.</example>
+<example>The council agreed to license the venue.</example>
+<example correction="license">You must <marker>licence</marker> the dog each year.</example>
+<example>You must license the dog each year.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_PRACTICE_NOUN" name="practise as noun -&gt; practice"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><token postag_regexp="yes" postag="DT|PRP\$|JJ"/><marker><token>practise</token></marker></pattern>
+<message>In Australian English the noun is spelled with a 'c'. Use <suggestion>practice</suggestion>.</message>
+<example correction="practice">It is common <marker>practise</marker> in this office.</example>
+<example>It is common practice in this office.</example>
+<example correction="practice">She joined a medical <marker>practise</marker> in Geelong.</example>
+<example>She joined a medical practice in Geelong.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_PRACTISE_VERB" name="practice as verb -&gt; practise"><!-- priority=P0 fp_risk=medium perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><antipattern><token postag_regexp="yes" postag="DT|PRP\$"/><token>practice</token></antipattern>
+<pattern><token postag_regexp="yes" postag="TO|MD|PRP"/><marker><token>practice</token></marker></pattern>
+<message>In Australian English the verb is spelled with an 's'. Use <suggestion>practise</suggestion>.</message>
+<example correction="practise">You should <marker>practice</marker> the piano daily.</example>
+<example>You should practise the piano daily.</example>
+<example correction="practise">They <marker>practice</marker> law in Brisbane.</example>
+<example>They practise law in Brisbane.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_STOREY" name="story (building) -&gt; storey"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><token postag_regexp="yes" postag="CD|JJ"/><marker><token regexp="yes">story|stories</token></marker><token regexp="yes">building|house|block|tower|apartment</token></pattern>
+<message>For a level of a building, Australian spelling is 'storey'. Use <suggestion>storey</suggestion>.</message>
+<example correction="storey">They live in a three <marker>story</marker> building.</example>
+<example>They live in a three storey building.</example>
+<example correction="storey">It is a two <marker>story</marker> house.</example>
+<example>It is a two storey house.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_KERB_TYRE_CHEQUE" name="curb/tire/check -&gt; kerb/tyre/cheque"><!-- priority=P0 fp_risk=medium perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">curb|curbs</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
+<example correction="kerb">The word <marker>curb</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">tire|tires</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)tire" regexp_replace="tyre"/></suggestion>.</message>
+<example correction="tyre">The word <marker>tire</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">checkbook|checkbooks</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)checkbook" regexp_replace="cheque book"/></suggestion>.</message>
+<example correction="cheque book">The word <marker>checkbook</marker> appears here.</example></rule>
+<rule><pattern><token regexp="yes">write|wrote|writing|bank|blank</token><token postag="DT" min="0"/><marker><token>check</token></marker></pattern>
+<message>For the bank instrument, Australian spelling is 'cheque'. Use <suggestion>cheque</suggestion>.</message>
+<example correction="kerb">Park close to the <marker>curb</marker>.</example>
+<example>Park close to the kerb.</example>
+<example correction="cheque">She wrote a <marker>check</marker> for the rent.</example>
+<example>She wrote a cheque for the rent.</example>
+</rule>
+</rulegroup>
+</category>
+<category id="TYPOS" name="Possible Typo" type="inconsistency">
+<rulegroup id="AU_ANALYSE_YSE" name="-yze -&gt; -yse (analyse, paralyse)"><!-- priority=P0 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">analyze|analyzes|analyzed|analyzing</token></marker></pattern>
+<message>Australian English uses '-yse', never '-yze', in this word. Use <suggestion><match no="1" regexp_match="(?i)analyze" regexp_replace="analyse"/></suggestion>.</message>
+<example correction="analyse">The word <marker>analyze</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">paralyze|paralyzes|paralyzed|paralyzing</token></marker></pattern>
+<message>Australian English uses '-yse', never '-yze', in this word. Use <suggestion><match no="1" regexp_match="(?i)paralyze" regexp_replace="paralyse"/></suggestion>.</message>
+<example correction="paralyse">The word <marker>paralyze</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">catalyze|catalyzes|catalyzed|catalyzing</token></marker></pattern>
+<message>Australian English uses '-yse', never '-yze', in this word. Use <suggestion><match no="1" regexp_match="(?i)catalyze" regexp_replace="catalyse"/></suggestion>.</message>
+<example correction="catalyse">The word <marker>catalyze</marker> appears here.</example>
+<example correction="analyse">We will <marker>analyze</marker> the results.</example>
+<example>We will analyse the results.</example>
+<example correction="paralyse">The drug can <marker>paralyze</marker> the muscle.</example>
+<example>The drug can paralyse the muscle.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_DEFENCE_OFFENCE" name="defense/offense -&gt; defence/offence"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><antipattern><token>Department</token><token>of</token><token>Defense</token></antipattern>
+<pattern><marker><token regexp="yes">defense|offense|pretense</token></marker></pattern>
+<message>Australian spelling uses '-ence' here. Use <suggestion><match no="1" regexp_match="(?i)ense" regexp_replace="ence"/></suggestion>.</message>
+<example correction="defence">The <marker>defense</marker> rested its case.</example>
+<example>The defence rested its case.</example>
+<example correction="offence">It is an <marker>offense</marker> to litter here.</example>
+<example>It is an offence to litter here.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_OUR_SPELLING" name="-or -&gt; -our (colour, favour, behaviour)"><!-- priority=P0 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">color|colors|colored|coloring</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)color" regexp_replace="colour"/></suggestion>.</message>
+<example correction="colour">The word <marker>color</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">favor|favors|favored|favoring|favorite|favorites</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)favor" regexp_replace="favour"/></suggestion>.</message>
+<example correction="favour">The word <marker>favor</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">behavior|behaviors</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)behavior" regexp_replace="behaviour"/></suggestion>.</message>
+<example correction="behaviour">The word <marker>behavior</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">neighbor|neighbors|neighborhood</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)neighbor" regexp_replace="neighbour"/></suggestion>.</message>
+<example correction="neighbour">The word <marker>neighbor</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">honor|honors|honored</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)honor" regexp_replace="honour"/></suggestion>.</message>
+<example correction="honour">The word <marker>honor</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">labor|labors</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)labor" regexp_replace="labour"/></suggestion>.</message>
+<example correction="labour">The word <marker>labor</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">humor</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)humor" regexp_replace="humour"/></suggestion>.</message>
+<example correction="humour">The word <marker>humor</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">flavor|flavors</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)flavor" regexp_replace="flavour"/></suggestion>.</message>
+<example correction="flavour">The word <marker>flavor</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">harbor|harbors</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)harbor" regexp_replace="harbour"/></suggestion>.</message>
+<example correction="harbour">The word <marker>harbor</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">rumor|rumors</token></marker></pattern>
+<message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)rumor" regexp_replace="rumour"/></suggestion>.</message>
+<example correction="rumour">The word <marker>rumor</marker> appears here.</example>
+<example correction="colour">What <marker>color</marker> is the car?</example>
+<example>What colour is the car?</example>
+<example correction="favour">She did me a <marker>favor</marker>.</example>
+<example>She did me a favour.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_RE_SPELLING" name="-er -&gt; -re (centre, theatre, litre)"><!-- priority=P0 fp_risk=medium perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">center|centers</token></marker></pattern>
+<message>Australian spelling uses '-re' in this word. Use <suggestion><match no="1" regexp_match="(?i)center" regexp_replace="centre"/></suggestion>.</message>
+<example correction="centre">The word <marker>center</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">theater|theaters</token></marker></pattern>
+<message>Australian spelling uses '-re' in this word. Use <suggestion><match no="1" regexp_match="(?i)theater" regexp_replace="theatre"/></suggestion>.</message>
+<example correction="theatre">The word <marker>theater</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">fiber|fibers</token></marker></pattern>
+<message>Australian spelling uses '-re' in this word. Use <suggestion><match no="1" regexp_match="(?i)fiber" regexp_replace="fibre"/></suggestion>.</message>
+<example correction="fibre">The word <marker>fiber</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">liter|liters</token></marker></pattern>
+<message>Australian spelling uses '-re' in this word. Use <suggestion><match no="1" regexp_match="(?i)liter" regexp_replace="litre"/></suggestion>.</message>
+<example correction="litre">The word <marker>liter</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">somber</token></marker></pattern>
+<message>Australian spelling uses '-re' in this word. Use <suggestion><match no="1" regexp_match="(?i)somber" regexp_replace="sombre"/></suggestion>.</message>
+<example correction="sombre">The word <marker>somber</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">luster</token></marker></pattern>
+<message>Australian spelling uses '-re' in this word. Use <suggestion><match no="1" regexp_match="(?i)luster" regexp_replace="lustre"/></suggestion>.</message>
+<example correction="lustre">The word <marker>luster</marker> appears here.</example>
+<example correction="centre">Meet at the town <marker>center</marker>.</example>
+<example>Meet at the town centre.</example>
+<example correction="litre">The bottle holds one <marker>liter</marker>.</example>
+<example>The bottle holds one litre.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_DOUBLE_L" name="single-l -&gt; double-l (travelled, cancelled)"><!-- priority=P0 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">traveled|traveling|traveler|travelers</token></marker></pattern>
+<message>Australian spelling doubles the 'l' before this ending. Use <suggestion><match no="1" regexp_match="(?i)traveled" regexp_replace="travelled"/></suggestion>.</message>
+<example correction="travelled">The word <marker>traveled</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">canceled|canceling</token></marker></pattern>
+<message>Australian spelling doubles the 'l' before this ending. Use <suggestion><match no="1" regexp_match="(?i)canceled" regexp_replace="cancelled"/></suggestion>.</message>
+<example correction="cancelled">The word <marker>canceled</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">modeling|modeled</token></marker></pattern>
+<message>Australian spelling doubles the 'l' before this ending. Use <suggestion><match no="1" regexp_match="(?i)modeling" regexp_replace="modelling"/></suggestion>.</message>
+<example correction="modelling">The word <marker>modeling</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">labeled|labeling</token></marker></pattern>
+<message>Australian spelling doubles the 'l' before this ending. Use <suggestion><match no="1" regexp_match="(?i)labeled" regexp_replace="labelled"/></suggestion>.</message>
+<example correction="labelled">The word <marker>labeled</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">fueled|fueling</token></marker></pattern>
+<message>Australian spelling doubles the 'l' before this ending. Use <suggestion><match no="1" regexp_match="(?i)fueled" regexp_replace="fuelled"/></suggestion>.</message>
+<example correction="fuelled">The word <marker>fueled</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">counseling|counseled</token></marker></pattern>
+<message>Australian spelling doubles the 'l' before this ending. Use <suggestion><match no="1" regexp_match="(?i)counseling" regexp_replace="counselling"/></suggestion>.</message>
+<example correction="counselling">The word <marker>counseling</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">marvelous</token></marker></pattern>
+<message>Australian spelling doubles the 'l' before this ending. Use <suggestion><match no="1" regexp_match="(?i)marvelous" regexp_replace="marvellous"/></suggestion>.</message>
+<example correction="marvellous">The word <marker>marvelous</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">equaled|equaling</token></marker></pattern>
+<message>Australian spelling doubles the 'l' before this ending. Use <suggestion><match no="1" regexp_match="(?i)equaled" regexp_replace="equalled"/></suggestion>.</message>
+<example correction="equalled">The word <marker>equaled</marker> appears here.</example>
+<example correction="travelled">We <marker>traveled</marker> to Perth by train.</example>
+<example>We travelled to Perth by train.</example>
+<example correction="cancelled">The flight was <marker>canceled</marker> at noon.</example>
+<example>The flight was cancelled at noon.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_SINGLE_L_NOUNS" name="enrollment/fulfillment -&gt; enrolment/fulfilment"><!-- priority=P1 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">enrollment|enrollments</token></marker></pattern>
+<message>Australian spelling uses a single 'l' in this word. Use <suggestion><match no="1" regexp_match="(?i)enrollment" regexp_replace="enrolment"/></suggestion>.</message>
+<example correction="enrolment">The word <marker>enrollment</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">fulfillment</token></marker></pattern>
+<message>Australian spelling uses a single 'l' in this word. Use <suggestion><match no="1" regexp_match="(?i)fulfillment" regexp_replace="fulfilment"/></suggestion>.</message>
+<example correction="fulfilment">The word <marker>fulfillment</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">installment|installments</token></marker></pattern>
+<message>Australian spelling uses a single 'l' in this word. Use <suggestion><match no="1" regexp_match="(?i)installment" regexp_replace="instalment"/></suggestion>.</message>
+<example correction="instalment">The word <marker>installment</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">skillful|skillfully</token></marker></pattern>
+<message>Australian spelling uses a single 'l' in this word. Use <suggestion><match no="1" regexp_match="(?i)skillful" regexp_replace="skilful"/></suggestion>.</message>
+<example correction="skilful">The word <marker>skillful</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">willful|willfully</token></marker></pattern>
+<message>Australian spelling uses a single 'l' in this word. Use <suggestion><match no="1" regexp_match="(?i)willful" regexp_replace="wilful"/></suggestion>.</message>
+<example correction="wilful">The word <marker>willful</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">enroll|enrolls</token></marker></pattern>
+<message>Australian spelling uses a single 'l' in this word. Use <suggestion><match no="1" regexp_match="(?i)enroll" regexp_replace="enrol"/></suggestion>.</message>
+<example correction="enrol">The word <marker>enroll</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">fulfill|fulfills</token></marker></pattern>
+<message>Australian spelling uses a single 'l' in this word. Use <suggestion><match no="1" regexp_match="(?i)fulfill" regexp_replace="fulfil"/></suggestion>.</message>
+<example correction="fulfil">The word <marker>fulfill</marker> appears here.</example>
+<example correction="Enrolment"><marker>Enrollment</marker> opens on Monday.</example>
+<example>Enrolment opens on Monday.</example>
+<example correction="instalment">She paid the first <marker>installment</marker> today.</example>
+<example>She paid the first instalment today.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_GREY_MISC" name="gray/pajamas/skeptical etc -&gt; grey/pyjamas/sceptical"><!-- priority=P1 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">gray|grays</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)gray" regexp_replace="grey"/></suggestion>.</message>
+<example correction="grey">The word <marker>gray</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">pajamas</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)pajamas" regexp_replace="pyjamas"/></suggestion>.</message>
+<example correction="pyjamas">The word <marker>pajamas</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">mustache|mustaches</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)mustache" regexp_replace="moustache"/></suggestion>.</message>
+<example correction="moustache">The word <marker>mustache</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">plow|plows|plowed</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)plow" regexp_replace="plough"/></suggestion>.</message>
+<example correction="plough">The word <marker>plow</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">skeptic|skeptics|skeptical</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)skeptic" regexp_replace="sceptic"/></suggestion>.</message>
+<example correction="sceptic">The word <marker>skeptic</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">aging</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)aging" regexp_replace="ageing"/></suggestion>.</message>
+<example correction="ageing">The word <marker>aging</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">likable</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)likable" regexp_replace="likeable"/></suggestion>.</message>
+<example correction="likeable">The word <marker>likable</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">sizable</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)sizable" regexp_replace="sizeable"/></suggestion>.</message>
+<example correction="sizeable">The word <marker>sizable</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">acknowledgment|acknowledgments</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)acknowledgment" regexp_replace="acknowledgement"/></suggestion>.</message>
+<example correction="acknowledgement">The word <marker>acknowledgment</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">judgment|judgments</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)judgment" regexp_replace="judgement"/></suggestion>.</message>
+<example correction="judgement">The word <marker>judgment</marker> appears here.</example>
+<example correction="grey">The sky was <marker>gray</marker> all morning.</example>
+<example>The sky was grey all morning.</example>
+<example correction="pyjamas">He wore striped <marker>pajamas</marker>.</example>
+<example>He wore striped pyjamas.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_AE_OE" name="anemia/estrogen/diarrhea -&gt; anaemia/oestrogen/diarrhoea"><!-- priority=P1 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">anemia|anemic</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)anemia" regexp_replace="anaemia"/></suggestion>.</message>
+<example correction="anaemia">The word <marker>anemia</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">estrogen</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)estrogen" regexp_replace="oestrogen"/></suggestion>.</message>
+<example correction="oestrogen">The word <marker>estrogen</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">diarrhea</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)diarrhea" regexp_replace="diarrhoea"/></suggestion>.</message>
+<example correction="diarrhoea">The word <marker>diarrhea</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">edema</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)edema" regexp_replace="oedema"/></suggestion>.</message>
+<example correction="oedema">The word <marker>edema</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">leukemia</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)leukemia" regexp_replace="leukaemia"/></suggestion>.</message>
+<example correction="leukaemia">The word <marker>leukemia</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">pediatric|pediatrics</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)pediatric" regexp_replace="paediatric"/></suggestion>.</message>
+<example correction="paediatric">The word <marker>pediatric</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">maneuver|maneuvers|maneuvered</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)maneuver" regexp_replace="manoeuvre"/></suggestion>.</message>
+<example correction="manoeuvre">The word <marker>maneuver</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">hemoglobin</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)hemoglobin" regexp_replace="haemoglobin"/></suggestion>.</message>
+<example correction="haemoglobin">The word <marker>hemoglobin</marker> appears here.</example>
+<example correction="anaemia">She was treated for <marker>anemia</marker>.</example>
+<example>She was treated for anaemia.</example>
+<example correction="paediatric">The <marker>pediatric</marker> ward is upstairs.</example>
+<example>The paediatric ward is upstairs.</example>
+</rule>
+</rulegroup>
+</category>
+<category id="STYLE" name="Style" type="style">
+<!-- AU_ISE_PREFERENCE: dropped (en_AU speller already rejects with the AU suggestion) -->
+<rulegroup id="AU_PROGRAMME" name="programme -&gt; program (all senses in AU)" tags="picky"><!-- priority=P1 fp_risk=low perf_class=A picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token regexp="yes">programmes?</token><exception postag="NNP"/></marker></pattern>
+<message>In Australian English 'program' is the standard spelling in all senses, including events and broadcasts. Use <suggestion><match no="1" regexp_match="(?i)programme" regexp_replace="program"/></suggestion>.</message>
+<example correction="program">The concert <marker>programme</marker> lists three works.</example>
+<example>The concert program lists three works.</example>
+<example correction="program">Check the TV <marker>programme</marker> guide.</example>
+<example>Check the TV program guide.</example>
+</rule>
+</rulegroup>
+<!-- AU_CATALOGUE: dropped (en_AU speller already rejects with the AU suggestion) -->
+<rulegroup id="AU_DATE_ORDINAL" name="1st January -&gt; 1 January" tags="picky"><!-- priority=P1 fp_risk=low perf_class=B picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token regexp="yes">\d\d?(st|nd|rd|th)</token></marker><token regexp="yes">January|February|March|April|May|June|July|August|September|October|November|December</token></pattern>
+<message>The Australian Government Style Manual writes dates without ordinal suffixes. Use <suggestion><match no="1" regexp_match="(\d\d?)(st|nd|rd|th)" regexp_replace="$1"/></suggestion>.</message>
+<example correction="1">It starts on <marker>1st</marker> January.</example>
+<example>It starts on 1 January.</example>
+<example correction="23">The deadline is <marker>23rd</marker> June.</example>
+<example>The deadline is 23 June.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_PER_CENT" name="percent -&gt; per cent (spelled out)" tags="picky"><!-- priority=P2 fp_risk=low perf_class=A picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token>percent</token></marker></pattern>
+<message>When spelled out, Australian style writes two words. Use <suggestion>per cent</suggestion>, or the '%' sign with a numeral.</message>
+<example correction="per cent">Fifty <marker>percent</marker> agreed.</example>
+<example>Fifty per cent agreed.</example>
+<example correction="per cent">A small <marker>percent</marker> declined.</example>
+<example>A small per cent declined.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_TIME_FORMAT" name="9:30 PM -&gt; 9.30 pm" tags="picky"><!-- priority=P1 fp_risk=low perf_class=B picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token regexp="yes">\d\d?</token><token>:</token><token regexp="yes">\d\d</token><token regexp="yes">AM|PM|A\.M\.|P\.M\.</token></marker></pattern>
+<message>Australian Government style uses a full stop and lower case: for example '9.30 pm'. Use <suggestion><match no="1"/><match no="2" regexp_match=":" regexp_replace="."/><match no="3"/> <match no="4" case_conversion="alllower"/></suggestion>.</message>
+<example correction="9.30 pm">The meeting is at <marker>9:30 PM</marker>.</example>
+<example>The meeting is at 9.30 pm.</example>
+<example correction="7.05 am">Trains leave at <marker>7:05 AM</marker>.</example>
+<example>Trains leave at 7.05 am.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_OXFORD_COMMA" name="serial (Oxford) comma removal" tags="picky"><!-- priority=P2 fp_risk=high perf_class=C picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><token postag_regexp="yes" postag="NN.*|JJ"/><token>,</token><token postag_regexp="yes" postag="NN.*|JJ"/><marker><token>,</token></marker><token regexp="yes">and|or</token><token postag_regexp="yes" postag="NN.*|JJ"/></pattern>
+<message>Australian Government style generally omits the serial comma unless it prevents ambiguity. Consider removing it.</message>
+<suggestion/>
+<example correction="">We bought apples, pears<marker>,</marker> and oranges.</example>
+<example>We bought apples, pears and oranges.</example>
+<example correction="">She thanked her parents, Ana<marker>,</marker> and Tom.</example>
+<example>She thanked her parents, Ana and Tom.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_GOT_GOTTEN" name="gotten -&gt; got" tags="picky"><!-- priority=P2 fp_risk=medium perf_class=B picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><antipattern><token regexp="yes">ill|mis</token><token spacebefore="no">-</token><token>gotten</token></antipattern>
+<pattern><marker><token>gotten</token></marker></pattern>
+<message>'Gotten' is chiefly North American; Australian English generally uses 'got'. Use <suggestion>got</suggestion>.</message>
+<example correction="got">Prices have <marker>gotten</marker> higher.</example>
+<example>Prices have got higher.</example>
+<example correction="got">She has <marker>gotten</marker> a new job.</example>
+<example>She has got a new job.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_REGISTER_INFORMAL" name="arvo/servo/brekkie register note (formal writing)" tags="picky"><!-- priority=P2 fp_risk=high perf_class=A picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token regexp="yes">arvo|servo|brekkie</token></marker></pattern>
+<message>This is informal Australian English. It is not an error, but in formal writing consider <suggestion>afternoon</suggestion>, <suggestion>service station</suggestion> or <suggestion>breakfast</suggestion> respectively.</message>
+<example correction="afternoon">See you this <marker>arvo</marker>.</example>
+<example>See you this afternoon.</example>
+<example correction="service station">Stop at the <marker>servo</marker> for fuel.</example>
+<example>Stop at the service station for fuel.</example>
+</rule>
+</rulegroup>
+</category>
+<category id="PUNCTUATION" name="Punctuation" type="inconsistency">
+<rulegroup id="AU_DATE_MONTH_DAY" name="January 1, 2027 -&gt; 1 January 2027"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><marker><token regexp="yes">January|February|March|April|May|June|July|August|September|October|November|December</token><token regexp="yes">\d\d?</token><token>,</token><token regexp="yes">\d\d\d\d</token></marker></pattern>
+<message>Australian date order is day, month, year, with no comma. Use <suggestion>\2 \1 \4</suggestion>.</message>
+<example correction="1 January 2027">It starts on <marker>January 1, 2027</marker>.</example>
+<example>It starts on 1 January 2027.</example>
+<example correction="5 March 1990">She was born on <marker>March 5, 1990</marker>.</example>
+<example>She was born on 5 March 1990.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_SINGLE_QUOTES" name="double quotes -&gt; single quotes (primary)" tags="picky"><!-- priority=P2 fp_risk=high perf_class=A picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token>“</token></marker></pattern>
+<message>Australian Government style uses single quotation marks as the primary marks, double only for quotes within quotes. Consider <suggestion>‘</suggestion>.</message>
+<example correction="‘">She said <marker>“</marker>hello” to us.</example>
+<example>She said ‘hello’ to us.</example>
+<example correction="‘">The sign read <marker>“</marker>closed”.</example>
+<example>The sign read ‘closed’.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_LOGICAL_PUNCTUATION" name="logical punctuation with closing quote" tags="picky"><!-- priority=P2 fp_risk=high perf_class=B picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token regexp="yes">,|\.</token><token regexp="yes">’|'</token></marker></pattern>
+<message>Australian style uses logical punctuation: place the full stop or comma outside the closing quote unless it belongs to the quoted material. Consider <suggestion>\2\1</suggestion>.</message>
+<example correction="’,">He called it ‘a shambles<marker>,’</marker> then left.</example>
+<example>He called it ‘a shambles’, then left.</example>
+<example correction="’.">She labelled it ‘urgent<marker>.’</marker></example>
+<example>She labelled it ‘urgent’.</example>
+</rule>
+</rulegroup>
+</category>
+<category id="TYPOGRAPHY" name="Typography" type="inconsistency">
+<rulegroup id="AU_PERCENT_SPACE" name="50 % -&gt; 50%"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
+<rule><pattern><token regexp="yes">\d+(\.\d+)?</token><marker><token spacebefore="yes">%</token></marker></pattern>
+<message>Write the per cent sign closed up to the number, with no space. Use <suggestion>%</suggestion>.</message>
+<example correction="%">About 50 <marker>%</marker> of voters agreed.</example>
+<example>About 50% of voters agreed.</example>
+<example correction="%">It rose by 2.5 <marker>%</marker> this year.</example>
+<example>It rose by 2.5% this year.</example>
+</rule>
+</rulegroup>
+</category>
+<category id="SEMANTICS" name="Semantics" type="inconsistency">
+<rulegroup id="AU_ON_THE_WEEKEND" name="at the weekend -&gt; on the weekend" tags="picky"><!-- priority=P1 fp_risk=low perf_class=B picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token>at</token></marker><token>the</token><token>weekend</token></pattern>
+<message>Australian usage is 'on the weekend'. Use <suggestion>on</suggestion>.</message>
+<example correction="on">We went camping <marker>at</marker> the weekend.</example>
+<example>We went camping on the weekend.</example>
+<example correction="on">She works <marker>at</marker> the weekend.</example>
+<example>She works on the weekend.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_VOCAB_US_PLACES" name="sidewalk/parking lot/zip code -&gt; footpath/car park/postcode" tags="picky"><!-- priority=P1 fp_risk=low perf_class=B picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token>sidewalk</token></marker></pattern><message>Australian term: <suggestion>footpath</suggestion>.</message>
+<example correction="footpath">Walk on the <marker>sidewalk</marker>.</example>
+<example>Walk on the footpath.</example>
+<example correction="footpath">The <marker>sidewalk</marker> was icy.</example>
+<example>The footpath was icy.</example>
+</rule>
+<rule><pattern><marker><token>parking</token><token>lot</token></marker></pattern><message>Australian term: <suggestion>car park</suggestion>.</message>
+<example correction="car park">Leave it in the <marker>parking lot</marker>.</example>
+<example>Leave it in the car park.</example>
+<example correction="car park">The <marker>parking lot</marker> was full.</example>
+<example>The car park was full.</example>
+</rule>
+<rule><pattern><marker><token>zip</token><token>code</token></marker></pattern><message>Australia uses postcodes. Use <suggestion>postcode</suggestion>.</message>
+<example correction="postcode">Enter your <marker>zip code</marker>.</example>
+<example>Enter your postcode.</example>
+<example correction="postcode">What is the <marker>zip code</marker> for Dubbo?</example>
+<example>What is the postcode for Dubbo?</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_VOCAB_US_HOME" name="faucet/diaper/trash can/flashlight/mom -&gt; tap/nappy/rubbish bin/torch/mum" tags="picky"><!-- priority=P2 fp_risk=medium perf_class=B picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token regexp="yes">faucet|faucets</token></marker></pattern>
+<message>This term is chiefly North American; the usual Australian term differs. Use <suggestion><match no="1" regexp_match="(?i)faucet" regexp_replace="tap"/></suggestion>.</message>
+<example correction="tap">The word <marker>faucet</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">diaper|diapers</token></marker></pattern>
+<message>This term is chiefly North American; the usual Australian term differs. Use <suggestion><match no="1" regexp_match="(?i)diaper" regexp_replace="nappy"/></suggestion>.</message>
+<example correction="nappy">The word <marker>diaper</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">flashlight|flashlights</token></marker></pattern>
+<message>This term is chiefly North American; the usual Australian term differs. Use <suggestion><match no="1" regexp_match="(?i)flashlight" regexp_replace="torch"/></suggestion>.</message>
+<example correction="torch">The word <marker>flashlight</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">mom|moms</token></marker></pattern>
+<message>This term is chiefly North American; the usual Australian term differs. Use <suggestion><match no="1" regexp_match="(?i)mom" regexp_replace="mum"/></suggestion>.</message>
+<example correction="mum">The word <marker>mom</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">candy</token></marker></pattern>
+<message>This term is chiefly North American; the usual Australian term differs. Use <suggestion><match no="1" regexp_match="(?i)candy" regexp_replace="lollies"/></suggestion>.</message>
+<example correction="lollies">The word <marker>candy</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">sweater|sweaters</token></marker></pattern>
+<message>This term is chiefly North American; the usual Australian term differs. Use <suggestion><match no="1" regexp_match="(?i)sweater" regexp_replace="jumper"/></suggestion>.</message>
+<example correction="jumper">The word <marker>sweater</marker> appears here.</example>
+<example correction="tap">Turn off the <marker>faucet</marker>.</example>
+<example>Turn off the tap.</example>
+<example correction="mum">My <marker>mom</marker> lives in Adelaide.</example>
+<example>My mum lives in Adelaide.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_VACATION_FALL" name="vacation / in the fall -&gt; holiday / in autumn" tags="picky"><!-- priority=P2 fp_risk=medium perf_class=B picky_only=true perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=true -->
+<rule><pattern><marker><token regexp="yes">vacations?</token></marker></pattern>
+<message>Australian usage is generally 'holiday'. Use <suggestion>holiday</suggestion>.</message>
+<example correction="holiday">We are on <marker>vacation</marker> in Cairns.</example>
+<example>We are on holiday in Cairns.</example>
+<example correction="holiday">She took a <marker>vacation</marker> in July.</example>
+<example>She took a holiday in July.</example>
+</rule>
+<rule><pattern><token>in</token><token>the</token><marker><token>fall</token></marker></pattern>
+<message>For the season, Australian English uses 'autumn'. Use <suggestion>autumn</suggestion>.</message>
+<example correction="autumn">Leaves turn in the <marker>fall</marker>.</example>
+<example>Leaves turn in the autumn.</example>
+<example correction="autumn">It cools down in the <marker>fall</marker>.</example>
+<example>It cools down in the autumn.</example>
+</rule>
+</rulegroup>
+</category>
+</rules>

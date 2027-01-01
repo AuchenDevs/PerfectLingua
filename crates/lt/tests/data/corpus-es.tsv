@@ -1,0 +1,271 @@
+lang	rule_id	kind	text	expected	note
+es-ES	ES_QUESTION_MARK	incorrect	hola, cómo estás?	match	BUG: ¿ debe anclarse en cómo, no en hola
+es-ES	ES_QUESTION_MARK	incorrect	Hola, cómo estás?	match	¿ en cómo
+es-ES	ES_QUESTION_MARK	correct	hola, ¿cómo estás?	nomatch	correcto
+es-ES	ES_QUESTION_MARK	incorrect	María, vienes mañana?	match	vocativo: ¿ en vienes
+es-ES	ES_QUESTION_MARK	correct	María, ¿vienes mañana?	nomatch	correcto
+es-ES	ES_QUESTION_MARK	incorrect	qué tal?	match	¿ en qué
+es-ES	ES_QUESTION_MARK	correct	¿qué tal?	nomatch	correcto
+es-ES	ES_QUESTION_MARK	correct	no sé cómo estás.	nomatch	interrogativa indirecta subordinada, sin ? final
+es-ES	ES_QUESTION_MARK	correct	No sé cómo estás?	nomatch	FP guard: subordinada; no insertar ¿ (revisar ? final por otra vía)
+es-ES	ES_QUESTION_MARK	incorrect	hola, qué bien!	match	¡ en qué, no en hola
+es-ES	ES_QUESTION_MARK	correct	hola, ¡qué bien!	nomatch	correcto
+es-ES	ES_QUESTION_MARK	incorrect	«cómo estás?» preguntó.	match	cita: ¿ dentro de comillas, en cómo
+es-ES	ES_QUESTION_MARK	incorrect	Dijo: cómo estás?	match	tras dos puntos: ¿ en cómo
+es-ES	ES_QUESTION_MARK	incorrect	Pero, cómo quieres que te lo diga?	match	¿ en cómo (upstream test)
+es-ES	ES_QUESTION_MARK	incorrect	Pero cómo quieres que te lo diga?	match	sin coma: ¿ en Pero (upstream test)
+es-ES	ES_QUESTION_MARK	incorrect	Tengo razón, o no?	match	¿ en o (upstream test)
+es-ES	ES_QUESTION_MARK	incorrect	Después de todo lo que pasó, qué quieres que te diga?	match	¿ en qué (upstream test)
+es-ES	ES_QUESTION_MARK	incorrect	Hola, de qué me hablas?	match	¿ en de (upstream test)
+es-ES	ES_QUESTION_MARK	incorrect	Esto es una prueba. Que pasa?	match	segunda frase: ¿ en Que
+es-ES	ES_QUESTION_MARK	correct	¡¿Nunca tienes clases o qué?!	nomatch	ambos signos presentes
+es-ES	ES_QUESTION_MARK	incorrect	Seguro que estás habituado, pero cuál es la correcta?	match	¿ en pero (upstream test)
+es-ES	ES_QUESTION_MARK	incorrect	Puedes imaginarte por qué no vino?	match	pregunta total: ¿ en Puedes, no en por qué
+es-ES	ES_MAS_MEJOR_PEOR	incorrect	Este resultado es más mejor que el anterior.	match	marker=más mejor; correction=mejor
+es-ES	ES_MAS_MEJOR_PEOR	incorrect	La segunda opción es más peor todavía.	match	marker=más peor; correction=peor
+es-ES	ES_MAS_MEJOR_PEOR	correct	Este resultado es mejor que el anterior.	nomatch	counter-example
+es-ES	ES_MAS_MEJOR_PEOR	correct	Cuanto más mejor, dijeron.	nomatch	counter-example
+es-ES	ES_GENTE_VERBO_PLURAL	incorrect	La gente son muy amable aquí.	match	marker=son; correction=es
+es-ES	ES_GENTE_VERBO_PLURAL	incorrect	La gente tienen prisa por la mañana.	match	marker=tienen; correction=tiene
+es-ES	ES_GENTE_VERBO_PLURAL	correct	La gente es muy amable aquí.	nomatch	counter-example
+es-ES	ES_GENTE_VERBO_PLURAL	correct	La gente que vino ayer tiene prisa.	nomatch	counter-example
+es-ES	ES_CADA_UNO_VERBO_PLURAL	incorrect	Cada uno tienen su propio ritmo.	match	marker=tienen; correction=tiene
+es-ES	ES_CADA_UNO_VERBO_PLURAL	incorrect	Cada una son responsables de su parte.	match	marker=son; correction=es
+es-ES	ES_CADA_UNO_VERBO_PLURAL	correct	Cada uno tiene su propio ritmo.	nomatch	counter-example
+es-ES	ES_CADA_UNO_VERBO_PLURAL	correct	Cada una de las alumnas es responsable de su parte.	nomatch	counter-example
+es-ES	ES_UNO_DE_LOS_QUE	incorrect	Es uno de los que vino ayer a la reunión.	match	marker=vino; correction=vinieron
+es-ES	ES_UNO_DE_LOS_QUE	incorrect	Es una de las que tiene más experiencia.	match	marker=tiene; correction=tienen
+es-ES	ES_UNO_DE_LOS_QUE	correct	Es uno de los que vinieron ayer a la reunión.	nomatch	counter-example
+es-ES	ES_UNO_DE_LOS_QUE	correct	Es el único de los que vino ayer.	nomatch	counter-example
+es-ES	ES_A_PESAR_QUE	incorrect	A pesar que llovía, salimos a pasear.	match	marker=A pesar que; correction=A pesar de que
+es-ES	ES_A_PESAR_QUE	incorrect	Lo hizo a pesar que no quería.	match	marker=a pesar que; correction=a pesar de que
+es-ES	ES_A_PESAR_QUE	correct	A pesar de que llovía, salimos a pasear.	nomatch	counter-example
+es-ES	ES_A_PESAR_QUE	correct	A pesar del mal tiempo, salimos.	nomatch	counter-example
+es-ES	ES_ANTES_QUE_INFINITIVO	incorrect	Antes que salir, apaga las luces.	match	marker=que; correction=de
+es-ES	ES_ANTES_QUE_INFINITIVO	incorrect	Lávate las manos antes que comer.	match	marker=que; correction=de
+es-ES	ES_ANTES_QUE_INFINITIVO	correct	Antes de salir, apaga las luces.	nomatch	counter-example
+es-ES	ES_ANTES_QUE_INFINITIVO	correct	Llegó antes que tú.	nomatch	counter-example
+es-ES	ES_DESPUES_QUE_INFINITIVO	incorrect	Después que terminar, iremos a casa.	match	marker=que; correction=de
+es-ES	ES_DESPUES_QUE_INFINITIVO	incorrect	Descansó después que correr diez kilómetros.	match	marker=que; correction=de
+es-ES	ES_DESPUES_QUE_INFINITIVO	correct	Después de terminar, iremos a casa.	nomatch	counter-example
+es-ES	ES_DESPUES_QUE_INFINITIVO	correct	Llegó después que tú.	nomatch	counter-example
+es-ES	ES_EN_VEZ_QUE	incorrect	En vez que te quejes, propón algo.	match	marker=En vez que; correction=En vez de que
+es-ES	ES_EN_VEZ_QUE	incorrect	Lo hizo en vez que esperar.	match	marker=en vez que; correction=en vez de que
+es-ES	ES_EN_VEZ_QUE	correct	En vez de que te quejes, propón algo.	nomatch	counter-example
+es-ES	ES_EN_VEZ_QUE	correct	En vez de esperar, actuó.	nomatch	counter-example
+es-ES	ES_A_FIN_QUE	incorrect	A fin que todos lo entiendan, lo repito.	match	marker=A fin que; correction=A fin de que
+es-ES	ES_A_FIN_QUE	incorrect	Lo explico a fin que quede claro.	match	marker=a fin que; correction=a fin de que
+es-ES	ES_A_FIN_QUE	correct	A fin de que todos lo entiendan, lo repito.	nomatch	counter-example
+es-ES	ES_A_FIN_QUE	correct	A fin de cuentas, salió bien.	nomatch	counter-example
+es-ES	ES_CON_OBJETO_QUE	incorrect	Con objeto que se apruebe, hay que votar.	match	marker=Con objeto que; correction=Con objeto de que
+es-ES	ES_CON_OBJETO_QUE	incorrect	Se reúne con objeto que se decida hoy.	match	marker=con objeto que; correction=con objeto de que
+es-ES	ES_CON_OBJETO_QUE	correct	Con objeto de que se apruebe, hay que votar.	nomatch	counter-example
+es-ES	ES_CON_OBJETO_QUE	correct	Con objeto de decidir, se reúne hoy.	nomatch	counter-example
+es-ES	ES_DEQUEISMO_VERBOS_2	incorrect	Afirmó de que vendría mañana.	match	marker=de que; correction=que
+es-ES	ES_DEQUEISMO_VERBOS_2	incorrect	Negó de que lo hubiera visto.	match	marker=de que; correction=que
+es-ES	ES_DEQUEISMO_VERBOS_2	correct	Afirmó que vendría mañana.	nomatch	counter-example
+es-ES	ES_DEQUEISMO_VERBOS_2	correct	Se aseguró de que todo estaba listo.	nomatch	counter-example
+es-ES	ES_QUEISMO_VERBOS_2	incorrect	Me olvidé que era hoy la entrega.	match	marker=que; correction=de que
+es-ES	ES_QUEISMO_VERBOS_2	incorrect	Se percató que faltaba una firma.	match	marker=que; correction=de que
+es-ES	ES_QUEISMO_VERBOS_2	correct	Me olvidé de que era hoy la entrega.	nomatch	counter-example
+es-ES	ES_QUEISMO_VERBOS_2	correct	Se acordó de que tenía una cita.	nomatch	counter-example
+es-ES	ES_DARSE_CUENTA_QUE	incorrect	Me di cuenta que llegaba tarde.	match	marker=que; correction=de que
+es-ES	ES_DARSE_CUENTA_QUE	incorrect	Se dieron cuenta que faltaba dinero.	match	marker=que; correction=de que
+es-ES	ES_DARSE_CUENTA_QUE	correct	Me di cuenta de que llegaba tarde.	nomatch	counter-example
+es-ES	ES_DARSE_CUENTA_QUE	correct	Se dio cuenta del error.	nomatch	counter-example
+es-ES	ES_LAISMO_DE_VERBO	incorrect	La dije que viniera a las cinco.	match	marker=La; correction=Le
+es-ES	ES_LAISMO_DE_VERBO	incorrect	Las pregunté si querían café.	match	marker=Las; correction=Les
+es-ES	ES_LAISMO_DE_VERBO	correct	Le dije que viniera a las cinco.	nomatch	counter-example
+es-ES	ES_LAISMO_DE_VERBO	correct	La vi ayer en el mercado.	nomatch	counter-example
+es-ES	ES_ENTRE_TU_Y_YO	incorrect	Entre tú y yo, no me convence.	match	marker=Entre tú y yo; correction=Entre ti y mí
+es-ES	ES_ENTRE_TU_Y_YO	incorrect	Esto queda entre tú y yo.	match	marker=entre tú y yo; correction=entre ti y mí
+es-ES	ES_ENTRE_TU_Y_YO	correct	Entre ti y mí, no me convence.	nomatch	counter-example
+es-ES	ES_ENTRE_TU_Y_YO	correct	Tú y yo iremos juntos.	nomatch	counter-example
+es-ES	ES_PRONOMBRE_TRAS_PREP	incorrect	Esto es para tú, no para mí.	match	marker=tú; correction=ti
+es-ES	ES_PRONOMBRE_TRAS_PREP	incorrect	Sin yo no habrían terminado.	match	marker=yo; correction=mí
+es-ES	ES_PRONOMBRE_TRAS_PREP	correct	Esto es para ti, no para mí.	nomatch	counter-example
+es-ES	ES_PRONOMBRE_TRAS_PREP	correct	Según tú, eso es correcto.	nomatch	counter-example
+es-ES	ES_SER_DE_ACUERDO	incorrect	Soy de acuerdo con esa propuesta.	match	marker=Soy de acuerdo; correction=Estoy de acuerdo
+es-ES	ES_SER_DE_ACUERDO	incorrect	Somos de acuerdo en casi todo.	match	marker=Somos de acuerdo; correction=Estamos de acuerdo
+es-ES	ES_SER_DE_ACUERDO	correct	Estoy de acuerdo con esa propuesta.	nomatch	counter-example
+es-ES	ES_SER_DE_ACUERDO	correct	Está de acuerdo con la norma vigente.	nomatch	counter-example
+es-ES	ES_ESTAR_CAPAZ	incorrect	Está capaz de resolverlo solo.	match	marker=capaz; correction=capaz de
+es-ES	ES_ESTAR_CAPAZ	incorrect	Están capaces de hacerlo mejor.	match	marker=capaces; correction=capaces de
+es-ES	ES_ESTAR_CAPAZ	correct	Es capaz de resolverlo solo.	nomatch	counter-example
+es-ES	ES_ESTAR_CAPAZ	correct	Está capacitado para resolverlo.	nomatch	counter-example
+es-ES	ES_HABER_IMPERSONAL_PLURAL	incorrect	Habrán muchos invitados en la fiesta.	match	marker=Habrán; correction=Habrá
+es-ES	ES_HABER_IMPERSONAL_PLURAL	incorrect	Habrían varias soluciones posibles.	match	marker=Habrían; correction=Habría
+es-ES	ES_HABER_IMPERSONAL_PLURAL	correct	Habrá muchos invitados en la fiesta.	nomatch	counter-example
+es-ES	ES_HABER_IMPERSONAL_PLURAL	correct	Ellos habrían venido si hubieran podido.	nomatch	counter-example
+es-ES	ES_IR_EN_CASA	incorrect	Voy en casa de mi madre esta tarde.	match	marker=en; correction=a
+es-ES	ES_IR_EN_CASA	incorrect	Llegó en casa a las ocho.	match	marker=en; correction=a
+es-ES	ES_IR_EN_CASA	correct	Voy a casa de mi madre esta tarde.	nomatch	counter-example
+es-ES	ES_IR_EN_CASA	correct	Estoy en casa ahora.	nomatch	counter-example
+es-ES	ES_DESDE_HACE_QUE	incorrect	Desde hace que vivo aquí, todo cambió.	match	marker=Desde hace que; correction=Desde que
+es-ES	ES_DESDE_HACE_QUE	incorrect	Trabaja aquí desde hace que llegó.	match	marker=desde hace que; correction=desde que
+es-ES	ES_DESDE_HACE_QUE	correct	Desde que vivo aquí, todo cambió.	nomatch	counter-example
+es-ES	ES_DESDE_HACE_QUE	correct	Hace dos años que vivo aquí.	nomatch	counter-example
+es-ES	ES_HACER_MENCION_A	incorrect	Hizo mención a tu trabajo en la charla.	match	marker=a; correction=de
+es-ES	ES_HACER_MENCION_A	incorrect	Hacen mención a la norma en el informe.	match	marker=a; correction=de
+es-ES	ES_HACER_MENCION_A	correct	Hizo mención de tu trabajo en la charla.	nomatch	counter-example
+es-ES	ES_HACER_MENCION_A	correct	Mencionó tu trabajo en la charla.	nomatch	counter-example
+es-ES	ES_BAJO_PUNTO_DE_VISTA	incorrect	Bajo mi punto de vista, es un error.	match	marker=Bajo; correction=Desde
+es-ES	ES_BAJO_PUNTO_DE_VISTA	incorrect	Bajo el punto de vista legal, procede.	match	marker=Bajo; correction=Desde
+es-ES	ES_BAJO_PUNTO_DE_VISTA	correct	Desde mi punto de vista, es un error.	nomatch	counter-example
+es-ES	ES_BAJO_PUNTO_DE_VISTA	correct	Bajo el puente pasa un río.	nomatch	counter-example
+es-ES	ES_EN_ORDEN_A	incorrect	En orden a mejorar, hay que practicar.	match	marker=En orden a; correction=Para
+es-ES	ES_EN_ORDEN_A	incorrect	Lo hizo en orden a evitar problemas.	match	marker=en orden a; correction=para
+es-ES	ES_EN_ORDEN_A	correct	Para mejorar, hay que practicar.	nomatch	counter-example
+es-ES	ES_EN_ORDEN_A	correct	Está en orden alfabético.	nomatch	counter-example
+es-ES	ES_APLICAR_A_PUESTO	incorrect	Aplicó a una beca de investigación.	match	marker=Aplicó a; correction=Se presentó a
+es-ES	ES_APLICAR_A_PUESTO	incorrect	Quiero aplicar a ese puesto.	match	marker=aplicar a; correction=presentarme a
+es-ES	ES_APLICAR_A_PUESTO	correct	Se presentó a una beca de investigación.	nomatch	counter-example
+es-ES	ES_APLICAR_A_PUESTO	correct	Se aplicó a estudiar toda la tarde.	nomatch	counter-example
+es-ES	ES_MUY_OPTIMO	incorrect	El resultado fue muy óptimo.	match	marker=muy óptimo; correction=óptimo
+es-ES	ES_MUY_OPTIMO	incorrect	Es el más mínimo detalle.	match	marker=más mínimo; correction=mínimo
+es-ES	ES_MUY_OPTIMO	correct	El resultado fue óptimo.	nomatch	counter-example
+es-ES	ES_MUY_OPTIMO	correct	Es el mínimo detalle exigible.	nomatch	counter-example
+es-ES	ES_MAS_SUPERLATIVO_ISIMO	incorrect	Es más gravísimo de lo que pensaba.	match	marker=más gravísimo; correction=gravísimo
+es-ES	ES_MAS_SUPERLATIVO_ISIMO	incorrect	Fue muy importantísimo para todos.	match	marker=muy importantísimo; correction=importantísimo
+es-ES	ES_MAS_SUPERLATIVO_ISIMO	correct	Es gravísimo, más de lo que pensaba.	nomatch	counter-example
+es-ES	ES_MAS_SUPERLATIVO_ISIMO	correct	Fue importantísimo para todos.	nomatch	counter-example
+es-ES	ES_ESPACIO_ANTES_COMA	incorrect	Hola , ¿cómo estás?	match	marker=Hola ,; correction=Hola,
+es-ES	ES_ESPACIO_ANTES_COMA	incorrect	María , ven aquí un momento.	match	marker=María ,; correction=María,
+es-ES	ES_ESPACIO_ANTES_COMA	correct	Hola, ¿cómo estás?	nomatch	counter-example
+es-ES	ES_ESPACIO_ANTES_COMA	correct	María, ven aquí un momento.	nomatch	counter-example
+es-ES	ES_ESPACIO_ANTES_PUNTO	incorrect	Ya terminé .	match	marker=terminé .; correction=terminé.
+es-ES	ES_ESPACIO_ANTES_PUNTO	incorrect	Nos vemos mañana .	match	marker=mañana .; correction=mañana.
+es-ES	ES_ESPACIO_ANTES_PUNTO	correct	Ya terminé.	nomatch	counter-example
+es-ES	ES_ESPACIO_ANTES_PUNTO	correct	Nos vemos mañana...	nomatch	counter-example
+es-ES	ES_MAYUSCULA_IDIOMA	incorrect	El informe está en Español y en Inglés.	match	marker=Español; correction=español
+es-ES	ES_MAYUSCULA_IDIOMA	incorrect	Tradujo el texto de Catalán a Francés.	match	marker=Catalán; correction=catalán
+es-ES	ES_MAYUSCULA_IDIOMA	correct	El informe está en español y en inglés.	nomatch	counter-example
+es-ES	ES_MAYUSCULA_IDIOMA	correct	El Español es un diario histórico.	nomatch	counter-example
+es-ES	ES_MAYUSCULA_GENTILICIO	incorrect	Los Españoles llegaron ayer.	match	marker=Españoles; correction=españoles
+es-ES	ES_MAYUSCULA_GENTILICIO	incorrect	Las Catalanas ganaron el torneo.	match	marker=Catalanas; correction=catalanas
+es-ES	ES_MAYUSCULA_GENTILICIO	correct	Los españoles llegaron ayer.	nomatch	counter-example
+es-ES	ES_MAYUSCULA_GENTILICIO	correct	Las catalanas ganaron el torneo.	nomatch	counter-example
+es-ES	ES_TILDE_GUION_TRUHAN	incorrect	El guión de la película es bueno.	match	marker=guión; correction=guion
+es-ES	ES_TILDE_GUION_TRUHAN	incorrect	Es un truhán de mucho cuidado.	match	marker=truhán; correction=truhan
+es-ES	ES_TILDE_GUION_TRUHAN	correct	El guion de la película es bueno.	nomatch	counter-example
+es-ES	ES_TILDE_GUION_TRUHAN	correct	El río pasa por el pueblo.	nomatch	counter-example
+es-ES	ES_DE_ACUERDO_A	incorrect	De acuerdo a la norma, procede.	match	marker=De acuerdo a; correction=De acuerdo con
+es-ES	ES_DE_ACUERDO_A	incorrect	Actuó de acuerdo a lo pactado.	match	marker=de acuerdo a; correction=de acuerdo con
+es-ES	ES_DE_ACUERDO_A	correct	De acuerdo con la norma, procede.	nomatch	counter-example
+es-ES	ES_DE_ACUERDO_A	correct	Estoy de acuerdo.	nomatch	counter-example
+es-ES	ES_A_NIVEL_DE	incorrect	A nivel de empresa, todo funciona.	match	marker=A nivel de; correction=En el ámbito de
+es-ES	ES_A_NIVEL_DE	incorrect	A nivel de gestión, es sencillo.	match	marker=A nivel de; correction=En el ámbito de
+es-ES	ES_A_NIVEL_DE	correct	Está a nivel del mar.	nomatch	counter-example
+es-ES	ES_A_NIVEL_DE	correct	La casa está a nivel de calle.	nomatch	counter-example
+es-ES	ES_PRIMERAMENTE	incorrect	Primeramente, quiero dar las gracias.	match	marker=Primeramente; correction=En primer lugar
+es-ES	ES_PRIMERAMENTE	incorrect	Primeramente hay que revisar el texto.	match	marker=Primeramente; correction=En primer lugar
+es-ES	ES_PRIMERAMENTE	correct	En primer lugar, quiero dar las gracias.	nomatch	counter-example
+es-ES	ES_PRIMERAMENTE	correct	En primer lugar lo hizo él; después, ella.	nomatch	counter-example
+es-ES	ES_A_DIA_DE_HOY	incorrect	A día de hoy no hay respuesta.	match	marker=A día de hoy; correction=Hoy
+es-ES	ES_A_DIA_DE_HOY	incorrect	A día de hoy sigue vigente.	match	marker=A día de hoy; correction=Actualmente
+es-ES	ES_A_DIA_DE_HOY	correct	Hoy no hay respuesta.	nomatch	counter-example
+es-ES	ES_A_DIA_DE_HOY	correct	Actualmente sigue vigente.	nomatch	counter-example
+es-ES	ES_CABE_DESTACAR	incorrect	Cabe destacar que el plazo venció.	match	marker=Cabe destacar; correction=Destaca
+es-ES	ES_CABE_DESTACAR	incorrect	Cabe señalar que no hubo acuerdo.	match	marker=Cabe señalar; correction=Conviene señalar
+es-ES	ES_CABE_DESTACAR	correct	Destaca que el plazo venció.	nomatch	counter-example
+es-ES	ES_CABE_DESTACAR	correct	Cabe en la caja.	nomatch	counter-example
+es-ES	ES_CHEQUEAR	incorrect	Hay que chequear los datos antes.	match	marker=chequear; correction=comprobar
+es-ES	ES_CHEQUEAR	incorrect	Chequea el correo, por favor.	match	marker=Chequea; correction=Revisa
+es-ES	ES_CHEQUEAR	correct	Hay que comprobar los datos antes.	nomatch	counter-example
+es-ES	ES_CHEQUEAR	correct	Revisa el correo, por favor.	nomatch	counter-example
+es-ES	ES_ONLINE	incorrect	La reunión será online mañana.	match	marker=online; correction=en línea
+es-ES	ES_ONLINE	incorrect	Compra online con envío gratis.	match	marker=online; correction=en línea
+es-ES	ES_ONLINE	correct	La reunión será en línea mañana.	nomatch	counter-example
+es-ES	ES_ONLINE	correct	La compra en línea tiene envío gratis.	nomatch	counter-example
+es-ES	ES_HACER_SENTIDO	incorrect	Eso no hace sentido en este contexto.	match	marker=hace sentido; correction=tiene sentido
+es-ES	ES_HACER_SENTIDO	incorrect	Hace sentido lo que dices.	match	marker=Hace sentido; correction=Tiene sentido
+es-ES	ES_HACER_SENTIDO	correct	Eso no tiene sentido en este contexto.	nomatch	counter-example
+es-ES	ES_HACER_SENTIDO	correct	El poema tiene sentido figurado.	nomatch	counter-example
+es-ES	ES_TOMAR_LUGAR	incorrect	La reunión tomará lugar mañana.	match	marker=tomará lugar; correction=tendrá lugar
+es-ES	ES_TOMAR_LUGAR	incorrect	El acto tomó lugar en el salón.	match	marker=tomó lugar; correction=tuvo lugar
+es-ES	ES_TOMAR_LUGAR	correct	La reunión tendrá lugar mañana.	nomatch	counter-example
+es-ES	ES_TOMAR_LUGAR	correct	Tomó asiento junto a la ventana.	nomatch	counter-example
+es-ES	ES_JUGAR_UN_PAPEL	incorrect	Juega un papel clave en el equipo.	match	marker=Juega un papel; correction=Desempeña un papel
+es-ES	ES_JUGAR_UN_PAPEL	incorrect	Jugó un papel decisivo.	match	marker=Jugó un papel; correction=Desempeñó un papel
+es-ES	ES_JUGAR_UN_PAPEL	correct	Desempeña un papel clave en el equipo.	nomatch	counter-example
+es-ES	ES_JUGAR_UN_PAPEL	correct	Juega al fútbol los sábados.	nomatch	counter-example
+es-ES	ES_POR_CONTRA	incorrect	Por contra, el otro grupo aceptó.	match	marker=Por contra; correction=En cambio
+es-ES	ES_POR_CONTRA	incorrect	Ella, por contra, no vino.	match	marker=por contra; correction=en cambio
+es-ES	ES_POR_CONTRA	correct	En cambio, el otro grupo aceptó.	nomatch	counter-example
+es-ES	ES_POR_CONTRA	correct	El otro grupo, en cambio, aceptó.	nomatch	counter-example
+es-ES	ES_DE_CARA_A	incorrect	De cara a mañana, hay que prepararse.	match	marker=De cara a; correction=Para
+es-ES	ES_DE_CARA_A	incorrect	De cara a la reunión, revisa el orden del día.	match	marker=De cara a; correction=Ante
+es-ES	ES_DE_CARA_A	correct	Para mañana, hay que prepararse.	nomatch	counter-example
+es-ES	ES_DE_CARA_A	correct	Se puso de cara a la pared.	nomatch	counter-example
+es-ES	ES_EN_BREVES	incorrect	Llegará en breves a la estación.	match	marker=en breves; correction=en breve
+es-ES	ES_EN_BREVES	incorrect	Te llamo en breves.	match	marker=en breves; correction=en breve
+es-ES	ES_EN_BREVES	correct	Llegará en breve a la estación.	nomatch	counter-example
+es-ES	ES_EN_BREVES	correct	En breves momentos comenzará.	nomatch	counter-example
+es-ES	ES_A_LA_MAYOR_BREVEDAD	incorrect	Responda a la mayor brevedad.	match	marker=a la mayor brevedad; correction=cuanto antes
+es-ES	ES_A_LA_MAYOR_BREVEDAD	incorrect	Envíelo a la mayor brevedad posible.	match	marker=a la mayor brevedad; correction=cuanto antes
+es-ES	ES_A_LA_MAYOR_BREVEDAD	correct	Responda cuanto antes.	nomatch	counter-example
+es-ES	ES_A_LA_MAYOR_BREVEDAD	correct	Envíelo lo antes posible.	nomatch	counter-example
+es-ES	ES_DE_SEGUIDO	incorrect	Trabajó tres días de seguido.	match	marker=de seguido; correction=seguidos
+es-ES	ES_DE_SEGUIDO	incorrect	Habla de seguido sin respirar.	match	marker=de seguido; correction=sin parar
+es-ES	ES_DE_SEGUIDO	correct	Trabajó tres días seguidos.	nomatch	counter-example
+es-ES	ES_DE_SEGUIDO	correct	Habla sin parar.	nomatch	counter-example
+es-ES	ES_SUBIR_ARRIBA	incorrect	Sube arriba y trae el libro.	match	marker=arriba; correction=
+es-ES	ES_SUBIR_ARRIBA	incorrect	Sal fuera un momento.	match	marker=fuera; correction=
+es-ES	ES_SUBIR_ARRIBA	correct	Sube y trae el libro.	nomatch	counter-example
+es-ES	ES_SUBIR_ARRIBA	correct	Sal un momento.	nomatch	counter-example
+es-ES	ES_VOLVER_A_REPETIR	incorrect	No vuelvas a repetirlo otra vez.	match	marker=vuelvas a repetirlo; correction=lo repitas
+es-ES	ES_VOLVER_A_REPETIR	incorrect	Volvió a repetir la explicación.	match	marker=Volvió a repetir; correction=Repitió
+es-ES	ES_VOLVER_A_REPETIR	correct	No lo repitas otra vez.	nomatch	counter-example
+es-ES	ES_VOLVER_A_REPETIR	correct	Repitió la explicación.	nomatch	counter-example
+es-ES	ES_PREVER_CON_ANTELACION	incorrect	Hay que preverlo con antelación.	match	marker=con antelación; correction=
+es-ES	ES_PREVER_CON_ANTELACION	incorrect	Lo previó con antelación suficiente.	match	marker=con antelación; correction=
+es-ES	ES_PREVER_CON_ANTELACION	correct	Hay que preverlo.	nomatch	counter-example
+es-ES	ES_PREVER_CON_ANTELACION	correct	Lo previó con tiempo.	nomatch	counter-example
+es-ES	ES_PASIVA_CON_SER_POR	incorrect	El informe fue realizado por el equipo.	match	marker=por; correction=
+es-ES	ES_PASIVA_CON_SER_POR	incorrect	La casa fue construida por un arquitecto.	match	marker=por; correction=
+es-ES	ES_PASIVA_CON_SER_POR	correct	El equipo realizó el informe.	nomatch	counter-example
+es-ES	ES_PASIVA_CON_SER_POR	correct	Se construyó la casa en 1900.	nomatch	counter-example
+es-ES	ES_DOBLE_CIERRE_INTERROGACION	incorrect	¿De verdad?? No me lo creo.	match	marker=??; correction=?
+es-ES	ES_DOBLE_CIERRE_INTERROGACION	incorrect	¡Qué bien!! Me alegro.	match	marker=!!; correction=!
+es-ES	ES_DOBLE_CIERRE_INTERROGACION	correct	¿De verdad? No me lo creo.	nomatch	counter-example
+es-ES	ES_DOBLE_CIERRE_INTERROGACION	correct	¡Qué bien! Me alegro.	nomatch	counter-example
+es-ES	ES_COMILLAS_ANGLESAS	incorrect	"Dijo ""hola"" y se fue."	match	"marker=""hola""; correction=«hola»"
+es-ES	ES_COMILLAS_ANGLESAS	incorrect	"El libro ""Rayuela"" es famoso."	match	"marker=""Rayuela""; correction=«Rayuela»"
+es-ES	ES_COMILLAS_ANGLESAS	correct	Dijo «hola» y se fue.	nomatch	counter-example
+es-ES	ES_COMILLAS_ANGLESAS	correct	El libro «Rayuela» es famoso.	nomatch	counter-example
+es-ES	ES_GUION_DIALOGO	incorrect	-Hola, ¿cómo estás?	match	marker=-; correction=—
+es-ES	ES_GUION_DIALOGO	incorrect	-No lo sé, respondió.	match	marker=-; correction=—
+es-ES	ES_GUION_DIALOGO	correct	—Hola, ¿cómo estás?	nomatch	counter-example
+es-ES	ES_GUION_DIALOGO	correct	—No lo sé, respondió.	nomatch	counter-example
+es-ES	ES_VOCATIVO_INICIAL_SIN_COMA	incorrect	María ven aquí un momento.	match	marker=ven; correction=, ven
+es-ES	ES_VOCATIVO_INICIAL_SIN_COMA	incorrect	Pedro escucha lo que te digo.	match	marker=escucha; correction=, escucha
+es-ES	ES_VOCATIVO_INICIAL_SIN_COMA	correct	María, ven aquí un momento.	nomatch	counter-example
+es-ES	ES_VOCATIVO_INICIAL_SIN_COMA	correct	Pedro escucha música en casa.	nomatch	counter-example
+es-ES	ES_COMA_SIN_EMBARGO	incorrect	Sin embargo no vino nadie.	match	marker=Sin embargo; correction=Sin embargo,
+es-ES	ES_COMA_SIN_EMBARGO	incorrect	Sin embargo el plan funcionó.	match	marker=Sin embargo; correction=Sin embargo,
+es-ES	ES_COMA_SIN_EMBARGO	correct	Sin embargo, no vino nadie.	nomatch	counter-example
+es-ES	ES_COMA_SIN_EMBARGO	correct	No vino; sin embargo, el plan funcionó.	nomatch	counter-example
+es-ES	-	clean	El zorro marrón salta sobre el perro perezoso.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	María compró pan, leche y huevos en el mercado.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	¿A qué hora sale el tren para Mataró?	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	¡Qué bonito día hace hoy en Barcelona!	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	El informe se entregará el viernes por la mañana.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	Los estudiantes repasaron el temario antes del examen.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	No sé dónde dejé las llaves del coche.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	Cuando llegues, avísame por mensaje.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	El río Ebro desemboca en el Mediterráneo.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	Hemos quedado a las seis en la plaza mayor.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	La biblioteca abre de lunes a sábado.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	Si llueve mañana, cancelaremos la excursión.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	El gato duerme sobre el sofá todo el día.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	¿Podrías cerrar la ventana, por favor?	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	Gracias por tu ayuda con el proyecto.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	El equipo ganó el partido por dos goles a uno.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	Mañana tengo clase de estructuras de datos.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	La receta lleva aceite de oliva y sal.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	«Volveré pronto», dijo antes de salir.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	El tren llegó con diez minutos de retraso.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	Estudiaremos el tema con calma esta tarde.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	La casa de mis abuelos está en un pueblo pequeño.	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	¿Has visto la nueva exposición del museo?	nomatch	clean sentence, no rule should fire
+es-ES	-	clean	El programa compila sin errores ni avisos.	nomatch	clean sentence, no rule should fire
