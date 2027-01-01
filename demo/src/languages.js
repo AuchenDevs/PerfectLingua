@@ -147,52 +147,12 @@ const CHINESE = {
 // order: DEFAULT_LANGUAGE (English US) below decides what the picker shows
 // first.
 export const LANGUAGES = [
-  { code: "ast-ES", pack: "ast", label: "Asturianu", ...ASTURIAN },
-  { code: "gn-ES", pack: "gn", label: "Avañe'ẽ", ...GUARANI },
-  { code: "br-FR", pack: "br", label: "Brezhoneg", ...BRETON },
   { code: "ca-ES", pack: "ca", label: "Català", ...CATALAN },
-  { code: "da", pack: "da", label: "Dansk", ...DANISH },
-  { code: "de-DE", pack: "de", label: "Deutsch (DE)", ...GERMAN },
-  { code: "de-AT", pack: "de", label: "Deutsch (AT)", variant: "de-AT", ...GERMAN },
-  { code: "de-CH", pack: "de", label: "Deutsch (CH)", variant: "de-CH", ...GERMAN },
-  { code: "de-DE-x-simple-language", pack: "de", label: "Leichte Sprache", variant: "de-DE-x-simple-language", ...SIMPLE_GERMAN },
-  { code: "en-US", pack: "en", label: "English (US)", ...ENGLISH },
-  { code: "en-GB", pack: "en", label: "English (UK)", variant: "en-GB", ...ENGLISH },
+  { code: "en-AU", pack: "en", label: "English (AU)", variant: "en-AU", ...ENGLISH },
   { code: "es-ES", pack: "es", label: "Español", ...SPANISH },
-  { code: "eo", pack: "eo", label: "Esperanto", ...ESPERANTO },
-  { code: "fr", pack: "fr", label: "Français", ...FRENCH },
-  { code: "gl", pack: "gl", label: "Galego", ...GALICIAN },
-  { code: "is-IS", pack: "is", label: "Íslenska", ...ICELANDIC },
-  { code: "it-IT", pack: "it", label: "Italiano", ...ITALIAN },
-  { code: "lt-LT", pack: "lt", label: "Lietuvių", ...LITHUANIAN },
-  { code: "nl-NL", pack: "nl", label: "Nederlands", ...DUTCH },
-  { code: "nrd", pack: "nrd", label: "Nordum", ...NORDUM },
-  { code: "no", pack: "no", label: "Norsk bokmål", ...NORWEGIAN },
-  { code: "nn", pack: "nn", label: "Norsk nynorsk", ...NYNORSK },
-  { code: "pl", pack: "pl", label: "Polski", ...POLISH },
-  { code: "pt-PT", pack: "pt", label: "Português (PT)", ...PORTUGUESE },
-  { code: "pt-BR", pack: "pt", label: "Português (BR)", variant: "pt-BR", ...PORTUGUESE },
-  { code: "crh-UA", pack: "crh", label: "Qırımtatar tili", ...CRIMEAN_TATAR },
-  { code: "ro", pack: "ro", label: "Română", ...ROMANIAN },
-  { code: "sk", pack: "sk", label: "Slovenčina", ...SLOVAK },
-  { code: "sl", pack: "sl", label: "Slovenščina", ...SLOVENIAN },
-  { code: "sv", pack: "sv", label: "Svenska", ...SWEDISH },
-  { code: "tl-PH", pack: "tl", label: "Tagalog", ...TAGALOG },
-  { code: "el", pack: "el", label: "Ελληνικά", ...GREEK },
-  { code: "be-BY", pack: "be", label: "Беларуская", ...BELARUSIAN },
-  { code: "ru-RU", pack: "ru", label: "Русский", ...RUSSIAN },
-  { code: "sr-RS", pack: "sr", label: "Српски", ...SERBIAN },
-  { code: "uk-UA", pack: "uk", label: "Українська", ...UKRAINIAN },
-  { code: "ar", pack: "ar", label: "العربية", ...ARABIC },
-  { code: "fa-IR", pack: "fa", label: "فارسی", ...PERSIAN },
-  { code: "ta-IN", pack: "ta", label: "தமிழ்", ...TAMIL },
-  { code: "ml-IN", pack: "ml", label: "മലയാളം", ...MALAYALAM },
-  { code: "km-KH", pack: "km", label: "ខ្មែរ", ...KHMER },
-  { code: "zh-CN", pack: "zh", label: "中文", ...CHINESE },
-  { code: "ja-JP", pack: "ja", label: "日本語", ...JAPANESE },
 ];
 
-export const DEFAULT_LANGUAGE = "en-US";
+export const DEFAULT_LANGUAGE = "en-AU";
 
 export function findLanguage(code) {
   // Unknown codes fall back to the default entry (English US), never to
