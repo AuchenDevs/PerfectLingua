@@ -147,6 +147,17 @@ fn marker_words_from(alpha: &[String]) -> Vec<String> {
     alpha.iter().map(|w| collapse_repeats(w)).collect()
 }
 
+fn starts_with_command(text: &str, program: &str, subcommands: &[&str]) -> bool {
+    let Some(rest) = text.strip_prefix(program) else {
+        return false;
+    };
+    let Some(rest) = rest.strip_prefix(' ') else {
+        return false;
+    };
+    let first = rest.split_whitespace().next().unwrap_or("");
+    !first.is_empty() && (subcommands.contains(&first) || first.starts_with('-'))
+}
+
 fn has_noise_or_code(text: &str) -> bool {
     for tok in text.split_whitespace() {
         if tok.contains("://")
@@ -167,8 +178,50 @@ fn has_noise_or_code(text: &str) -> bool {
             || t.starts_with("def ")
             || t.starts_with("const ")
             || t.starts_with("SELECT ")
-            || t.starts_with("git ")
-            || t.starts_with("npm ")
+            || starts_with_command(
+                t,
+                "git",
+                &[
+                    "status",
+                    "commit",
+                    "push",
+                    "pull",
+                    "clone",
+                    "checkout",
+                    "switch",
+                    "branch",
+                    "merge",
+                    "rebase",
+                    "fetch",
+                    "diff",
+                    "log",
+                    "show",
+                    "stash",
+                    "tag",
+                    "reset",
+                    "restore",
+                    "rev-parse",
+                    "add",
+                    "rm",
+                    "mv",
+                    "grep",
+                    "blame",
+                    "config",
+                    "init",
+                    "remote",
+                    "submodule",
+                    "worktree",
+                ],
+            )
+            || starts_with_command(
+                t,
+                "npm",
+                &[
+                    "install", "i", "ci", "run", "test", "start", "init", "add", "remove", "rm",
+                    "update", "up", "publish", "pack", "link", "exec", "audit", "outdated", "why",
+                    "config", "login", "whoami", "view", "ls", "search", "version",
+                ],
+            )
     });
     starts_code
         || text.contains("&&")
@@ -204,7 +257,14 @@ fn looks_like_name_list(text: &str) -> bool {
                 && chars.clone().any(|c| c.is_lowercase())
         })
         .count();
-    titlecase * 100 >= tokens.len() * 70
+    let has_list_separator = text.contains(',')
+        || text.contains(';')
+        || text.contains('\n')
+        || text.contains('|')
+        || text.contains('•');
+    // Short title-cased phrases are usually names/titles even without commas;
+    // longer title-cased headings/sentences are not vetoed unless delimited.
+    (has_list_separator || tokens.len() <= 7) && titlecase * 100 >= tokens.len() * 70
 }
 
 #[rustfmt::skip]
@@ -221,12 +281,12 @@ const ES_MARKERS: &[&str] = &[
 const CA_MARKERS: &[&str] = &[
     "bon", "dia", "avui", "puc", "gràcies", "ens", "veiem", "demà", "per", "sis",
     "ho", "sé", "quina", "estic", "cansat", "sento", "què", "fas", "anem",
-    "sopar", "molt", "bé", "seguim", "així", "fins", "acord", "les", "aquest",
+    "sopar", "molt", "bé", "seguim", "així", "fins", "acord", "aquest",
     "aquesta", "aquests", "aquestes", "els", "dels", "amb", "però", "crec",
     "segur", "vull", "tinc", "també", "sempre", "mai", "res", "tot", "nits",
-    "dies", "senyor", "dona", "nen", "nena", "perquè", "al", "als", "pel",
+    "dies", "senyor", "dona", "nen", "nena", "perquè", "als", "pel",
     "pels", "nosaltres", "vosaltres", "ells", "elles", "són", "és", "està",
-    "estan", "hem", "heu", "vaig", "vas", "vam", "vau", "van", "salutacions",
+    "estan", "hem", "heu", "vaig", "vam", "vau", "salutacions",
     "cordials", "equip", "quedem", "conclusions", "treball", "futur",
     "estiguin", "incloses", "medicinals", "rodalia", "trobava", "com",
 ];
@@ -340,15 +400,15 @@ fn looks_mixed_language(words: &[String]) -> bool {
 
 #[rustfmt::skip]
 const AST_MARKERS: &[&str] = &[
-    "güei", "nun", "toi", "cansáu", "pola", "llámote", "ensin", "nuna",
-    "ciudá", "ónde", "dexé", "retrasu", "nunu",
+    "güei", "toi", "cansáu", "pola", "llámote", "ensin", "nuna",
+    "ciudá", "ónde", "dexé", "retrasu", "nunu", "nenguna", "nengunu",
 ];
 
 #[rustfmt::skip]
 const VAL_MARKERS: &[&str] = &[
     "hui", "eixe", "eixa", "eixes", "eixos", "eixir", "meua", "teua", "seua",
     "servici", "xiquet", "xiqueta", "xiquets", "vore", "açò", "patix",
-    "preferix", "servix", "vesprada", "faena", "xarrar", "xarrarem", "iaios",
+    "preferix", "servix", "vesprada", "xarrar", "xarrarem", "iaios",
     "despús", "ix",
 ];
 
@@ -764,6 +824,42 @@ mod tests {
         ] {
             let outcome = language_of(text, Some(&targets), None);
             assert_eq!(outcome.detected, None, "unsafe detection kept: {text:?}");
+        }
+    }
+
+    #[test]
+    fn shared_words_and_commands_do_not_over_abstain_or_leak() {
+        let targets = [Lang::Es, Lang::Ca, Lang::En];
+        for (text, want) in [
+            (
+                "Mañana van al trabajo porque tienen mucho que hacer.",
+                Lang::Es,
+            ),
+            (
+                "Menuda faena me han hecho con el coche esta mañana.",
+                Lang::Es,
+            ),
+            ("The nun was working in the school this morning.", Lang::En),
+            ("The school is only one kilometer from my house.", Lang::En),
+            (
+                "npm is the package manager used by our development team.",
+                Lang::En,
+            ),
+            ("Please Check The Document Before You Send It", Lang::En),
+        ] {
+            let outcome = language_of(text, Some(&targets), None);
+            assert_eq!(
+                outcome.detected.map(|hit| hit.language),
+                Some(want),
+                "guarded valid text: {text:?}"
+            );
+        }
+        for text in ["npm install left-pad", "git status"] {
+            assert_eq!(
+                language_of(text, Some(&targets), None).detected,
+                None,
+                "command not abstained: {text:?}"
+            );
         }
     }
 

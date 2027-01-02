@@ -30,14 +30,20 @@
       <example>A pesar del mal tiempo, salimos.</example>
     </rule>
     <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
-    <rule id="ES_EN_VEZ_QUE" name="en vez que (queísmo)">
-      <pattern><marker><token>en</token><token>vez</token><token>que</token></marker></pattern>
-      <message>Falta la preposición: «en vez de» (o «en vez de que» si sigue una oración conjugada). <suggestion>en vez de</suggestion> <suggestion>en vez de que</suggestion></message>
-      <example correction="En vez de que"><marker>En vez que</marker> te quejes, propón algo.</example>
+    <rulegroup id="ES_EN_VEZ_QUE" name="en vez que (queísmo)">
+      <rule>
+      <pattern><marker><token>en</token><token>vez</token><token>que</token></marker><token postag_regexp="yes" postag="VMN.*"/></pattern>
+      <message>Falta la preposición: «en vez de». <suggestion>en vez de</suggestion></message>
       <example correction="en vez de">Lo hizo <marker>en vez que</marker> esperar.</example>
-      <example>En vez de que te quejes, propón algo.</example>
       <example>En vez de esperar, actuó.</example>
-    </rule>
+      </rule>
+      <rule>
+      <pattern><marker><token>en</token><token>vez</token><token>que</token></marker><token><exception postag_regexp="yes" postag="VMN.*"/></token></pattern>
+      <message>Falta la preposición: «en vez de que». <suggestion>en vez de que</suggestion></message>
+      <example correction="En vez de que"><marker>En vez que</marker> te quejes, propón algo.</example>
+      <example>En vez de que te quejes, propón algo.</example>
+      </rule>
+    </rulegroup>
     <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
     <rule id="ES_A_FIN_QUE" name="a fin que (queísmo)">
       <pattern><marker><token>a</token><token>fin</token><token>que</token></marker></pattern>

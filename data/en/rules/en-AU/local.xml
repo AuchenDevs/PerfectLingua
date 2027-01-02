@@ -103,6 +103,12 @@
 <message>For the bank instrument, Australian spelling is 'cheque'. Use <suggestion>cheque</suggestion>.</message>
 <example correction="cheque">The bank <marker>check</marker> cleared.</example>
 </rule>
+<rule><pattern><token postag="SENT_START"/><marker><token regexp="yes">curbs</token></marker><token postag_regexp="yes" postag="V.*|MD"/></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curbs" regexp_replace="kerbs"/></suggestion>.</message>
+<example correction="Kerbs"><marker>Curbs</marker> protect pedestrians.</example></rule>
+<rule><pattern><token postag_regexp="yes" postag="NN.*"/><marker><token regexp="yes">curb|curbs</token></marker><token regexp="yes">is|are|was|were|has|have|had|can|could|may|might|must|should|will|would|a|an|the|[.,;:!?]</token></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
+<example correction="kerb">Park near the road <marker>curb</marker>.</example></rule>
 </rulegroup>
 </category>
 <category id="TYPOS" name="Possible Typo" type="inconsistency">
@@ -310,9 +316,6 @@
 <rule><pattern><marker><token regexp="yes">maneuver|maneuvers</token></marker></pattern>
 <message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)maneuver" regexp_replace="manoeuvre"/></suggestion>.</message>
 <example correction="manoeuvre">The word <marker>maneuver</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">maneuvered</token></marker></pattern>
-<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)maneuvered" regexp_replace="manoeuvred"/></suggestion>.</message>
-<example correction="manoeuvred">They <marker>maneuvered</marker> the vehicle into place.</example></rule>
 <rule><pattern><marker><token regexp="yes">hemoglobin</token></marker></pattern>
 <message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)hemoglobin" regexp_replace="haemoglobin"/></suggestion>.</message>
 <example correction="haemoglobin">The word <marker>hemoglobin</marker> appears here.</example>
@@ -321,6 +324,9 @@
 <example correction="paediatric">The <marker>pediatric</marker> ward is upstairs.</example>
 <example>The paediatric ward is upstairs.</example>
 </rule>
+<rule><pattern><marker><token regexp="yes">maneuvered</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)maneuvered" regexp_replace="manoeuvred"/></suggestion>.</message>
+<example correction="manoeuvred">They <marker>maneuvered</marker> the vehicle into place.</example></rule>
 </rulegroup>
 </category>
 <category id="STYLE" name="Style" type="style">
