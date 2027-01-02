@@ -225,7 +225,7 @@ fn has_noise_or_code(text: &str) -> bool {
         if tok.contains("://")
             || tok.starts_with("www.")
             || tok.contains('@')
-            || tok.starts_with('/')
+            || (tok.starts_with('/') && tok.len() > 1)
             || tok.starts_with("~/")
             || tok.starts_with("./")
             || tok.contains('\\')
@@ -996,6 +996,10 @@ mod tests {
                 "The documment is available for everyone on the team;",
                 Lang::En,
             ),
+            (
+                "The documment is too long / too short for the page.",
+                Lang::En,
+            ),
         ] {
             let outcome = language_of(text, Some(&targets), None);
             assert_eq!(
@@ -1065,6 +1069,7 @@ mod tests {
             "The documment is available at https://example.com for everyone on the team.",
             "El documento está en https://example.com para todo el equipo.",
             "The documment is available for everyone on the team;",
+            "The documment is too long / too short for the page.",
         ] {
             let check = language_of_for_check(text, Some(&[Lang::En, Lang::Es]), None);
             assert!(
