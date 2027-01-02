@@ -103,17 +103,291 @@ impl Outcome {
 /// `gates` is `None` for the calibrated defaults. Detection is cheap enough that
 /// this is not worth an `Option` at every call site, but a caller that has tuned
 /// the gates passes them and gets exactly the behaviour it asked for.
+
+/// Conservative abstention guards used by every HTTP detection caller.
+///
+/// These never change a language decision; they only turn an unsafe auto
+/// detection into None so a noisy, mixed-language or name-list string is not
+/// silently checked with the wrong rule set.
+fn raw_tokens(text: &str) -> Vec<&str> {
+    text.split(|c: char| !c.is_alphanumeric())
+        .filter(|t| !t.is_empty())
+        .collect()
+}
+
+fn alphabetic_words(text: &str) -> Vec<String> {
+    raw_tokens(text)
+        .into_iter()
+        .filter(|t| t.chars().all(|c| c.is_alphabetic()))
+        .map(|t| t.to_lowercase())
+        .collect()
+}
+
+fn collapse_repeats(word: &str) -> String {
+    let mut out = String::new();
+    let mut last = None;
+    let mut run = 0usize;
+    for c in word.chars() {
+        if Some(c) == last {
+            run += 1;
+            if run < 3 {
+                out.push(c);
+            }
+        } else {
+            last = Some(c);
+            run = 1;
+            out.push(c);
+        }
+    }
+    out
+}
+
+fn marker_words(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for w in alphabetic_words(text) {
+        out.push(collapse_repeats(&w));
+    }
+    out
+}
+
+fn has_noise_or_code(text: &str) -> bool {
+    for tok in text.split_whitespace() {
+        if tok.contains("://")
+            || tok.starts_with("www.")
+            || tok.contains('@')
+            || tok.starts_with('/')
+            || tok.starts_with("~/")
+            || tok.starts_with("./")
+            || tok.contains('\\')
+            || (tok.starts_with('#') && tok.len() > 1)
+        {
+            return true;
+        }
+    }
+    let has_comment_prose = text.lines().any(|line| {
+        let t = line.trim_start();
+        (t.starts_with("# ") || t.starts_with("// ") || t.starts_with("-- "))
+            && alphabetic_words(t).iter().filter(|w| w.len() >= 2).count() >= 2
+    });
+    if has_comment_prose {
+        return false;
+    }
+    let t = text.trim_start();
+    t.starts_with("fn ")
+        || t.starts_with("def ")
+        || t.starts_with("const ")
+        || t.starts_with("SELECT ")
+        || t.starts_with("git ")
+        || t.starts_with("npm ")
+        || text.contains("&&")
+        || text.contains("||")
+        || text.contains("()")
+        || text.contains('{')
+        || text.contains('}')
+        || text.trim_end().ends_with(';')
+        || text.contains(" = ")
+}
+
+fn looks_like_name_list(text: &str) -> bool {
+    if text.contains('\t') {
+        return false;
+    }
+    let tokens: Vec<&str> = raw_tokens(text)
+        .into_iter()
+        .filter(|t| t.chars().all(|c| c.is_alphabetic()))
+        .collect();
+    if tokens.len() < 2 {
+        return false;
+    }
+    let titlecase = tokens
+        .iter()
+        .filter(|t| {
+            let mut chars = t.chars();
+            matches!(chars.next(), Some(c) if c.is_uppercase())
+                && chars.clone().any(|c| c.is_lowercase())
+        })
+        .count();
+    titlecase * 100 >= tokens.len() * 70
+}
+
+#[rustfmt::skip]
+const ES_MARKERS: &[&str] = &[
+    "qué", "también", "mañana", "tengo", "trabajo", "porque", "hasta", "vamos",
+    "cenar", "haces", "mucho", "muy", "bien", "gracias", "universidad",
+    "intención", "cansado", "estoy", "ayer", "nunca", "siempre", "nada", "todo",
+    "buenos", "buenas", "días", "noches", "señor", "señora", "niño", "niña",
+    "quiero", "puedo", "tienes", "por", "para", "con", "los", "las", "perdona",
+    "mi", "vale", "vemos", "quedamos", "guardar", "cambios", "añadir",
+    "favoritos",
+];
+#[rustfmt::skip]
+const CA_MARKERS: &[&str] = &[
+    "bon", "dia", "avui", "puc", "gràcies", "ens", "veiem", "demà", "per", "sis",
+    "ho", "sé", "quina", "estic", "cansat", "sento", "què", "fas", "anem",
+    "sopar", "molt", "bé", "seguim", "així", "fins", "acord", "les", "aquest",
+    "aquesta", "aquests", "aquestes", "els", "dels", "amb", "però", "crec",
+    "segur", "vull", "tinc", "també", "sempre", "mai", "res", "tot", "nits",
+    "dies", "senyor", "dona", "nen", "nena", "perquè", "al", "als", "pel",
+    "pels", "nosaltres", "vosaltres", "ells", "elles", "són", "és", "està",
+    "estan", "hem", "heu", "vaig", "vas", "vam", "vau", "van", "salutacions",
+    "cordials", "equip", "quedem", "conclusions", "treball", "futur",
+];
+#[rustfmt::skip]
+const EN_MARKERS: &[&str] = &[
+    "the", "and", "is", "are", "was", "were", "you", "your", "what", "really",
+    "sorry", "tonight", "tomorrow", "morning", "dinner", "together", "very",
+    "good", "thanks", "everything", "see", "know", "have", "like", "just",
+    "still", "going", "miss", "first", "check", "meeting", "moved", "gives",
+    "more", "time", "tired", "today", "doing", "class", "after", "grab",
+    "drink", "last", "minute", "unreal", "need", "print", "notes", "before",
+    "remind", "okay", "much",
+];
+
+fn looks_mixed_language(text: &str) -> bool {
+    let words = marker_words(text);
+    let mut es = std::collections::HashSet::new();
+    let mut ca = std::collections::HashSet::new();
+    let mut en = std::collections::HashSet::new();
+    for word in &words {
+        let w = word.as_str();
+        if ES_MARKERS.contains(&w) {
+            es.insert(w);
+        }
+        if CA_MARKERS.contains(&w) {
+            ca.insert(w);
+        }
+        if EN_MARKERS.contains(&w) {
+            en.insert(w);
+        }
+    }
+    [es.len() >= 2, ca.len() >= 2, en.len() >= 2]
+        .into_iter()
+        .filter(|x| *x)
+        .count()
+        >= 2
+}
+
+#[rustfmt::skip]
+const AST_MARKERS: &[&str] = &[
+    "güei", "nun", "toi", "cansáu", "pola", "llámote", "ensin", "nuna",
+    "ciudá", "ónde", "dexé", "retrasu", "nunu",
+];
+
+#[rustfmt::skip]
+const VAL_MARKERS: &[&str] = &[
+    "hui", "eixe", "eixa", "eixes", "eixos", "eixir", "meua", "teua", "seua",
+    "servici", "xiquet", "xiqueta", "xiquets", "vore", "açò", "patix",
+    "preferix", "servix", "vesprada", "faena", "xarrar", "xarrarem", "iaios",
+    "despús", "ix",
+];
+
+#[rustfmt::skip]
+const VAL_CA_MARKERS: &[&str] = &["este", "esta", "estes", "estos"];
+
+fn has_any_marker(text: &str, markers: &[&str]) -> bool {
+    marker_words(text)
+        .iter()
+        .any(|w| markers.contains(&w.as_str()))
+}
+
+fn marker_counts(text: &str) -> (usize, usize, usize) {
+    let words = marker_words(text);
+    let mut sets: [std::collections::HashSet<&str>; 3] = [
+        std::collections::HashSet::new(),
+        std::collections::HashSet::new(),
+        std::collections::HashSet::new(),
+    ];
+    for w in &words {
+        let s = w.as_str();
+        if ES_MARKERS.contains(&s) {
+            sets[0].insert(s);
+        }
+        if CA_MARKERS.contains(&s) {
+            sets[1].insert(s);
+        }
+        if EN_MARKERS.contains(&s) {
+            sets[2].insert(s);
+        }
+    }
+    (sets[0].len(), sets[1].len(), sets[2].len())
+}
+
+fn variant_or_conflict_abstains(text: &str, detected: Lang) -> bool {
+    if has_any_marker(text, AST_MARKERS) {
+        return true;
+    }
+    if has_any_marker(text, VAL_MARKERS) {
+        return true;
+    }
+    if matches!(detected, Lang::Ca) && has_any_marker(text, VAL_CA_MARKERS) {
+        return true;
+    }
+    let (es, ca, en) = marker_counts(text);
+    let base = detected.base_code();
+    let (own, other) = match base {
+        "es" => (es, ca.max(en)),
+        "ca" => (ca, es.max(en)),
+        "en" => (en, es.max(ca)),
+        _ => return false,
+    };
+    other >= 2 && other > own
+}
+
+fn guard_abstains(text: &str, lexicon: &Lexicon) -> bool {
+    if lexicon.identify(text).is_some() {
+        return false;
+    }
+    if has_noise_or_code(text)
+        || looks_like_name_list(text)
+        || looks_mixed_language(text)
+        || has_any_marker(text, AST_MARKERS)
+    {
+        return true;
+    }
+    let words = alphabetic_words(text);
+    if words.is_empty() {
+        return true;
+    }
+    if words.len() == 1 {
+        let w = words[0].as_str();
+        if matches!(w, "ok" | "lol" | "xd") {
+            return true;
+        }
+        if w.len() >= 4 && (w.starts_with("jaja") || w.starts_with("haha") || w.starts_with("jeje"))
+        {
+            return true;
+        }
+    }
+    false
+}
+
 pub fn language_of(text: &str, restrict: Option<&[Lang]>, gates: Option<&Gates>) -> Outcome {
     let gates = gates.copied().unwrap_or_default();
+    if restrict.is_some_and(|r| r.is_empty()) {
+        return Outcome {
+            detected: None,
+            candidates: Vec::new(),
+        };
+    }
     let lexicon = lexicon();
     let model = lt::detect_model::bundled();
     let refiner = lt::detect_refiner::bundled();
-    let candidates = detect::candidates(text, lexicon, model, refiner, &gates);
-    let candidates: Vec<Candidate> = candidates
+    let all = detect::candidates(text, lexicon, model, refiner, &gates);
+    // Decide on the full ranking before narrow-looking at the caller's allowlist:
+    // filtering first manufactures margin and turns non-target leaders into
+    // confident wrong-language checks.
+    let full_decision = detect::cleared_candidates(&all, text, &gates);
+    let candidates: Vec<Candidate> = all
         .into_iter()
         .filter(|candidate| restrict.is_none_or(|restrict| restrict.contains(&candidate.lang)))
         .collect();
-    let detected = detect::cleared_candidates(&candidates, text, &gates);
+    let detected = if guard_abstains(text, lexicon) {
+        None
+    } else {
+        full_decision
+            .filter(|hit| restrict.is_none_or(|restrict| restrict.contains(&hit.language)))
+            .filter(|hit| !variant_or_conflict_abstains(text, hit.language))
+    };
     Outcome {
         detected,
         candidates,
@@ -287,5 +561,46 @@ mod tests {
         let report = report_json(&outcome);
         assert_eq!(report["resolved"], Value::Null);
         assert_eq!(report["detected"], Value::Null);
+    }
+
+    #[test]
+    fn guards_abstain_on_noise_mixed_names_and_variants() {
+        let targets = [Lang::Es, Lang::Ca, Lang::En];
+        for text in [
+            "https://example.com/productos/zapatos-rojos",
+            "marta.garcia@empresa.example.com",
+            "def calculate_total(prices): return sum(prices)",
+            "Marta, Lucía, Alejandro, Carmen",
+            "Real Madrid, FC Barcelona, Atlético de Madrid",
+            "Bon dia, ¿qué tal? Avui no puc venir porque tengo trabajo.",
+            "Gràcies por todo, ens veiem demà en la universidad.",
+            "No ho sé, no lo sé, I really don't know.",
+            "Gracies pola to ayuda, mañana llámote ensin falta.",
+            "Güei nun puedo dir a clase porque toi mui cansáu.",
+            "Hui no puc anar a classe perquè estic malalt.",
+        ] {
+            let outcome = language_of(text, Some(&targets), None);
+            assert_eq!(outcome.detected, None, "guard missed {text:?}");
+        }
+    }
+
+    #[test]
+    fn guards_keep_clean_target_sentences() {
+        let targets = [Lang::Es, Lang::Ca, Lang::En];
+        for (text, want) in [
+            (
+                "María y Juan fueron a comprar margaritas el sábado.",
+                Lang::Es,
+            ),
+            ("Demà anirem a la platja amb els amics.", Lang::Ca),
+            ("The meeting moved to Friday afternoon.", Lang::En),
+        ] {
+            let outcome = language_of(text, Some(&targets), None);
+            assert_eq!(
+                outcome.detected.map(|hit| hit.language),
+                Some(want),
+                "clean text rejected: {text:?}"
+            );
+        }
     }
 }

@@ -838,18 +838,18 @@ async fn check_impl(
     // checked as `en-US`).
     let restrict_languages: Option<Vec<Lang>> =
         state.allowed_codes().map(|_| state.servable_languages());
-    let auto_gates = if restrict_languages.is_some() {
-        let defaults = Gates::default();
-        Some(Gates {
-            min_chars: 6,
-            min_confidence: 0.30,
-            ..defaults
-        })
-    } else {
-        None
-    };
-    let outcome = auto.then(|| detect::language_of(&text, restrict_languages.as_deref(), auto_gates.as_ref()));
+    // Zero-false-positive policy: auto detection uses the calibrated default
+    // gates (20 chars / 0.60 confidence) on every surface, including when an
+    // allowlist is configured. The old 6/0.30 deployed gates accepted short
+    // noisy and wrong-language text too readily.
+    let auto_gates: Option<Gates> = None;
+    let outcome = auto
+        .then(|| detect::language_of(&text, restrict_languages.as_deref(), auto_gates.as_ref()));
     let detected = outcome.as_ref().and_then(|outcome| outcome.detected);
+    // If auto detection abstained, do not check the text against the en-US fallback:
+    // that silently produces wrong-language matches. Keep the LT-compatible
+    // response shape (fallback code, confidence 0, null source) but return no matches.
+    let abstained_auto = auto && detected.is_none();
 
     // The language the check itself runs in. LT
     // `TextChecker.detectLanguageOfString` (`:1002-1031`): detection decides it,
@@ -955,19 +955,23 @@ async fn check_impl(
         Err(e) => return error_response(StatusCode::INTERNAL_SERVER_ERROR, &e.to_string()),
     };
 
-    let matches: Vec<Value> = result
-        .matches
-        .iter()
-        .map(|m| {
-            match_to_json(
-                &text,
-                &result,
-                m,
-                utf8_offsets,
-                (!utf8_offsets).then_some(long_code.as_str()),
-            )
-        })
-        .collect();
+    let matches: Vec<Value> = if abstained_auto {
+        Vec::new()
+    } else {
+        result
+            .matches
+            .iter()
+            .map(|m| {
+                match_to_json(
+                    &text,
+                    &result,
+                    m,
+                    utf8_offsets,
+                    (!utf8_offsets).then_some(long_code.as_str()),
+                )
+            })
+            .collect()
+    };
 
     let name = language_display_name(lang, &long_code);
     let detected_json = detected_language_json(&long_code, lang, outcome.as_ref());

@@ -26,6 +26,34 @@
 <example>Fishing licences are sold at the counter.</example>
 </rule>
 </rulegroup>
+<rulegroup id="AU_DRIVER_LICENCE" name="drivers license -&gt; driver licence">
+<rule><pattern><marker><token>drivers</token><token regexp="yes">licen[cs]e</token></marker></pattern>
+<message>In Australian English the noun is spelled with a 'c'; write 'driver licence' or 'driver's licence'.</message>
+<suggestion>driver licence</suggestion>
+<suggestion>driver's licence</suggestion>
+<example correction="driver licence|driver's licence">He has a <marker>drivers license</marker>.</example>
+<example>He has a driver licence.</example>
+<example>He has a driver's licence.</example>
+</rule>
+</rulegroup>
+<rulegroup id="AU_DRIVER_LICENCE" name="drivers license -&gt; driver licence">
+<rule><pattern><marker><token>drivers</token><token regexp="yes">licen[cs]e</token></marker></pattern>
+<message>In Australian English the noun is spelled with a 'c'; write 'driver licence' or 'driver's licence'.</message>
+<suggestion>driver licence</suggestion>
+<suggestion>driver's licence</suggestion>
+<example correction="driver licence|driver's licence">He has a <marker>drivers license</marker>.</example>
+<example>He has a driver licence.</example>
+<example>He has a driver's licence.</example>
+</rule>
+</rulegroup>
+<rule id="AU_ALOT" name="alot -&gt; a lot">
+<pattern><marker><token case_sensitive="yes">alot</token></marker></pattern>
+<message>Write 'a lot' as two words.</message>
+<suggestion>a lot</suggestion>
+<example correction="a lot">I have <marker>alot</marker> of work.</example>
+<example>I have a lot of work.</example>
+<example>Alot is a place name.</example>
+</rule>
 <rulegroup id="AU_LICENSE_VERB" name="licence as verb -&gt; license"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
 <rule><pattern><token postag_regexp="yes" postag="TO|MD"/><marker><token>licence</token></marker></pattern>
 <message>In Australian English the verb is spelled with an 's'. Use <suggestion>license</suggestion>.</message>
