@@ -168,15 +168,6 @@
     <example>No va venir, la qual cosa em va sorprendre.</example>
    </rule>
   </rulegroup>
-  <!-- CA_ES_CUYO priority=P0 fp_risk=low perf=A-literal-trigger:cuyo|cuya|cuyos|cuyas picky_only=no -->
-  <rule id="CA_ES_CUYO" name="cuyo/a/os/as -&gt; del qual / de la qual...">
-   <pattern><marker><token regexp="yes">cuyo|cuya|cuyos|cuyas</token></marker></pattern>
-   <message>Castellanisme: el relatiu possessiu català és <suggestion>del qual</suggestion> / <suggestion>de la qual</suggestion> / <suggestion>dels quals</suggestion> / <suggestion>de les quals</suggestion>.</message>
-   <example correction="del qual">L'autor <marker>cuyo</marker> llibre llegeixo és català.</example>
-   <example correction="de la qual">La casa <marker>cuya</marker> porta és blava és meva.</example>
-   <example>L'autor del qual llegeixo el llibre és català.</example>
-   <example>La casa la porta de la qual és blava és meva.</example>
-  </rule>
   <!-- CA_ES_EN_CUANTO_A priority=P0 fp_risk=low perf=A-literal-trigger:cuanto picky_only=no -->
   <rule id="CA_ES_EN_CUANTO_A" name="en cuanto a -&gt; quant a">
    <pattern><marker><token>en</token><token>cuanto</token><token>a</token></marker></pattern>
@@ -301,49 +292,57 @@
   <rulegroup id="CA_ES_INTERROGATIUS" name="interrogatius/relatius castellans -&gt; quin / qui / quant / on / quan / com / perquè / per a què">
    <rule>
     <pattern><marker><token regexp="yes">cuál|cuáles</token></marker></pattern>
-    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <message>Castellanisme: useu la forma catalana corresponent (quin/quina/quins/quines).</message>
     <suggestion>quin</suggestion>
+    <suggestion>quina</suggestion>
+    <suggestion>quins</suggestion>
+    <suggestion>quines</suggestion>
     <example correction="Quin">¿<marker>Cuál</marker> vols?</example>
+    <example correction="Quins">¿<marker>Cuáles</marker> vols?</example>
    </rule>
    <rule>
     <pattern><marker><token regexp="yes">quién|quiénes</token></marker></pattern>
-    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <message>Castellanisme: useu la forma catalana corresponent (qui).</message>
     <suggestion>qui</suggestion>
     <example correction="Qui">¿<marker>Quién</marker> ha vingut?</example>
    </rule>
    <rule>
     <pattern><marker><token regexp="yes">cuánto|cuánta|cuántos|cuántas</token></marker></pattern>
-    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <message>Castellanisme: useu la forma catalana corresponent (quant/quanta/quants/quantes).</message>
     <suggestion>quant</suggestion>
+    <suggestion>quanta</suggestion>
+    <suggestion>quants</suggestion>
+    <suggestion>quantes</suggestion>
     <example correction="Quant">¿<marker>Cuánto</marker> costa?</example>
+    <example correction="Quants">¿<marker>Cuántos</marker> vols?</example>
    </rule>
    <rule>
     <pattern><marker><token>dónde</token></marker></pattern>
-    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <message>Castellanisme: useu la forma catalana corresponent (on).</message>
     <suggestion>on</suggestion>
     <example correction="On">¿<marker>Dónde</marker> vius?</example>
    </rule>
    <rule>
     <pattern><marker><token>cuándo</token></marker></pattern>
-    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <message>Castellanisme: useu la forma catalana corresponent (quan).</message>
     <suggestion>quan</suggestion>
     <example correction="Quan">¿<marker>Cuándo</marker> vens?</example>
    </rule>
    <rule>
     <pattern><marker><token>cómo</token></marker></pattern>
-    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <message>Castellanisme: useu la forma catalana corresponent (com).</message>
     <suggestion>com</suggestion>
     <example correction="Com">¿<marker>Cómo</marker> estàs?</example>
    </rule>
    <rule>
     <pattern><marker><token>porque</token></marker></pattern>
-    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <message>Castellanisme: useu la forma catalana corresponent (perquè).</message>
     <suggestion>perquè</suggestion>
     <example correction="perquè">No vinc <marker>porque</marker> plou.</example>
    </rule>
    <rule>
     <pattern><marker><token>para</token><token>qué</token></marker></pattern>
-    <message>Castellanisme: useu la forma catalana corresponent (<suggestion>quin</suggestion>, «qui», «quant», «on», «quan», «com», «perquè», «per a què»).</message>
+    <message>Castellanisme: useu la forma catalana corresponent (per a què).</message>
     <suggestion>per a què</suggestion>
     <example correction="Per a què">¿<marker>Para qué</marker> serveix?</example>
     <example>Quin vols?</example>
@@ -508,8 +507,8 @@
   <rulegroup id="CA_TOPONIMS_BCN_MAJUSCULES" name="topònims metropolitans en minúscula -&gt; L'Hospitalet de Llobregat / el Prat de Llobregat / el Masnou">
    <rule>
     <pattern><marker><token case_sensitive="yes">l'</token><token case_sensitive="yes">hospitalet</token><token case_sensitive="yes">de</token><token case_sensitive="yes">llobregat</token></marker></pattern>
-    <message>Topònim: cal majúscula al nucli (<suggestion>L'Hospitalet de Llobregat</suggestion>).</message>
-    <example correction="L'Hospitalet de Llobregat">Viu a <marker>l'hospitalet de llobregat</marker>.</example>
+    <message>Topònim: cal majúscula al nucli (<suggestion>l'Hospitalet de Llobregat</suggestion>).</message>
+    <example correction="l'Hospitalet de Llobregat">Viu a <marker>l'hospitalet de llobregat</marker>.</example>
    </rule>
    <rule>
     <pattern><marker><token case_sensitive="yes">prat</token><token case_sensitive="yes">de</token><token case_sensitive="yes">llobregat</token></marker></pattern>

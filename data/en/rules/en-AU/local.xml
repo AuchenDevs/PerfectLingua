@@ -93,10 +93,15 @@
 <rule><pattern><marker><token regexp="yes">checkbook|checkbooks</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)checkbook" regexp_replace="cheque book"/></suggestion>.</message>
 <example correction="cheque book">The word <marker>checkbook</marker> appears here.</example></rule>
-<rule><pattern><token regexp="yes">write|wrote|writing|bank|blank</token><token postag="DT" min="0"/><marker><token>check</token></marker></pattern>
+<rule><pattern><token regexp="yes">write|wrote|writing</token><token postag_regexp="yes" postag="DT|PRP\$"/><marker><token>check</token></marker></pattern>
 <message>For the bank instrument, Australian spelling is 'cheque'. Use <suggestion>cheque</suggestion>.</message>
 <example correction="cheque">She wrote a <marker>check</marker> for the rent.</example>
 <example>She wrote a cheque for the rent.</example>
+<example>We are writing check scripts for the parser.</example>
+</rule>
+<rule><pattern><token regexp="yes">bank|blank</token><token postag="DT" min="0"/><marker><token>check</token></marker></pattern>
+<message>For the bank instrument, Australian spelling is 'cheque'. Use <suggestion>cheque</suggestion>.</message>
+<example correction="cheque">The bank <marker>check</marker> cleared.</example>
 </rule>
 </rulegroup>
 </category>
@@ -143,9 +148,10 @@
 <rule><pattern><marker><token regexp="yes">honor|honors|honored</token></marker></pattern>
 <message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)honor" regexp_replace="honour"/></suggestion>.</message>
 <example correction="honour">The word <marker>honor</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">labor|labors</token></marker></pattern>
+<rule><antipattern><token case_sensitive="yes">Labor</token><token case_sensitive="yes">Party</token></antipattern><pattern><marker><token regexp="yes">labor|labors</token></marker></pattern>
 <message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)labor" regexp_replace="labour"/></suggestion>.</message>
-<example correction="labour">The word <marker>labor</marker> appears here.</example></rule>
+<example correction="labour">The word <marker>labor</marker> appears here.</example>
+<example>The Labor Party won the election.</example></rule>
 <rule><pattern><marker><token regexp="yes">humor</token></marker></pattern>
 <message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)humor" regexp_replace="humour"/></suggestion>.</message>
 <example correction="humour">The word <marker>humor</marker> appears here.</example></rule>
@@ -251,10 +257,15 @@
 <rulegroup id="AU_GREY_MISC" name="gray/pajamas/skeptical etc -&gt; grey/pyjamas/sceptical"><!-- priority=P1 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
 <rule><pattern><marker><token regexp="yes">gray|grays</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)gray" regexp_replace="grey"/></suggestion>.</message>
-<example correction="grey">The word <marker>gray</marker> appears here.</example></rule>
+<example correction="grey">The word <marker>gray</marker> appears here.</example>
+<example correction="grey">The sky was <marker>gray</marker> all morning.</example>
+<example>The sky was grey all morning.</example>
+<example>The High Court delivered judgment on 1 May.</example></rule>
 <rule><pattern><marker><token regexp="yes">pajamas</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)pajamas" regexp_replace="pyjamas"/></suggestion>.</message>
-<example correction="pyjamas">The word <marker>pajamas</marker> appears here.</example></rule>
+<example correction="pyjamas">The word <marker>pajamas</marker> appears here.</example>
+<example correction="pyjamas">He wore striped <marker>pajamas</marker>.</example>
+<example>He wore striped pyjamas.</example></rule>
 <rule><pattern><marker><token regexp="yes">mustache|mustaches</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)mustache" regexp_replace="moustache"/></suggestion>.</message>
 <example correction="moustache">The word <marker>mustache</marker> appears here.</example></rule>
@@ -276,14 +287,6 @@
 <rule><pattern><marker><token regexp="yes">acknowledgment|acknowledgments</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)acknowledgment" regexp_replace="acknowledgement"/></suggestion>.</message>
 <example correction="acknowledgement">The word <marker>acknowledgment</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">judgment|judgments</token></marker></pattern>
-<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)judgment" regexp_replace="judgement"/></suggestion>.</message>
-<example correction="judgement">The word <marker>judgment</marker> appears here.</example>
-<example correction="grey">The sky was <marker>gray</marker> all morning.</example>
-<example>The sky was grey all morning.</example>
-<example correction="pyjamas">He wore striped <marker>pajamas</marker>.</example>
-<example>He wore striped pyjamas.</example>
-</rule>
 </rulegroup>
 <rulegroup id="AU_AE_OE" name="anemia/estrogen/diarrhea -&gt; anaemia/oestrogen/diarrhoea"><!-- priority=P1 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
 <rule><pattern><marker><token regexp="yes">anemia|anemic</token></marker></pattern>
@@ -304,9 +307,12 @@
 <rule><pattern><marker><token regexp="yes">pediatric|pediatrics</token></marker></pattern>
 <message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)pediatric" regexp_replace="paediatric"/></suggestion>.</message>
 <example correction="paediatric">The word <marker>pediatric</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">maneuver|maneuvers|maneuvered</token></marker></pattern>
+<rule><pattern><marker><token regexp="yes">maneuver|maneuvers</token></marker></pattern>
 <message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)maneuver" regexp_replace="manoeuvre"/></suggestion>.</message>
 <example correction="manoeuvre">The word <marker>maneuver</marker> appears here.</example></rule>
+<rule><pattern><marker><token regexp="yes">maneuvered</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)maneuvered" regexp_replace="manoeuvred"/></suggestion>.</message>
+<example correction="manoeuvred">They <marker>maneuvered</marker> the vehicle into place.</example></rule>
 <rule><pattern><marker><token regexp="yes">hemoglobin</token></marker></pattern>
 <message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)hemoglobin" regexp_replace="haemoglobin"/></suggestion>.</message>
 <example correction="haemoglobin">The word <marker>hemoglobin</marker> appears here.</example>

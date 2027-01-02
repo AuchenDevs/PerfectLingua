@@ -194,8 +194,8 @@
     },
     {
       "path": "ca/rules/local.xml",
-      "sha256": "66665b3d5f843d261be1623d022638a0b463c1b00b761f6d2bccfcc587f51c98",
-      "size": 38373,
+      "sha256": "d0cb8f1e83636f3a966d5dd944b3a87777e09bf3d4c9132e1a5bd744936e49e3",
+      "size": 37132,
       "source": {
         "kind": "hand-authored",
         "license": "LGPL-2.1-or-later",
@@ -1127,8 +1127,8 @@
     },
     {
       "path": "en/rules/en-AU/local.xml",
-      "sha256": "10bd06b70ba19003864ccbb283f9aac6b2a0ac252530d241282b5fe142246e4b",
-      "size": 47775,
+      "sha256": "80b68a2ba84973204ad0867f39761509e6ead1507f0b4391b6fdbb82fa4cef16",
+      "size": 48424,
       "source": {
         "kind": "hand-authored",
         "license": "LGPL-2.1-or-later",
@@ -1836,8 +1836,8 @@
     },
     {
       "path": "es/rules/local-audit.xml",
-      "sha256": "493fe90779826d8089adca55cea6a4eda7cc9ba8712b143f71c881bea6bf0da2",
-      "size": 44595,
+      "sha256": "ea629935000c01bef89e0b6941edf066491be821286f04f06d80a0a3837b64a0",
+      "size": 32421,
       "source": {
         "kind": "hand-authored",
         "license": "LGPL-2.1-or-later",

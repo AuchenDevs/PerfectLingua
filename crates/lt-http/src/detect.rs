@@ -143,12 +143,8 @@ fn collapse_repeats(word: &str) -> String {
     out
 }
 
-fn marker_words(text: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    for w in alphabetic_words(text) {
-        out.push(collapse_repeats(&w));
-    }
-    out
+fn marker_words_from(alpha: &[String]) -> Vec<String> {
+    alpha.iter().map(|w| collapse_repeats(w)).collect()
 }
 
 fn has_noise_or_code(text: &str) -> bool {
@@ -165,24 +161,24 @@ fn has_noise_or_code(text: &str) -> bool {
             return true;
         }
     }
-    let has_comment_prose = text.lines().any(|line| {
+    let starts_code = text.lines().any(|line| {
         let t = line.trim_start();
-        (t.starts_with("# ") || t.starts_with("// ") || t.starts_with("-- "))
-            && alphabetic_words(t).iter().filter(|w| w.len() >= 2).count() >= 2
+        t.starts_with("fn ")
+            || t.starts_with("def ")
+            || t.starts_with("const ")
+            || t.starts_with("SELECT ")
+            || t.starts_with("git ")
+            || t.starts_with("npm ")
     });
-    if has_comment_prose {
-        return false;
-    }
-    let t = text.trim_start();
-    t.starts_with("fn ")
-        || t.starts_with("def ")
-        || t.starts_with("const ")
-        || t.starts_with("SELECT ")
-        || t.starts_with("git ")
-        || t.starts_with("npm ")
+    starts_code
         || text.contains("&&")
         || text.contains("||")
         || text.contains("()")
+        || text.contains("print(")
+        || text.contains("println(")
+        || text.contains("printf(")
+        || text.contains("console.log(")
+        || (text.contains("</") && text.contains('>'))
         || text.contains('{')
         || text.contains('}')
         || text.trim_end().ends_with(';')
@@ -242,7 +238,7 @@ const EN_MARKERS: &[&str] = &[
     "still", "going", "miss", "first", "check", "meeting", "moved", "gives",
     "more", "time", "tired", "today", "doing", "class", "after", "grab",
     "drink", "last", "minute", "unreal", "need", "print", "notes", "before",
-    "remind", "okay", "much",
+    "remind", "okay", "much", "my", "friend",
 ];
 
 /// English workplace loanwords common in Spanish/Catalan chat. They are weak
@@ -260,11 +256,9 @@ fn foreign_marker_set() -> &'static HashSet<&'static str> {
     SET.get_or_init(|| FOREIGN_MARKERS.split_whitespace().collect())
 }
 
-fn has_foreign_marker(text: &str) -> bool {
+fn has_foreign_marker(words: &[String]) -> bool {
     let markers = foreign_marker_set();
-    marker_words(text)
-        .iter()
-        .any(|word| markers.contains(word.as_str()))
+    words.iter().any(|word| markers.contains(word.as_str()))
 }
 
 /// Shared target-language words that are still characteristic of a
@@ -281,24 +275,26 @@ const EN_WEAK_FOREIGN: &[&str] = &["entre"];
 
 #[rustfmt::skip]
 const FOREIGN_BIGRAMS: &[(&str, &str)] = &[
-    ("los", "sos"), ("les", "sos"), ("el", "so"), ("la", "so"), ("de", "o"),
+    ("los", "sos"), ("les", "sos"), ("de", "o"),
 ];
+#[rustfmt::skip]
+const ES_FOREIGN_BIGRAMS: &[(&str, &str)] = &[("el", "so"), ("la", "so")];
 
-fn has_foreign_bigram(text: &str) -> bool {
-    let words = marker_words(text);
-    words
-        .windows(2)
-        .any(|pair| FOREIGN_BIGRAMS.contains(&(pair[0].as_str(), pair[1].as_str())))
+fn has_foreign_bigram(words: &[String], base: &str) -> bool {
+    words.windows(2).any(|pair| {
+        let pair = (pair[0].as_str(), pair[1].as_str());
+        FOREIGN_BIGRAMS.contains(&pair) || (base == "es" && ES_FOREIGN_BIGRAMS.contains(&pair))
+    })
 }
 
-fn has_weak_foreign_marker(text: &str, base: &str) -> bool {
+fn has_weak_foreign_marker(words: &[String], base: &str) -> bool {
     let markers = match base {
         "es" => ES_WEAK_FOREIGN,
         "ca" => CA_WEAK_FOREIGN,
         "en" => EN_WEAK_FOREIGN,
         _ => return false,
     };
-    has_any_marker(text, markers)
+    has_any_marker(words, markers)
 }
 
 fn is_latin_alphabetic(c: char) -> bool {
@@ -319,12 +315,11 @@ fn has_non_latin_letter(text: &str) -> bool {
         .any(|c| c.is_alphabetic() && !is_latin_alphabetic(c))
 }
 
-fn looks_mixed_language(text: &str) -> bool {
-    let words = marker_words(text);
+fn looks_mixed_language(words: &[String]) -> bool {
     let mut es = std::collections::HashSet::new();
     let mut ca = std::collections::HashSet::new();
     let mut en = std::collections::HashSet::new();
-    for word in &words {
+    for word in words {
         let w = word.as_str();
         if ES_MARKERS.contains(&w) {
             es.insert(w);
@@ -360,20 +355,17 @@ const VAL_MARKERS: &[&str] = &[
 #[rustfmt::skip]
 const VAL_CA_MARKERS: &[&str] = &["este", "esta", "estes", "estos"];
 
-fn has_any_marker(text: &str, markers: &[&str]) -> bool {
-    marker_words(text)
-        .iter()
-        .any(|w| markers.contains(&w.as_str()))
+fn has_any_marker(words: &[String], markers: &[&str]) -> bool {
+    words.iter().any(|w| markers.contains(&w.as_str()))
 }
 
-fn marker_counts(text: &str) -> (usize, usize, usize) {
-    let words = marker_words(text);
+fn marker_counts(words: &[String]) -> (usize, usize, usize) {
     let mut sets: [std::collections::HashSet<&str>; 3] = [
         std::collections::HashSet::new(),
         std::collections::HashSet::new(),
         std::collections::HashSet::new(),
     ];
-    for w in &words {
+    for w in words {
         let s = w.as_str();
         if ES_MARKERS.contains(&s) {
             sets[0].insert(s);
@@ -388,25 +380,39 @@ fn marker_counts(text: &str) -> (usize, usize, usize) {
     (sets[0].len(), sets[1].len(), sets[2].len())
 }
 
+#[cfg(test)]
 fn variant_or_conflict_abstains(text: &str, detected: Lang) -> bool {
-    if has_any_marker(text, AST_MARKERS) {
+    let words = marker_words_from(&alphabetic_words(text));
+    variant_or_conflict_abstains_words(&words, detected)
+}
+
+fn variant_or_conflict_abstains_words(words: &[String], detected: Lang) -> bool {
+    if has_any_marker(words, AST_MARKERS) {
         return true;
     }
     let base = detected.base_code();
     if matches!(base, "es" | "ca" | "en")
-        && (has_foreign_marker(text)
-            || has_weak_foreign_marker(text, base)
-            || has_foreign_bigram(text))
+        && (has_foreign_marker(words)
+            || has_weak_foreign_marker(words, base)
+            || has_foreign_bigram(words, base))
     {
         return true;
     }
-    if has_any_marker(text, VAL_MARKERS) {
+    if has_any_marker(words, VAL_MARKERS) {
         return true;
     }
-    if matches!(detected, Lang::Ca) && has_any_marker(text, VAL_CA_MARKERS) {
+    if matches!(detected, Lang::Ca) && has_any_marker(words, VAL_CA_MARKERS) {
         return true;
     }
-    let (es, ca, en) = marker_counts(text);
+    // "El ticket del parking no funciona." is valid Spanish and Catalan;
+    // absent an exclusive Catalan marker, do not guess Catalan.
+    if matches!(detected, Lang::Ca)
+        && has_any_marker(words, &["ticket", "parking"])
+        && !has_any_marker(words, CA_MARKERS)
+    {
+        return true;
+    }
+    let (es, ca, en) = marker_counts(words);
     let (own, other) = match base {
         "es" => (es, ca.max(en)),
         "ca" => (ca, es.max(en)),
@@ -416,24 +422,23 @@ fn variant_or_conflict_abstains(text: &str, detected: Lang) -> bool {
     other >= 2 && other > own
 }
 
-fn guard_abstains(text: &str, lexicon: &Lexicon) -> bool {
+fn guard_abstains(text: &str, lexicon: &Lexicon, alpha: &[String], words: &[String]) -> bool {
     if lexicon.identify(text).is_some() {
         return false;
     }
     if has_noise_or_code(text)
         || has_non_latin_letter(text)
         || looks_like_name_list(text)
-        || looks_mixed_language(text)
-        || has_any_marker(text, AST_MARKERS)
+        || looks_mixed_language(words)
+        || has_any_marker(words, AST_MARKERS)
     {
         return true;
     }
-    let words = alphabetic_words(text);
-    if words.is_empty() {
+    if alpha.is_empty() {
         return true;
     }
-    if words.len() == 1 {
-        let w = words[0].as_str();
+    if alpha.len() == 1 {
+        let w = alpha[0].as_str();
         if text.chars().any(|c| c.is_ascii_digit()) || matches!(w, "ok" | "lol" | "xd") {
             return true;
         }
@@ -465,16 +470,54 @@ pub fn language_of(text: &str, restrict: Option<&[Lang]>, gates: Option<&Gates>)
         .into_iter()
         .filter(|candidate| restrict.is_none_or(|restrict| restrict.contains(&candidate.lang)))
         .collect();
-    let detected = if guard_abstains(text, lexicon) {
+    let alpha_words = alphabetic_words(text);
+    let marker_words = marker_words_from(&alpha_words);
+    let detected = if guard_abstains(text, lexicon, &alpha_words, &marker_words) {
         None
     } else {
         full_decision
             .filter(|hit| restrict.is_none_or(|restrict| restrict.contains(&hit.language)))
-            .filter(|hit| !variant_or_conflict_abstains(text, hit.language))
+            .filter(|hit| !variant_or_conflict_abstains_words(&marker_words, hit.language))
     };
     Outcome {
         detected,
         candidates,
+    }
+}
+
+/// Decision-only detection for check endpoints. Guaranteed guard abstentions
+/// return before loading/running the statistical model, and the candidate list
+/// is omitted because check responses never expose it.
+pub fn language_of_for_check(
+    text: &str,
+    restrict: Option<&[Lang]>,
+    gates: Option<&Gates>,
+) -> Outcome {
+    let gates = gates.copied().unwrap_or_default();
+    if restrict.is_some_and(|r| r.is_empty()) {
+        return Outcome {
+            detected: None,
+            candidates: Vec::new(),
+        };
+    }
+    let lexicon = lexicon();
+    let alpha_words = alphabetic_words(text);
+    let marker_words = marker_words_from(&alpha_words);
+    if guard_abstains(text, lexicon, &alpha_words, &marker_words) {
+        return Outcome {
+            detected: None,
+            candidates: Vec::new(),
+        };
+    }
+    let model = lt::detect_model::bundled();
+    let refiner = lt::detect_refiner::bundled();
+    let all = detect::candidates(text, lexicon, model, refiner, &gates);
+    let detected = detect::cleared_candidates(&all, text, &gates)
+        .filter(|hit| restrict.is_none_or(|restrict| restrict.contains(&hit.language)))
+        .filter(|hit| !variant_or_conflict_abstains_words(&marker_words, hit.language));
+    Outcome {
+        detected,
+        candidates: Vec::new(),
     }
 }
 
@@ -651,6 +694,12 @@ mod tests {
     fn guards_abstain_on_noise_mixed_names_and_variants() {
         let targets = [Lang::Es, Lang::Ca, Lang::En];
         for text in [
+            "# Comentario en español\nconst resultado = valor;",
+            "# English comment\nconst result = value;",
+            "print(\"Esto es una cadena de texto para probar\")",
+            "<p>Este es un párrafo de prueba bastante claro.</p>",
+            "Hola my friend, ¿qué haces?",
+            "Bon dia, my friend, què fas?",
             "https://example.com/productos/zapatos-rojos",
             "marta.garcia@empresa.example.com",
             "def calculate_total(prices): return sum(prices)",
@@ -711,6 +760,7 @@ mod tests {
             "سربه‌مهر",
             "Número 1Z1141X30370035113",
             "Les plantes medicinals que estiguin incloses en la farmacopea.",
+            "El ticket del parking no funciona.",
         ] {
             let outcome = language_of(text, Some(&targets), None);
             assert_eq!(outcome.detected, None, "unsafe detection kept: {text:?}");
@@ -726,6 +776,7 @@ mod tests {
                 Lang::Es,
             ),
             ("Demà anirem a la platja amb els amics.", Lang::Ca),
+            ("El so dels cotxes és molt fort al carrer.", Lang::Ca),
             ("The meeting moved to Friday afternoon.", Lang::En),
         ] {
             let outcome = language_of(text, Some(&targets), None);
