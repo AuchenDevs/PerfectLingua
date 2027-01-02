@@ -32,15 +32,18 @@
     <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
     <rulegroup id="ES_EN_VEZ_QUE" name="en vez que (queísmo)">
       <rule>
-      <pattern><marker><token>en</token><token>vez</token><token>que</token></marker><token postag_regexp="yes" postag="V.N.*"/><token regexp="yes">[.,;:!?]</token></pattern>
+      <antipattern><token>en</token><token>vez</token><token>que</token><token postag_regexp="yes" postag="V.N.*"/><token postag_regexp="yes" postag=".*"><exception postag_regexp="yes" postag="_PUNCT.*|SENT_END|SENT_START"/></token><token postag_regexp="yes" postag="V.*[123][SP].*"/></antipattern>
+      <pattern><marker><token>en</token><token>vez</token><token>que</token></marker><token postag_regexp="yes" postag="V.N.*"/></pattern>
       <message>Falta la preposición: «en vez de». <suggestion>en vez de</suggestion></message>
       <example correction="en vez de">Lo hizo <marker>en vez que</marker> esperar.</example>
+      <example correction="En vez de"><marker>En vez que</marker> ser parte del problema, ayuda.</example>
       <example>En vez de esperar, actuó.</example>
       </rule>
       <rule>
-      <pattern><marker><token>en</token><token>vez</token><token>que</token></marker><token postag_regexp="yes" postag="V.N.*"/><token postag_regexp="yes" postag=".*"/><token postag_regexp="yes" postag="V.*[123][SP].*"/></pattern>
+      <pattern><marker><token>en</token><token>vez</token><token>que</token></marker><token postag_regexp="yes" postag="V.N.*"/><token postag_regexp="yes" postag=".*"><exception postag_regexp="yes" postag="_PUNCT.*|SENT_END|SENT_START"/></token><token postag_regexp="yes" postag="V.*[123][SP].*"/></pattern>
       <message>Falta la preposición: «en vez de que». <suggestion>en vez de que</suggestion></message>
       <example correction="En vez de que"><marker>En vez que</marker> ser padre sea una obligación, debería ser una elección.</example>
+      <example>En vez que comer, ayuda.</example>
       </rule>
       <rule>
       <pattern><marker><token>en</token><token>vez</token><token>que</token></marker><token><exception postag_regexp="yes" postag="V.N.*"/></token></pattern>

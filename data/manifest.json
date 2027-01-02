@@ -1127,8 +1127,8 @@
     },
     {
       "path": "en/rules/en-AU/local.xml",
-      "sha256": "6823b7a6a0a76d410e3c23e9c76ef4c077dfb94ddb2dc41db625d5cfd13734a1",
-      "size": 49753,
+      "sha256": "f444e41a41ec72abd42668404501d771011ea361633a45c2f877c42154ecbd58",
+      "size": 49612,
       "source": {
         "kind": "hand-authored",
         "license": "LGPL-2.1-or-later",
@@ -1836,8 +1836,8 @@
     },
     {
       "path": "es/rules/local-audit.xml",
-      "sha256": "32b970225b5694279304680dac514b23a296eef6552ddd2ff618b0f1f937a63c",
-      "size": 33238,
+      "sha256": "08271df6a975b7450298e6d2b981a45ac35f93d6e09dc15df9d7c1ecc53215c6",
+      "size": 33735,
       "source": {
         "kind": "hand-authored",
         "license": "LGPL-2.1-or-later",

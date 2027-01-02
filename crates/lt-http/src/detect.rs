@@ -158,6 +158,25 @@ fn starts_with_command(text: &str, program: &str, subcommands: &[&str]) -> bool 
     !first.is_empty() && (subcommands.contains(&first) || first.starts_with('-'))
 }
 
+fn strip_address_tokens(text: &str) -> std::borrow::Cow<'_, str> {
+    let is_address =
+        |token: &str| token.contains("://") || token.contains('@') || token.starts_with("www.");
+    if !text.split_whitespace().any(is_address) {
+        return std::borrow::Cow::Borrowed(text);
+    }
+    let mut out = String::new();
+    for token in text.split_whitespace() {
+        if is_address(token) {
+            continue;
+        }
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out.push_str(token);
+    }
+    std::borrow::Cow::Owned(out)
+}
+
 fn has_noise_or_code(text: &str) -> bool {
     for tok in text.split_whitespace() {
         if tok.contains("://")
@@ -486,7 +505,7 @@ fn variant_or_conflict_abstains_words(
     if non_latin_text && !uses_non_latin_script(detected) {
         return true;
     }
-    if has_any_marker(words, AST_MARKERS) {
+    if has_any_marker(words, AST_MARKERS) && detected.base_code() != "ast" {
         return true;
     }
     let base = detected.base_code();
@@ -535,7 +554,6 @@ fn guard_abstains(
         || non_latin_conflict
         || looks_like_name_list(text)
         || looks_mixed_language(words)
-        || has_any_marker(words, AST_MARKERS)
     {
         return true;
     }
@@ -565,6 +583,8 @@ pub fn language_of(text: &str, restrict: Option<&[Lang]>, gates: Option<&Gates>)
             candidates: Vec::new(),
         };
     }
+    let detection_text = strip_address_tokens(text);
+    let text = detection_text.as_ref();
     let lexicon = lexicon();
     let model = lt::detect_model::bundled();
     let refiner = lt::detect_refiner::bundled();
@@ -620,6 +640,8 @@ pub fn language_of_for_check(
             candidates: Vec::new(),
         };
     }
+    let detection_text = strip_address_tokens(text);
+    let text = detection_text.as_ref();
     let lexicon = lexicon();
     let alpha_words = alphabetic_words(text);
     let marker_words = marker_words_from(&alpha_words);
@@ -919,6 +941,14 @@ mod tests {
                 Lang::En,
             ),
             ("Please Check The Document Before You Send It", Lang::En),
+            (
+                "The documment is available at https://example.com for everyone on the team.",
+                Lang::En,
+            ),
+            (
+                "El documento está en https://example.com para todo el equipo.",
+                Lang::Es,
+            ),
         ] {
             let outcome = language_of(text, Some(&targets), None);
             assert_eq!(
@@ -956,6 +986,29 @@ mod tests {
                 "check entry point rejected non-Latin text: {text:?}"
             );
         }
+        for text in [
+            "The documment is available at https://example.com for everyone on the team.",
+            "El documento está en https://example.com para todo el equipo.",
+        ] {
+            let check = language_of_for_check(text, Some(&[Lang::En, Lang::Es]), None);
+            assert!(
+                check.detected.is_some(),
+                "check entry point rejected prose with address: {text:?}"
+            );
+        }
+        let ast = "Güei toi cansáu y nun puedo dir a clase.";
+        assert_eq!(
+            language_of(ast, Some(&[Lang::Ast]), None)
+                .detected
+                .map(|hit| hit.language),
+            Some(Lang::Ast)
+        );
+        assert_eq!(
+            language_of_for_check(ast, Some(&[Lang::Ast]), None)
+                .detected
+                .map(|hit| hit.language),
+            Some(Lang::Ast)
+        );
         for text in ["npm install left-pad", "git status"] {
             assert_eq!(
                 language_of(text, Some(&targets), None).detected,
