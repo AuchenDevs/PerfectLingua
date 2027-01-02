@@ -82,10 +82,11 @@
 </rule>
 </rulegroup>
 <rulegroup id="AU_KERB_TYRE_CHEQUE" name="curb/tire/check -&gt; kerb/tyre/cheque"><!-- priority=P0 fp_risk=medium perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
-<rule><pattern><token postag_regexp="yes" postag="DT|PRP\$|JJ.*|CD"/><marker><token regexp="yes">curb|curbs</token></marker></pattern>
+<rule><antipattern><token regexp="yes">this|that</token><token>curbs</token></antipattern><pattern><token postag_regexp="yes" postag="DT|PRP\$|JJ.*|CD"/><marker><token regexp="yes">curb|curbs</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
 <example correction="kerb">The car hit the <marker>curb</marker>.</example>
-<example>The government tried to curb spending.</example></rule>
+<example>The government tried to curb spending.</example>
+<example>This curbs inflation.</example></rule>
 <rule><pattern><marker><token regexp="yes" negate_pos="yes" postag_regexp="yes" postag="VB|VBD|VBG|VBN|VBP|VBZ">tire|tires</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)tire" regexp_replace="tyre"/></suggestion>.</message>
 <example correction="tyre">The word <marker>tire</marker> appears here.</example>
@@ -106,9 +107,10 @@
 <rule><pattern><token postag="SENT_START"/><marker><token regexp="yes">curbs</token></marker><token postag_regexp="yes" postag="V.*|MD"/></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curbs" regexp_replace="kerbs"/></suggestion>.</message>
 <example correction="Kerbs"><marker>Curbs</marker> protect pedestrians.</example></rule>
-<rule><pattern><token postag_regexp="yes" postag="NN.*"/><marker><token regexp="yes">curb|curbs</token></marker><token regexp="yes">is|are|was|were|has|have|had|can|could|may|might|must|should|will|would|a|an|the|[.,;:!?]</token></pattern>
+<rule><pattern><token postag_regexp="yes" postag="NN.*"/><marker><token regexp="yes">curb|curbs</token></marker><token regexp="yes">is|are|was|were|has|have|had|can|could|may|might|must|should|will|would|[.,;:!?]</token></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
-<example correction="kerb">Park near the road <marker>curb</marker>.</example></rule>
+<example correction="kerb">Park near the road <marker>curb</marker>.</example>
+<example>The law curbs the power of unions.</example></rule>
 </rulegroup>
 </category>
 <category id="TYPOS" name="Possible Typo" type="inconsistency">

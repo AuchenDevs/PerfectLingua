@@ -326,7 +326,7 @@ fn has_foreign_marker(words: &[String]) -> bool {
 #[rustfmt::skip]
 const ES_WEAK_FOREIGN: &[&str] = &[
     "na", "fóra", "recada", "acordo", "agora", "uns", "vento", "suggestions",
-    "do", "tas",
+    "tas",
 ];
 #[rustfmt::skip]
 const CA_WEAK_FOREIGN: &[&str] = &["garrar", "xuan", "solicitare"];
@@ -348,6 +348,30 @@ fn has_foreign_bigram(words: &[String], base: &str) -> bool {
 }
 
 fn has_weak_foreign_marker(words: &[String], base: &str) -> bool {
+    if base == "es" {
+        const MUSIC_PREV: &[&str] = &["el", "un", "del", "al", "mi", "tu", "su"];
+        const MUSIC_NEXT: &[&str] = &[
+            "central",
+            "mayor",
+            "menor",
+            "sostenido",
+            "bemol",
+            "natural",
+            "agudo",
+            "grave",
+            "medio",
+        ];
+        for (i, word) in words.iter().enumerate() {
+            if word != "do" {
+                continue;
+            }
+            let prev_music = i > 0 && MUSIC_PREV.contains(&words[i - 1].as_str());
+            let next_music = i + 1 < words.len() && MUSIC_NEXT.contains(&words[i + 1].as_str());
+            if !prev_music && !next_music {
+                return true;
+            }
+        }
+    }
     let markers = match base {
         "es" => ES_WEAK_FOREIGN,
         "ca" => CA_WEAK_FOREIGN,
@@ -373,6 +397,13 @@ fn is_latin_alphabetic(c: char) -> bool {
 fn has_non_latin_letter(text: &str) -> bool {
     text.chars()
         .any(|c| c.is_alphabetic() && !is_latin_alphabetic(c))
+}
+
+fn uses_non_latin_script(lang: Lang) -> bool {
+    matches!(
+        lang.base_code(),
+        "ar" | "be" | "el" | "fa" | "ja" | "km" | "ml" | "ru" | "sr" | "ta" | "uk" | "zh"
+    )
 }
 
 fn looks_mixed_language(words: &[String]) -> bool {
@@ -441,12 +472,20 @@ fn marker_counts(words: &[String]) -> (usize, usize, usize) {
 }
 
 #[cfg(test)]
+#[cfg(test)]
 fn variant_or_conflict_abstains(text: &str, detected: Lang) -> bool {
     let words = marker_words_from(&alphabetic_words(text));
-    variant_or_conflict_abstains_words(&words, detected)
+    variant_or_conflict_abstains_words(&words, detected, has_non_latin_letter(text))
 }
 
-fn variant_or_conflict_abstains_words(words: &[String], detected: Lang) -> bool {
+fn variant_or_conflict_abstains_words(
+    words: &[String],
+    detected: Lang,
+    non_latin_text: bool,
+) -> bool {
+    if non_latin_text && !uses_non_latin_script(detected) {
+        return true;
+    }
     if has_any_marker(words, AST_MARKERS) {
         return true;
     }
@@ -482,12 +521,18 @@ fn variant_or_conflict_abstains_words(words: &[String], detected: Lang) -> bool 
     other >= 2 && other > own
 }
 
-fn guard_abstains(text: &str, lexicon: &Lexicon, alpha: &[String], words: &[String]) -> bool {
+fn guard_abstains(
+    text: &str,
+    lexicon: &Lexicon,
+    alpha: &[String],
+    words: &[String],
+    non_latin_conflict: bool,
+) -> bool {
     if lexicon.identify(text).is_some() {
         return false;
     }
     if has_noise_or_code(text)
-        || has_non_latin_letter(text)
+        || non_latin_conflict
         || looks_like_name_list(text)
         || looks_mixed_language(words)
         || has_any_marker(words, AST_MARKERS)
@@ -532,12 +577,25 @@ pub fn language_of(text: &str, restrict: Option<&[Lang]>, gates: Option<&Gates>)
         .collect();
     let alpha_words = alphabetic_words(text);
     let marker_words = marker_words_from(&alpha_words);
-    let detected = if guard_abstains(text, lexicon, &alpha_words, &marker_words) {
+    let non_latin_text = has_non_latin_letter(text);
+    let non_latin_conflict = non_latin_text
+        && restrict.is_some_and(|langs| {
+            !langs.is_empty() && langs.iter().all(|lang| !uses_non_latin_script(*lang))
+        });
+    let detected = if guard_abstains(
+        text,
+        lexicon,
+        &alpha_words,
+        &marker_words,
+        non_latin_conflict,
+    ) {
         None
     } else {
         full_decision
             .filter(|hit| restrict.is_none_or(|restrict| restrict.contains(&hit.language)))
-            .filter(|hit| !variant_or_conflict_abstains_words(&marker_words, hit.language))
+            .filter(|hit| {
+                !variant_or_conflict_abstains_words(&marker_words, hit.language, non_latin_text)
+            })
     };
     Outcome {
         detected,
@@ -563,7 +621,18 @@ pub fn language_of_for_check(
     let lexicon = lexicon();
     let alpha_words = alphabetic_words(text);
     let marker_words = marker_words_from(&alpha_words);
-    if guard_abstains(text, lexicon, &alpha_words, &marker_words) {
+    let non_latin_text = has_non_latin_letter(text);
+    let non_latin_conflict = non_latin_text
+        && restrict.is_some_and(|langs| {
+            !langs.is_empty() && langs.iter().all(|lang| !uses_non_latin_script(*lang))
+        });
+    if guard_abstains(
+        text,
+        lexicon,
+        &alpha_words,
+        &marker_words,
+        non_latin_conflict,
+    ) {
         return Outcome {
             detected: None,
             candidates: Vec::new(),
@@ -574,7 +643,9 @@ pub fn language_of_for_check(
     let all = detect::candidates(text, lexicon, model, refiner, &gates);
     let detected = detect::cleared_candidates(&all, text, &gates)
         .filter(|hit| restrict.is_none_or(|restrict| restrict.contains(&hit.language)))
-        .filter(|hit| !variant_or_conflict_abstains_words(&marker_words, hit.language));
+        .filter(|hit| {
+            !variant_or_conflict_abstains_words(&marker_words, hit.language, non_latin_text)
+        });
     Outcome {
         detected,
         candidates: Vec::new(),
@@ -852,6 +923,27 @@ mod tests {
                 outcome.detected.map(|hit| hit.language),
                 Some(want),
                 "guarded valid text: {text:?}"
+            );
+        }
+        for text in [
+            "The automobilist was driving to the school this morning.",
+            "El do central está marcado en el piano.",
+        ] {
+            let outcome = language_of(text, Some(&targets), None);
+            assert!(
+                outcome.detected.is_some(),
+                "valid target word rejected as sole marker: {text:?}"
+            );
+        }
+        for (text, lang) in [
+            ("こんにちは、世界。元気ですか。", Lang::Ja),
+            ("Привет, как у тебя дела сегодня?", Lang::Ru),
+        ] {
+            let outcome = language_of(text, Some(&[lang]), None);
+            assert_eq!(
+                outcome.detected.map(|hit| hit.language),
+                Some(lang),
+                "supported non-Latin language rejected: {text:?}"
             );
         }
         for text in ["npm install left-pad", "git status"] {
