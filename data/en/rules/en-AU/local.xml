@@ -94,7 +94,7 @@
 <rule><pattern><marker><token regexp="yes">checkbook|checkbooks</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)checkbook" regexp_replace="cheque book"/></suggestion>.</message>
 <example correction="cheque book">The word <marker>checkbook</marker> appears here.</example></rule>
-<rule><antipattern><token regexp="yes">write|wrote|writing</token><token postag_regexp="yes" postag="DT|PRP\$" min="0"/><token>check</token><token postag_regexp="yes" postag="NN|NNS"/></antipattern><pattern><token regexp="yes">write|wrote|writing|bank|blank</token><token postag_regexp="yes" postag="DT|PRP\$" min="0"/><marker><token>check</token></marker></pattern>
+<rule><antipattern><token regexp="yes">write|wrote|writing</token><token postag_regexp="yes" postag="DT|PRP\$" min="0"/><token>check</token><token postag_regexp="yes" postag="NN(:.*)?|NNS"/></antipattern><pattern><token regexp="yes">write|wrote|writing|bank|blank</token><token postag_regexp="yes" postag="DT|PRP\$" min="0"/><marker><token>check</token></marker></pattern>
 <message>For the bank instrument, Australian spelling is 'cheque'. Use <suggestion>cheque</suggestion>.</message>
 <example correction="cheque">She wrote a <marker>check</marker> for the rent.</example>
 <example>She wrote a cheque for the rent.</example>
@@ -102,6 +102,7 @@
 <example correction="cheque">The bank <marker>check</marker> cleared.</example>
 <example>We are writing check scripts for the parser.</example>
 <example>We are writing our check scripts for the parser.</example>
+<example>We are writing check software.</example>
 <example>I am writing my check for the rent.</example>
 </rule>
 <rule><pattern><token postag="SENT_START"/><marker><token regexp="yes">curbs</token></marker><token postag_regexp="yes" postag="V.*|MD"/></pattern>

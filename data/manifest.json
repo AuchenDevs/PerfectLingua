@@ -1127,8 +1127,8 @@
     },
     {
       "path": "en/rules/en-AU/local.xml",
-      "sha256": "f444e41a41ec72abd42668404501d771011ea361633a45c2f877c42154ecbd58",
-      "size": 49612,
+      "sha256": "d0d482b544d0340a2c701af7a63de18f9149b1d45f167eee6516ad742ceca8b5",
+      "size": 49668,
       "source": {
         "kind": "hand-authored",
         "license": "LGPL-2.1-or-later",

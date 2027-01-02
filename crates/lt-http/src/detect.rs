@@ -165,16 +165,46 @@ fn strip_address_tokens(text: &str) -> std::borrow::Cow<'_, str> {
         return std::borrow::Cow::Borrowed(text);
     }
     let mut out = String::new();
-    for token in text.split_whitespace() {
-        if is_address(token) {
-            continue;
+    for (line_index, line) in text.lines().enumerate() {
+        if line_index > 0 {
+            out.push('\n');
         }
-        if !out.is_empty() {
-            out.push(' ');
+        let mut first = true;
+        for token in line.split_whitespace() {
+            if is_address(token) {
+                continue;
+            }
+            if !first {
+                out.push(' ');
+            }
+            first = false;
+            out.push_str(token);
         }
-        out.push_str(token);
     }
     std::borrow::Cow::Owned(out)
+}
+
+fn is_hash_code_token(token: &str) -> bool {
+    let Some(rest) = token.strip_prefix('#') else {
+        return false;
+    };
+    rest.starts_with('!')
+        || matches!(
+            rest,
+            "include"
+                | "define"
+                | "ifdef"
+                | "ifndef"
+                | "endif"
+                | "else"
+                | "elif"
+                | "pragma"
+                | "import"
+                | "error"
+                | "warning"
+                | "line"
+                | "undef"
+        )
 }
 
 fn has_noise_or_code(text: &str) -> bool {
@@ -186,7 +216,7 @@ fn has_noise_or_code(text: &str) -> bool {
             || tok.starts_with("~/")
             || tok.starts_with("./")
             || tok.contains('\\')
-            || (tok.starts_with('#') && tok.len() > 1)
+            || is_hash_code_token(tok)
         {
             return true;
         }
@@ -450,8 +480,8 @@ fn looks_mixed_language(words: &[String]) -> bool {
 
 #[rustfmt::skip]
 const AST_MARKERS: &[&str] = &[
-    "güei", "toi", "cansáu", "pola", "llámote", "ensin", "nuna",
-    "ciudá", "ónde", "dexé", "retrasu", "nunu", "nenguna", "nengunu",
+    "güei", "toi", "cansáu", "pola", "llámote", "ensin", "nuna", "ciudá", "ónde", "dexé",
+    "retrasu", "nunu", "nenguna", "nengunu",
 ];
 
 #[rustfmt::skip]
@@ -459,7 +489,7 @@ const VAL_MARKERS: &[&str] = &[
     "hui", "eixe", "eixa", "eixes", "eixos", "eixir", "meua", "teua", "seua",
     "servici", "xiquet", "xiqueta", "xiquets", "vore", "açò", "patix",
     "preferix", "servix", "vesprada", "xarrar", "xarrarem", "iaios",
-    "despús", "ix",
+    "despús",
 ];
 
 #[rustfmt::skip]
@@ -491,7 +521,6 @@ fn marker_counts(words: &[String]) -> (usize, usize, usize) {
 }
 
 #[cfg(test)]
-#[cfg(test)]
 fn variant_or_conflict_abstains(text: &str, detected: Lang) -> bool {
     let words = marker_words_from(&alphabetic_words(text));
     variant_or_conflict_abstains_words(&words, detected, has_non_latin_letter(text))
@@ -505,7 +534,7 @@ fn variant_or_conflict_abstains_words(
     if non_latin_text && !uses_non_latin_script(detected) {
         return true;
     }
-    if has_any_marker(words, AST_MARKERS) && detected.base_code() != "ast" {
+    if has_any_marker(words, AST_MARKERS) && matches!(detected.base_code(), "es" | "ca" | "en") {
         return true;
     }
     let base = detected.base_code();
@@ -516,7 +545,7 @@ fn variant_or_conflict_abstains_words(
     {
         return true;
     }
-    if has_any_marker(words, VAL_MARKERS) {
+    if matches!(detected, Lang::Ca) && has_any_marker(words, VAL_MARKERS) {
         return true;
     }
     if matches!(detected, Lang::Ca) && has_any_marker(words, VAL_CA_MARKERS) {
@@ -986,6 +1015,34 @@ mod tests {
                 "check entry point rejected non-Latin text: {text:?}"
             );
         }
+        for (text, lang) in [
+            (
+                "The documment is available at https://example.com for everyone on the team.",
+                Lang::En,
+            ),
+            (
+                "El documento está en https://example.com para todo el equipo.",
+                Lang::Es,
+            ),
+            (
+                "We need to fix the spelling in issue #123 before tomorrow.",
+                Lang::En,
+            ),
+            (
+                "Nous partons aujourd'hui pour Lyon avec les enfants.",
+                Lang::Fr,
+            ),
+            ("Vou pola rúa cara á casa da miña nai.", Lang::Gl),
+            ("La iglesia fue construida en el siglo IX.", Lang::Es),
+        ] {
+            assert_eq!(
+                language_of(text, Some(&[lang]), None)
+                    .detected
+                    .map(|hit| hit.language),
+                Some(lang),
+                "guard rejected valid text: {text:?}"
+            );
+        }
         for text in [
             "The documment is available at https://example.com for everyone on the team.",
             "El documento está en https://example.com para todo el equipo.",
@@ -996,6 +1053,10 @@ mod tests {
                 "check entry point rejected prose with address: {text:?}"
             );
         }
+        assert!(variant_or_conflict_abstains(
+            "Hui no puc anar a classe.",
+            Lang::Ca
+        ));
         let ast = "Güei toi cansáu y nun puedo dir a clase.";
         assert_eq!(
             language_of(ast, Some(&[Lang::Ast]), None)
@@ -1009,7 +1070,13 @@ mod tests {
                 .map(|hit| hit.language),
             Some(Lang::Ast)
         );
-        for text in ["npm install left-pad", "git status"] {
+        for text in [
+            "npm install left-pad",
+            "git status",
+            "#define FOO 1",
+            "#include <stdio.h>",
+            "The documentation for our project is available here.\ngit status https://example.com",
+        ] {
             assert_eq!(
                 language_of(text, Some(&targets), None).detected,
                 None,
