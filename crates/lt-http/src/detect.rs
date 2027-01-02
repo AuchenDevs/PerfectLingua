@@ -207,6 +207,19 @@ fn is_hash_code_token(token: &str) -> bool {
         )
 }
 
+fn has_call_with_string_literal(text: &str) -> bool {
+    let chars: Vec<char> = text.chars().collect();
+    for i in 1..chars.len().saturating_sub(1) {
+        if chars[i] == '('
+            && (chars[i + 1] == '"' || chars[i + 1] == '\'')
+            && (chars[i - 1].is_alphanumeric() || chars[i - 1] == '_')
+        {
+            return true;
+        }
+    }
+    false
+}
+
 fn has_noise_or_code(text: &str) -> bool {
     for tok in text.split_whitespace() {
         if tok.contains("://")
@@ -280,6 +293,7 @@ fn has_noise_or_code(text: &str) -> bool {
         || text.contains("println(")
         || text.contains("printf(")
         || text.contains("console.log(")
+        || has_call_with_string_literal(text)
         || (text.contains("</") && text.contains('>'))
         || text.contains('{')
         || text.contains('}')
@@ -879,6 +893,7 @@ mod tests {
         for text in [
             "# Comentario en español\nconst resultado = valor;",
             "# English comment\nconst result = value;",
+            "throw new Error(\"The documment is available for everyone on the team\");",
             "print(\"Esto es una cadena de texto para probar\")",
             "<p>Este es un párrafo de prueba bastante claro.</p>",
             "Hola my friend, ¿qué haces?",

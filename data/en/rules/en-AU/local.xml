@@ -104,7 +104,7 @@
 <example>We are writing check scripts for the parser.</example>
 <example>We are writing our check scripts for the parser.</example>
 <example>We are writing check software.</example>
-<example>I am writing my check for the rent.</example>
+<example correction="cheque">I am writing my <marker>check</marker> for the rent.</example>
 </rule>
 <rule><pattern><token postag="SENT_START"/><marker><token regexp="yes">curbs</token></marker><token postag_regexp="yes" postag="V.*|MD"/></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curbs" regexp_replace="kerbs"/></suggestion>.</message>
