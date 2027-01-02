@@ -283,7 +283,6 @@ fn has_noise_or_code(text: &str) -> bool {
         || (text.contains("</") && text.contains('>'))
         || text.contains('{')
         || text.contains('}')
-        || text.trim_end().ends_with(';')
         || text.contains(" = ")
 }
 
@@ -978,6 +977,10 @@ mod tests {
                 "El documento está en https://example.com para todo el equipo.",
                 Lang::Es,
             ),
+            (
+                "The documment is available for everyone on the team;",
+                Lang::En,
+            ),
         ] {
             let outcome = language_of(text, Some(&targets), None);
             assert_eq!(
@@ -1046,6 +1049,7 @@ mod tests {
         for text in [
             "The documment is available at https://example.com for everyone on the team.",
             "El documento está en https://example.com para todo el equipo.",
+            "The documment is available for everyone on the team;",
         ] {
             let check = language_of_for_check(text, Some(&[Lang::En, Lang::Es]), None);
             assert!(
