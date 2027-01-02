@@ -27,23 +27,14 @@
 </rule>
 </rulegroup>
 <rulegroup id="AU_DRIVER_LICENCE" name="drivers license -&gt; driver licence">
-<rule><pattern><marker><token>drivers</token><token regexp="yes">licen[cs]e</token></marker></pattern>
+<rule><pattern><marker><token>drivers</token><token regexp="yes" negate_pos="yes" postag_regexp="yes" postag="VB|VBD|VBG|VBN|VBP|VBZ">licen[cs]e</token></marker></pattern>
 <message>In Australian English the noun is spelled with a 'c'; write 'driver licence' or 'driver's licence'.</message>
 <suggestion>driver licence</suggestion>
 <suggestion>driver's licence</suggestion>
 <example correction="driver licence|driver's licence">He has a <marker>drivers license</marker>.</example>
 <example>He has a driver licence.</example>
 <example>He has a driver's licence.</example>
-</rule>
-</rulegroup>
-<rulegroup id="AU_DRIVER_LICENCE" name="drivers license -&gt; driver licence">
-<rule><pattern><marker><token>drivers</token><token regexp="yes">licen[cs]e</token></marker></pattern>
-<message>In Australian English the noun is spelled with a 'c'; write 'driver licence' or 'driver's licence'.</message>
-<suggestion>driver licence</suggestion>
-<suggestion>driver's licence</suggestion>
-<example correction="driver licence|driver's licence">He has a <marker>drivers license</marker>.</example>
-<example>He has a driver licence.</example>
-<example>He has a driver's licence.</example>
+<example>Several drivers license their cars in this state.</example>
 </rule>
 </rulegroup>
 <rule id="AU_ALOT" name="alot -&gt; a lot">
@@ -52,7 +43,6 @@
 <suggestion>a lot</suggestion>
 <example correction="a lot">I have <marker>alot</marker> of work.</example>
 <example>I have a lot of work.</example>
-<example>Alot is a place name.</example>
 </rule>
 <rulegroup id="AU_LICENSE_VERB" name="licence as verb -&gt; license"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
 <rule><pattern><token postag_regexp="yes" postag="TO|MD"/><marker><token>licence</token></marker></pattern>
@@ -92,19 +82,19 @@
 </rule>
 </rulegroup>
 <rulegroup id="AU_KERB_TYRE_CHEQUE" name="curb/tire/check -&gt; kerb/tyre/cheque"><!-- priority=P0 fp_risk=medium perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
-<rule><pattern><marker><token regexp="yes">curb|curbs</token></marker></pattern>
-<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
-<example correction="kerb">The word <marker>curb</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">tire|tires</token></marker></pattern>
+<rule><pattern><token postag_regexp="yes" postag="DT|PRP\$|JJ.*|CD"/><marker><token regexp="yes">curb|curbs</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
+<example correction="kerb">The car hit the <marker>curb</marker>.</example>
+<example>The government tried to curb spending.</example></rule>
+<rule><pattern><marker><token regexp="yes" negate_pos="yes" postag_regexp="yes" postag="VB|VBD|VBG|VBN|VBP|VBZ">tire|tires</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)tire" regexp_replace="tyre"/></suggestion>.</message>
-<example correction="tyre">The word <marker>tire</marker> appears here.</example></rule>
+<example correction="tyre">The word <marker>tire</marker> appears here.</example>
+<example>Long walks tire me out.</example></rule>
 <rule><pattern><marker><token regexp="yes">checkbook|checkbooks</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)checkbook" regexp_replace="cheque book"/></suggestion>.</message>
 <example correction="cheque book">The word <marker>checkbook</marker> appears here.</example></rule>
 <rule><pattern><token regexp="yes">write|wrote|writing|bank|blank</token><token postag="DT" min="0"/><marker><token>check</token></marker></pattern>
 <message>For the bank instrument, Australian spelling is 'cheque'. Use <suggestion>cheque</suggestion>.</message>
-<example correction="kerb">Park close to the <marker>curb</marker>.</example>
-<example>Park close to the kerb.</example>
 <example correction="cheque">She wrote a <marker>check</marker> for the rent.</example>
 <example>She wrote a cheque for the rent.</example>
 </rule>

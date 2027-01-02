@@ -91,15 +91,6 @@
       <example>Le dije que viniera a las cinco.</example>
       <example>La vi ayer en el mercado.</example>
     </rule>
-    <!-- P0 fp=low perf=trigger-indexed cheap picky_only=no -->
-    <rule id="ES_ENTRE_TU_Y_YO" name="entre tú y yo">
-      <pattern><marker><token>entre</token><token>tú</token><token>y</token><token>yo</token></marker></pattern>
-      <message>Tras preposición: «entre ti y mí». <suggestion>entre ti y mí</suggestion></message>
-      <example correction="Entre ti y mí"><marker>Entre tú y yo</marker>, no me convence.</example>
-      <example correction="entre ti y mí">Esto queda <marker>entre tú y yo</marker>.</example>
-      <example>Entre ti y mí, no me convence.</example>
-      <example>Tú y yo iremos juntos.</example>
-    </rule>
     <!-- P0 fp=med perf=trigger-indexed cheap picky_only=no -->
     <rule id="ES_PRONOMBRE_TRAS_PREP" name="con/sin/para/por + tú/yo">
       <pattern><token regexp="yes">con|sin|para|por</token><marker><token regexp="yes">tú|yo</token></marker></pattern>
@@ -543,7 +534,7 @@
       <example>No vino; sin embargo, el plan funcionó.</example>
     </rule>
     <!-- Added proofreading: sentence without final punctuation -->
-    <rule id="ES_PUNTO_FINAL" name="falta de punto final">
+    <rule id="ES_PUNTO_FINAL" name="falta de punto final" tags="picky">
       <pattern><marker><token postag="SENT_END" regexp="yes">[A-Za-zÀ-ÿ0-9].*</token></marker></pattern>
       <message>Probablemente falta el punto final. <suggestion><match no="1"/>.</suggestion></message>
       <example correction="sábado.">María y Juan fueron a comprar margaritas el <marker>sábado</marker></example>

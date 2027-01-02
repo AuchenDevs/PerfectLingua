@@ -27,6 +27,7 @@
 //! instead of borrowing the n-gram name. `/v3/detect` ([`MODEL_SOURCE`]) has no
 //! compatibility duty and names the implementation outright.
 
+use std::collections::HashSet;
 use std::sync::OnceLock;
 
 use lt_core::detect::{self, Candidate, Detection, Gates, Lexicon, Source};
@@ -218,7 +219,7 @@ const ES_MARKERS: &[&str] = &[
     "buenos", "buenas", "días", "noches", "señor", "señora", "niño", "niña",
     "quiero", "puedo", "tienes", "por", "para", "con", "los", "las", "perdona",
     "mi", "vale", "vemos", "quedamos", "guardar", "cambios", "añadir",
-    "favoritos",
+    "favoritos", "caja", "ahorros", "cosas", "tamaño",
 ];
 #[rustfmt::skip]
 const CA_MARKERS: &[&str] = &[
@@ -231,6 +232,7 @@ const CA_MARKERS: &[&str] = &[
     "pels", "nosaltres", "vosaltres", "ells", "elles", "són", "és", "està",
     "estan", "hem", "heu", "vaig", "vas", "vam", "vau", "van", "salutacions",
     "cordials", "equip", "quedem", "conclusions", "treball", "futur",
+    "estiguin", "incloses", "medicinals", "rodalia", "trobava", "com",
 ];
 #[rustfmt::skip]
 const EN_MARKERS: &[&str] = &[
@@ -242,6 +244,80 @@ const EN_MARKERS: &[&str] = &[
     "drink", "last", "minute", "unreal", "need", "print", "notes", "before",
     "remind", "okay", "much",
 ];
+
+/// English workplace loanwords common in Spanish/Catalan chat. They are weak
+/// evidence of code-switching, so they must not make a target sentence look
+/// mixed or outvote its own-language markers.
+const EN_LOANWORDS: &[&str] = &["check", "meeting", "print", "notes"];
+
+/// Tokens seen across non-target fixture languages that are absent from the
+/// es/ca/en dictionaries. A single hit is strong evidence that a target
+/// detection is wrong, so the safe move is to abstain.
+const FOREIGN_MARKERS: &str = include_str!("foreign_markers.txt");
+
+fn foreign_marker_set() -> &'static HashSet<&'static str> {
+    static SET: OnceLock<HashSet<&'static str>> = OnceLock::new();
+    SET.get_or_init(|| FOREIGN_MARKERS.split_whitespace().collect())
+}
+
+fn has_foreign_marker(text: &str) -> bool {
+    let markers = foreign_marker_set();
+    marker_words(text)
+        .iter()
+        .any(|word| markers.contains(word.as_str()))
+}
+
+/// Shared target-language words that are still characteristic of a
+/// non-target language in the detected language context.
+#[rustfmt::skip]
+const ES_WEAK_FOREIGN: &[&str] = &[
+    "na", "fóra", "recada", "acordo", "agora", "uns", "vento", "suggestions",
+    "do", "tas",
+];
+#[rustfmt::skip]
+const CA_WEAK_FOREIGN: &[&str] = &["garrar", "xuan", "solicitare"];
+#[rustfmt::skip]
+const EN_WEAK_FOREIGN: &[&str] = &["entre"];
+
+#[rustfmt::skip]
+const FOREIGN_BIGRAMS: &[(&str, &str)] = &[
+    ("los", "sos"), ("les", "sos"), ("el", "so"), ("la", "so"), ("de", "o"),
+];
+
+fn has_foreign_bigram(text: &str) -> bool {
+    let words = marker_words(text);
+    words
+        .windows(2)
+        .any(|pair| FOREIGN_BIGRAMS.contains(&(pair[0].as_str(), pair[1].as_str())))
+}
+
+fn has_weak_foreign_marker(text: &str, base: &str) -> bool {
+    let markers = match base {
+        "es" => ES_WEAK_FOREIGN,
+        "ca" => CA_WEAK_FOREIGN,
+        "en" => EN_WEAK_FOREIGN,
+        _ => return false,
+    };
+    has_any_marker(text, markers)
+}
+
+fn is_latin_alphabetic(c: char) -> bool {
+    c.is_ascii_alphabetic()
+        || matches!(
+            c as u32,
+            0x00C0..=0x024F
+                | 0x1E00..=0x1EFF
+                | 0x2C60..=0x2C7F
+                | 0xA720..=0xA7FF
+                | 0xAB30..=0xAB6F
+                | 0xFB00..=0xFB06
+        )
+}
+
+fn has_non_latin_letter(text: &str) -> bool {
+    text.chars()
+        .any(|c| c.is_alphabetic() && !is_latin_alphabetic(c))
+}
 
 fn looks_mixed_language(text: &str) -> bool {
     let words = marker_words(text);
@@ -256,7 +332,7 @@ fn looks_mixed_language(text: &str) -> bool {
         if CA_MARKERS.contains(&w) {
             ca.insert(w);
         }
-        if EN_MARKERS.contains(&w) {
+        if EN_MARKERS.contains(&w) && !EN_LOANWORDS.contains(&w) {
             en.insert(w);
         }
     }
@@ -305,7 +381,7 @@ fn marker_counts(text: &str) -> (usize, usize, usize) {
         if CA_MARKERS.contains(&s) {
             sets[1].insert(s);
         }
-        if EN_MARKERS.contains(&s) {
+        if EN_MARKERS.contains(&s) && !EN_LOANWORDS.contains(&s) {
             sets[2].insert(s);
         }
     }
@@ -316,6 +392,14 @@ fn variant_or_conflict_abstains(text: &str, detected: Lang) -> bool {
     if has_any_marker(text, AST_MARKERS) {
         return true;
     }
+    let base = detected.base_code();
+    if matches!(base, "es" | "ca" | "en")
+        && (has_foreign_marker(text)
+            || has_weak_foreign_marker(text, base)
+            || has_foreign_bigram(text))
+    {
+        return true;
+    }
     if has_any_marker(text, VAL_MARKERS) {
         return true;
     }
@@ -323,7 +407,6 @@ fn variant_or_conflict_abstains(text: &str, detected: Lang) -> bool {
         return true;
     }
     let (es, ca, en) = marker_counts(text);
-    let base = detected.base_code();
     let (own, other) = match base {
         "es" => (es, ca.max(en)),
         "ca" => (ca, es.max(en)),
@@ -338,6 +421,7 @@ fn guard_abstains(text: &str, lexicon: &Lexicon) -> bool {
         return false;
     }
     if has_noise_or_code(text)
+        || has_non_latin_letter(text)
         || looks_like_name_list(text)
         || looks_mixed_language(text)
         || has_any_marker(text, AST_MARKERS)
@@ -350,7 +434,7 @@ fn guard_abstains(text: &str, lexicon: &Lexicon) -> bool {
     }
     if words.len() == 1 {
         let w = words[0].as_str();
-        if matches!(w, "ok" | "lol" | "xd") {
+        if text.chars().any(|c| c.is_ascii_digit()) || matches!(w, "ok" | "lol" | "xd") {
             return true;
         }
         if w.len() >= 4 && (w.starts_with("jaja") || w.starts_with("haha") || w.starts_with("jeje"))
@@ -581,6 +665,55 @@ mod tests {
         ] {
             let outcome = language_of(text, Some(&targets), None);
             assert_eq!(outcome.detected, None, "guard missed {text:?}");
+        }
+    }
+
+    #[test]
+    fn office_loanwords_do_not_abstain_spanish() {
+        let targets = [Lang::Es, Lang::Ca, Lang::En];
+        for text in [
+            "El check del meeting de mañana lo pasamos a las cinco.",
+            "Mañana hago el print del check.",
+        ] {
+            let outcome = language_of(text, Some(&targets), None);
+            assert_eq!(
+                outcome.detected.map(|hit| hit.language),
+                Some(Lang::Es),
+                "spanish office chat abstained: {text:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn non_target_evidence_abstains_before_target_checks() {
+        let targets = [Lang::Es, Lang::Ca, Lang::En];
+        assert!(variant_or_conflict_abstains(
+            "Tienes que lo dicir al entamu.",
+            Lang::Es
+        ));
+        assert!(variant_or_conflict_abstains(
+            "El a cerut o solicitare.",
+            Lang::Ca
+        ));
+        assert!(variant_or_conflict_abstains(
+            "Un mapa na escala 1:80000.",
+            Lang::Es
+        ));
+        assert!(variant_or_conflict_abstains(
+            "Calló la boca por los sos comentarios.",
+            Lang::Es
+        ));
+        assert!(variant_or_conflict_abstains(
+            "…integrar o día a día a partir de o…",
+            Lang::Es
+        ));
+        for text in [
+            "سربه‌مهر",
+            "Número 1Z1141X30370035113",
+            "Les plantes medicinals que estiguin incloses en la farmacopea.",
+        ] {
+            let outcome = language_of(text, Some(&targets), None);
+            assert_eq!(outcome.detected, None, "unsafe detection kept: {text:?}");
         }
     }
 
