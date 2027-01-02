@@ -99,11 +99,13 @@ pub struct AppState {
     /// Optional deployment allowlist from `LT_LANGUAGES` (comma-separated
     /// canonical long codes). `None` keeps the full vendored language set.
     allowed: Option<Vec<String>>,
+    /// Cached `LT_MAX_ENGINES` value, read once at startup.
+    cache_cap: usize,
 }
 
 struct CachedEngine {
     engine: Arc<Engine>,
-    used_at: u64,
+    used_at: AtomicU64,
 }
 
 /// How many language engines to keep in memory at once.
@@ -284,6 +286,7 @@ impl AppState {
             build_locks: Mutex::new(HashMap::new()),
             used: AtomicU64::new(0),
             allowed,
+            cache_cap: cache_cap(),
         })
     }
 
@@ -375,19 +378,14 @@ impl AppState {
                 "{long_code} is not a language code known to PerfectLingua."
             ));
         };
+        let cache_cap = self.cache_cap;
 
-        {
+        if cache_cap > 0 {
             let engines = self.engines.read().expect("engines lock");
             if let Some(cached) = engines.get(&long_code) {
                 let engine = Arc::clone(&cached.engine);
-                drop(engines);
                 let stamp = self.used.fetch_add(1, Ordering::Relaxed) + 1;
-                self.engines
-                    .write()
-                    .expect("engines lock")
-                    .get_mut(&long_code)
-                    .expect("just read it")
-                    .used_at = stamp;
+                cached.used_at.store(stamp, Ordering::Relaxed);
                 return Ok((long_code, engine));
             }
         }
@@ -401,8 +399,10 @@ impl AppState {
                 .clone();
             let _build = lock.lock().expect("build lock");
             // Re-check after waiting: a concurrent request may have built it.
-            if let Some(cached) = self.engines.read().expect("engines lock").get(&long_code) {
-                return Ok((long_code, Arc::clone(&cached.engine)));
+            if cache_cap > 0 {
+                if let Some(cached) = self.engines.read().expect("engines lock").get(&long_code) {
+                    return Ok((long_code, Arc::clone(&cached.engine)));
+                }
             }
             if let Some(error) = self.failed.read().expect("failed lock").get(&long_code) {
                 return Err(error.clone());
@@ -430,26 +430,28 @@ impl AppState {
             };
             let engine = Arc::new(built);
 
-            let mut engines = self.engines.write().expect("engines lock");
-            if engines.len() >= cache_cap().max(1) {
-                // Evict the least recently used. With the cap at 0 the map never
-                // fills and every check builds its own engine.
-                if let Some(evicted) = engines
-                    .iter()
-                    .min_by_key(|(_, cached)| cached.used_at)
-                    .map(|(key, _)| key.clone())
-                {
-                    engines.remove(&evicted);
+            if cache_cap > 0 {
+                let mut engines = self.engines.write().expect("engines lock");
+                if engines.len() >= cache_cap {
+                    // Evict the least recently used. With the cap at 0 the cache
+                    // is bypassed and every check builds its own engine.
+                    if let Some(evicted) = engines
+                        .iter()
+                        .min_by_key(|(_, cached)| cached.used_at.load(Ordering::Relaxed))
+                        .map(|(key, _)| key.clone())
+                    {
+                        engines.remove(&evicted);
+                    }
                 }
+                let stamp = self.used.fetch_add(1, Ordering::Relaxed) + 1;
+                engines.insert(
+                    long_code.clone(),
+                    CachedEngine {
+                        engine: Arc::clone(&engine),
+                        used_at: AtomicU64::new(stamp),
+                    },
+                );
             }
-            let stamp = self.used.fetch_add(1, Ordering::Relaxed) + 1;
-            engines.insert(
-                long_code.clone(),
-                CachedEngine {
-                    engine: Arc::clone(&engine),
-                    used_at: stamp,
-                },
-            );
             Ok((long_code, engine))
         }
     }
@@ -481,6 +483,7 @@ impl AppState {
             build_locks: Mutex::new(HashMap::new()),
             used: AtomicU64::new(0),
             allowed: parse_allowed_languages().unwrap_or(None),
+            cache_cap: cache_cap(),
         }
     }
 }
@@ -836,20 +839,24 @@ async fn check_impl(
     // language at confidence 1.0 with no source, and the fixture gate carries
     // the divergence (`check_data`, where Java answers `nl` for a request
     // checked as `en-US`).
-    let restrict_languages: Option<Vec<Lang>> =
-        state.allowed_codes().map(|_| state.servable_languages());
-    let auto_gates = if restrict_languages.is_some() {
-        let defaults = Gates::default();
-        Some(Gates {
-            min_chars: 6,
-            min_confidence: 0.30,
-            ..defaults
-        })
+    let restrict_languages: Option<Vec<Lang>> = if auto {
+        state.allowed_codes().map(|_| state.servable_languages())
     } else {
         None
     };
-    let outcome = auto.then(|| detect::language_of(&text, restrict_languages.as_deref(), auto_gates.as_ref()));
+    // Zero-false-positive policy: auto detection uses the calibrated default
+    // gates (20 chars / 0.60 confidence) on every surface, including when an
+    // allowlist is configured. The old 6/0.30 deployed gates accepted short
+    // noisy and wrong-language text too readily.
+    let auto_gates: Option<Gates> = None;
+    let outcome = auto.then(|| {
+        detect::language_of_for_check(&text, restrict_languages.as_deref(), auto_gates.as_ref())
+    });
     let detected = outcome.as_ref().and_then(|outcome| outcome.detected);
+    // If auto detection abstained, do not check the text against the en-US fallback:
+    // that silently produces wrong-language matches. Keep the LT-compatible
+    // response shape (fallback code, confidence 0, null source) but return no matches.
+    let abstained_auto = auto && detected.is_none();
 
     // The language the check itself runs in. LT
     // `TextChecker.detectLanguageOfString` (`:1002-1031`): detection decides it,
@@ -927,6 +934,23 @@ async fn check_impl(
             ),
         );
     };
+    if abstained_auto {
+        let name = language_display_name(lang, &long_code);
+        let detected_json = detected_language_json(&long_code, lang, outcome.as_ref());
+        return (
+            StatusCode::OK,
+            Json(check_response_json(
+                &state,
+                name,
+                &long_code,
+                detected_json,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+            )),
+        )
+            .into_response();
+    }
     let Ok((long_code, engine)) = state.engine(&long_code) else {
         return fail(
             StatusCode::NOT_IMPLEMENTED,
@@ -971,8 +995,28 @@ async fn check_impl(
 
     let name = language_display_name(lang, &long_code);
     let detected_json = detected_language_json(&long_code, lang, outcome.as_ref());
+    let response = check_response_json(
+        &state,
+        name,
+        &long_code,
+        detected_json,
+        matches,
+        sentence_ranges(&text, &result, utf8_offsets),
+        extended_sentence_ranges(&text, &result, lang, utf8_offsets),
+    );
+    (StatusCode::OK, Json(response)).into_response()
+}
 
-    let response = json!({
+fn check_response_json(
+    state: &AppState,
+    name: &str,
+    long_code: &str,
+    detected_json: Value,
+    matches: Vec<Value>,
+    sentence_ranges: Vec<Value>,
+    extended_sentence_ranges: Vec<Value>,
+) -> Value {
+    json!({
         "software": {
             "name": SOFTWARE_NAME,
             "version": state.version,
@@ -990,10 +1034,9 @@ async fn check_impl(
             "detectedLanguage": detected_json,
         },
         "matches": matches,
-        "sentenceRanges": sentence_ranges(&text, &result, utf8_offsets),
-        "extendedSentenceRanges": extended_sentence_ranges(&text, &result, lang, utf8_offsets),
-    });
-    (StatusCode::OK, Json(response)).into_response()
+        "sentenceRanges": sentence_ranges,
+        "extendedSentenceRanges": extended_sentence_ranges,
+    })
 }
 
 /// The `language.detectedLanguage` object.
@@ -2224,6 +2267,12 @@ mod tests {
         // the fallback, which is what LT does too (`parseLanguage("en")`)
         assert_eq!(value["language"]["code"], "en-US");
         assert_eq!(detected["code"], "en-US");
+        assert!(value["matches"].as_array().unwrap().is_empty());
+        assert!(value["sentenceRanges"].as_array().unwrap().is_empty());
+        assert!(value["extendedSentenceRanges"]
+            .as_array()
+            .unwrap()
+            .is_empty());
     }
 
     /// An explicit language must not be second-guessed: no detection, so
@@ -2601,5 +2650,26 @@ mod tests {
         .await;
         assert_eq!(status, StatusCode::OK);
         assert!(headers.get("access-control-allow-origin").is_none());
+    }
+    #[tokio::test]
+    async fn auto_abstention_does_not_build_or_require_fallback_engine() {
+        let state = Arc::new(AppState {
+            version: "test".to_string(),
+            build_date: "test".to_string(),
+            allow_origin: None,
+            engines: RwLock::new(BTreeMap::new()),
+            failed: RwLock::new(BTreeMap::new()),
+            build_locks: Mutex::new(HashMap::new()),
+            used: AtomicU64::new(0),
+            allowed: Some(vec!["ca-ES".to_string()]),
+            cache_cap: 8,
+        });
+        let router = router(state);
+        let body = serde_urlencoded::to_string([("text", "Hej."), ("language", "auto")]).unwrap();
+        let (status, value) = send(router, "POST", "/v2/check", &body).await;
+        assert_eq!(status, StatusCode::OK, "response: {value}");
+        assert_eq!(value["language"]["detectedLanguage"]["confidence"], 0.0);
+        assert!(value["matches"].as_array().unwrap().is_empty());
+        assert!(value["sentenceRanges"].as_array().unwrap().is_empty());
     }
 }

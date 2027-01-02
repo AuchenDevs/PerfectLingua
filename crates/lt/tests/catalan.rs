@@ -73,7 +73,7 @@ fn engine_with_rules_today(
         .ok()
 }
 
-/// Stage-3h state: all Catalan stages are wired — 9,492 active XML rules
+/// Stage-3h state: all Catalan stages are wired — 9,491 active XML rules
 /// for ca-ES, 9,452 for ca-ES-valencia and 9,428 for ca-ES-balear, 2,015
 /// disambiguation rules, and `compile_failures()` = 0 / 0 / 0. The
 /// stage-3 XML-referenced filter classes are all mapped (see
@@ -87,7 +87,7 @@ fn catalan_engine_state_stage3h() {
         eprintln!("skipping: no vendored data");
         return;
     };
-    assert_eq!(ca.active_rule_count(), 9492);
+    assert_eq!(ca.active_rule_count(), 9491);
     assert_eq!(ca.disambig_rule_count(), 2015);
     assert_eq!(ca.skipped_counts().filters, 0);
     assert!(

@@ -9,6 +9,7 @@
 use lt_data::PathExt as _;
 
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
 use lt_core::{
@@ -7428,9 +7429,22 @@ impl Pipeline {
         disabled_categories: &HashSet<&str>,
         enabled_categories: &HashSet<&str>,
     ) -> HashSet<&'a str> {
+        // Only these six ids are consumed by the Catalan match filter; avoid
+        // allocating/scanning every active rule for each Catalan check.
+        const NEEDED: &[&str] = &[
+            "APOSTROF_RECTE",
+            "APOSTROF_TIPOGRAFIC",
+            "DIACRITICS_TRADITIONAL_RULES",
+            "EXIGEIX_ACCENTUACIO_GENERAL",
+            "EXIGEIX_ACCENTUACIO_VALENCIANA",
+            "EXIGEIX_POSSESSIUS_U",
+        ];
         let mut ids: HashSet<&'a str> = HashSet::new();
         for rule in compiled_rules {
             let id = rule.rule_id.as_str();
+            if !NEEDED.contains(&id) {
+                continue;
+            }
             let explicitly_enabled = enabled_rules.contains(id);
             if !rule.category_default_on && !explicitly_enabled {
                 continue;
@@ -10619,7 +10633,7 @@ impl Pipeline {
         if self.lang == crate::Lang::En {
             matches = crate::matchfilters::english_filter_rule_matches(matches, text);
         }
-        if self.lang == crate::Lang::Ca {
+        if self.lang == crate::Lang::Ca && !matches.is_empty() {
             // `LanguageDependentRuleMatchFilter` → `Catalan.filterRuleMatches`
             // (`adjustCatalanMatch`), before `CleanOverlappingFilter`.
             // `enabledRules` = `RuleSet.allRuleIds()` of the *active* rules.
@@ -10657,7 +10671,9 @@ impl Pipeline {
             );
         }
 
-        matches.sort_by_key(|m| (m.range.start, m.rule_id.clone()));
+        matches.sort_by(|a, b| {
+            (a.range.start, a.rule_id.as_str()).cmp(&(b.range.start, b.rule_id.as_str()))
+        });
         Ok(CheckResult::new(text, sentences, matches))
     }
 
@@ -16263,6 +16279,40 @@ const PARALLEL_MAX_THREADS: usize = 8;
 /// Map `0..n` to results in parallel chunks for long inputs, preserving the
 /// index order (`f` must be deterministic; the pipeline's post-filters see
 /// the same sequence as the sequential loop).
+static FANOUT_ACTIVE: AtomicUsize = AtomicUsize::new(0);
+
+struct FanoutSlot;
+
+impl FanoutSlot {
+    fn acquire() -> Option<Self> {
+        let cores = std::thread::available_parallelism()
+            .map(|value| value.get())
+            .unwrap_or(1);
+        let max = (cores / cores.min(PARALLEL_MAX_THREADS)).max(1);
+        let mut active = FANOUT_ACTIVE.load(Ordering::Relaxed);
+        loop {
+            if active >= max {
+                return None;
+            }
+            match FANOUT_ACTIVE.compare_exchange_weak(
+                active,
+                active + 1,
+                Ordering::Acquire,
+                Ordering::Relaxed,
+            ) {
+                Ok(_) => return Some(FanoutSlot),
+                Err(actual) => active = actual,
+            }
+        }
+    }
+}
+
+impl Drop for FanoutSlot {
+    fn drop(&mut self) {
+        FANOUT_ACTIVE.fetch_sub(1, Ordering::Release);
+    }
+}
+
 fn map_sentences<R: Send>(n: usize, f: impl Fn(usize) -> R + Sync) -> Vec<R> {
     if n < PARALLEL_MIN_SENTENCES {
         return (0..n).map(&f).collect();
@@ -16275,6 +16325,9 @@ fn map_sentences<R: Send>(n: usize, f: impl Fn(usize) -> R + Sync) -> Vec<R> {
     if threads <= 1 {
         return (0..n).map(&f).collect();
     }
+    let Some(_slot) = FanoutSlot::acquire() else {
+        return (0..n).map(&f).collect();
+    };
     let chunk = n.div_ceil(threads);
     let mut slots: Vec<Option<R>> = (0..n).map(|_| None).collect();
     std::thread::scope(|scope| {

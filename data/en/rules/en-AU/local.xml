@@ -26,6 +26,24 @@
 <example>Fishing licences are sold at the counter.</example>
 </rule>
 </rulegroup>
+<rulegroup id="AU_DRIVER_LICENCE" name="drivers license -&gt; driver licence">
+<rule><pattern><marker><token>drivers</token><token regexp="yes" negate_pos="yes" postag_regexp="yes" postag="VB|VBD|VBG|VBN|VBP|VBZ">licen[cs]e</token></marker></pattern>
+<message>In Australian English the noun is spelled with a 'c'; write 'driver licence' or 'driver's licence'.</message>
+<suggestion>driver licence</suggestion>
+<suggestion>driver's licence</suggestion>
+<example correction="driver licence|driver's licence">He has a <marker>drivers license</marker>.</example>
+<example>He has a driver licence.</example>
+<example>He has a driver's licence.</example>
+<example>Several drivers license their cars in this state.</example>
+</rule>
+</rulegroup>
+<rule id="AU_ALOT" name="alot -&gt; a lot">
+<pattern><marker><token case_sensitive="yes">alot</token></marker></pattern>
+<message>Write 'a lot' as two words.</message>
+<suggestion>a lot</suggestion>
+<example correction="a lot">I have <marker>alot</marker> of work.</example>
+<example>I have a lot of work.</example>
+</rule>
 <rulegroup id="AU_LICENSE_VERB" name="licence as verb -&gt; license"><!-- priority=P0 fp_risk=low perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
 <rule><pattern><token postag_regexp="yes" postag="TO|MD"/><marker><token>licence</token></marker></pattern>
 <message>In Australian English the verb is spelled with an 's'. Use <suggestion>license</suggestion>.</message>
@@ -64,22 +82,37 @@
 </rule>
 </rulegroup>
 <rulegroup id="AU_KERB_TYRE_CHEQUE" name="curb/tire/check -&gt; kerb/tyre/cheque"><!-- priority=P0 fp_risk=medium perf_class=B picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
-<rule><pattern><marker><token regexp="yes">curb|curbs</token></marker></pattern>
-<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
-<example correction="kerb">The word <marker>curb</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">tire|tires</token></marker></pattern>
+<rule><antipattern><token regexp="yes">this|that</token><token>curbs</token></antipattern><pattern><token postag_regexp="yes" postag="DT|PRP\$|JJ.*|CD"/><marker><token regexp="yes">curb|curbs</token></marker></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
+<example correction="kerb">The car hit the <marker>curb</marker>.</example>
+<example>The government tried to curb spending.</example>
+<example>This curbs inflation.</example></rule>
+<rule><pattern><marker><token regexp="yes" negate_pos="yes" postag_regexp="yes" postag="VB|VBD|VBG|VBN|VBP|VBZ">tire|tires</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)tire" regexp_replace="tyre"/></suggestion>.</message>
-<example correction="tyre">The word <marker>tire</marker> appears here.</example></rule>
+<example correction="tyre">The word <marker>tire</marker> appears here.</example>
+<example>Long walks tire me out.</example></rule>
 <rule><pattern><marker><token regexp="yes">checkbook|checkbooks</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)checkbook" regexp_replace="cheque book"/></suggestion>.</message>
 <example correction="cheque book">The word <marker>checkbook</marker> appears here.</example></rule>
-<rule><pattern><token regexp="yes">write|wrote|writing|bank|blank</token><token postag="DT" min="0"/><marker><token>check</token></marker></pattern>
+<rule><antipattern><token regexp="yes">write|wrote|writing</token><token postag_regexp="yes" postag="DT|PRP\$" min="0"/><token>check</token><token postag_regexp="yes" postag="NN(:.*)?|NNS"><exception regexp="yes">yesterday|today|tomorrow|tonight</exception></token></antipattern><pattern><token regexp="yes">write|wrote|writing|bank|blank</token><token postag_regexp="yes" postag="DT|PRP\$" min="0"/><marker><token>check</token></marker></pattern>
 <message>For the bank instrument, Australian spelling is 'cheque'. Use <suggestion>cheque</suggestion>.</message>
-<example correction="kerb">Park close to the <marker>curb</marker>.</example>
-<example>Park close to the kerb.</example>
 <example correction="cheque">She wrote a <marker>check</marker> for the rent.</example>
 <example>She wrote a cheque for the rent.</example>
+<example correction="cheque">I wrote a <marker>check</marker> Monday.</example>
+<example correction="cheque">I wrote a <marker>check</marker> yesterday.</example>
+<example correction="cheque">The bank <marker>check</marker> cleared.</example>
+<example>We are writing check scripts for the parser.</example>
+<example>We are writing our check scripts for the parser.</example>
+<example>We are writing check software.</example>
+<example correction="cheque">I am writing my <marker>check</marker> for the rent.</example>
 </rule>
+<rule><pattern><token postag="SENT_START"/><marker><token regexp="yes">curbs</token></marker><token postag_regexp="yes" postag="V.*|MD"/></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curbs" regexp_replace="kerbs"/></suggestion>.</message>
+<example correction="Kerbs"><marker>Curbs</marker> protect pedestrians.</example></rule>
+<rule><pattern><token postag_regexp="yes" postag="NN.*"/><marker><token regexp="yes">curb|curbs</token></marker><token regexp="yes">is|are|was|were|has|have|had|can|could|may|might|must|should|will|would|[.,;:!?]</token></pattern>
+<message>Australian spelling differs here. Use <suggestion><match no="2" regexp_match="(?i)curb" regexp_replace="kerb"/></suggestion>.</message>
+<example correction="kerb">Park near the road <marker>curb</marker>.</example>
+<example>The law curbs the power of unions.</example></rule>
 </rulegroup>
 </category>
 <category id="TYPOS" name="Possible Typo" type="inconsistency">
@@ -125,9 +158,10 @@
 <rule><pattern><marker><token regexp="yes">honor|honors|honored</token></marker></pattern>
 <message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)honor" regexp_replace="honour"/></suggestion>.</message>
 <example correction="honour">The word <marker>honor</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">labor|labors</token></marker></pattern>
+<rule><antipattern><token case_sensitive="yes">Labor</token><token case_sensitive="yes">Party</token></antipattern><pattern><marker><token regexp="yes">labor|labors</token></marker></pattern>
 <message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)labor" regexp_replace="labour"/></suggestion>.</message>
-<example correction="labour">The word <marker>labor</marker> appears here.</example></rule>
+<example correction="labour">The word <marker>labor</marker> appears here.</example>
+<example>The Labor Party won the election.</example></rule>
 <rule><pattern><marker><token regexp="yes">humor</token></marker></pattern>
 <message>Australian spelling uses '-our' in this word. Use <suggestion><match no="1" regexp_match="(?i)humor" regexp_replace="humour"/></suggestion>.</message>
 <example correction="humour">The word <marker>humor</marker> appears here.</example></rule>
@@ -233,10 +267,15 @@
 <rulegroup id="AU_GREY_MISC" name="gray/pajamas/skeptical etc -&gt; grey/pyjamas/sceptical"><!-- priority=P1 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
 <rule><pattern><marker><token regexp="yes">gray|grays</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)gray" regexp_replace="grey"/></suggestion>.</message>
-<example correction="grey">The word <marker>gray</marker> appears here.</example></rule>
+<example correction="grey">The word <marker>gray</marker> appears here.</example>
+<example correction="grey">The sky was <marker>gray</marker> all morning.</example>
+<example>The sky was grey all morning.</example>
+<example>The High Court delivered judgment on 1 May.</example></rule>
 <rule><pattern><marker><token regexp="yes">pajamas</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)pajamas" regexp_replace="pyjamas"/></suggestion>.</message>
-<example correction="pyjamas">The word <marker>pajamas</marker> appears here.</example></rule>
+<example correction="pyjamas">The word <marker>pajamas</marker> appears here.</example>
+<example correction="pyjamas">He wore striped <marker>pajamas</marker>.</example>
+<example>He wore striped pyjamas.</example></rule>
 <rule><pattern><marker><token regexp="yes">mustache|mustaches</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)mustache" regexp_replace="moustache"/></suggestion>.</message>
 <example correction="moustache">The word <marker>mustache</marker> appears here.</example></rule>
@@ -258,14 +297,6 @@
 <rule><pattern><marker><token regexp="yes">acknowledgment|acknowledgments</token></marker></pattern>
 <message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)acknowledgment" regexp_replace="acknowledgement"/></suggestion>.</message>
 <example correction="acknowledgement">The word <marker>acknowledgment</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">judgment|judgments</token></marker></pattern>
-<message>Australian spelling differs here. Use <suggestion><match no="1" regexp_match="(?i)judgment" regexp_replace="judgement"/></suggestion>.</message>
-<example correction="judgement">The word <marker>judgment</marker> appears here.</example>
-<example correction="grey">The sky was <marker>gray</marker> all morning.</example>
-<example>The sky was grey all morning.</example>
-<example correction="pyjamas">He wore striped <marker>pajamas</marker>.</example>
-<example>He wore striped pyjamas.</example>
-</rule>
 </rulegroup>
 <rulegroup id="AU_AE_OE" name="anemia/estrogen/diarrhea -&gt; anaemia/oestrogen/diarrhoea"><!-- priority=P1 fp_risk=low perf_class=A picky_only=false perf_gating: trigger=first-token literal/regex match only (no skip=-1 scan); run only when picky/style tier enabled=false -->
 <rule><pattern><marker><token regexp="yes">anemia|anemic</token></marker></pattern>
@@ -286,7 +317,7 @@
 <rule><pattern><marker><token regexp="yes">pediatric|pediatrics</token></marker></pattern>
 <message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)pediatric" regexp_replace="paediatric"/></suggestion>.</message>
 <example correction="paediatric">The word <marker>pediatric</marker> appears here.</example></rule>
-<rule><pattern><marker><token regexp="yes">maneuver|maneuvers|maneuvered</token></marker></pattern>
+<rule><pattern><marker><token regexp="yes">maneuver|maneuvers</token></marker></pattern>
 <message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)maneuver" regexp_replace="manoeuvre"/></suggestion>.</message>
 <example correction="manoeuvre">The word <marker>maneuver</marker> appears here.</example></rule>
 <rule><pattern><marker><token regexp="yes">hemoglobin</token></marker></pattern>
@@ -297,6 +328,9 @@
 <example correction="paediatric">The <marker>pediatric</marker> ward is upstairs.</example>
 <example>The paediatric ward is upstairs.</example>
 </rule>
+<rule><pattern><marker><token regexp="yes">maneuvered</token></marker></pattern>
+<message>Australian spelling retains the 'ae'/'oe' digraph in this word. Use <suggestion><match no="1" regexp_match="(?i)maneuvered" regexp_replace="manoeuvred"/></suggestion>.</message>
+<example correction="manoeuvred">They <marker>maneuvered</marker> the vehicle into place.</example></rule>
 </rulegroup>
 </category>
 <category id="STYLE" name="Style" type="style">
