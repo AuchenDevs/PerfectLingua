@@ -540,11 +540,13 @@ fn guard_abstains(
         return true;
     }
     if alpha.is_empty() {
-        return true;
+        return !has_non_latin_letter(text);
     }
     if alpha.len() == 1 {
         let w = alpha[0].as_str();
-        if text.chars().any(|c| c.is_ascii_digit()) || matches!(w, "ok" | "lol" | "xd") {
+        if (!has_non_latin_letter(text) && text.chars().any(|c| c.is_ascii_digit()))
+            || matches!(w, "ok" | "lol" | "xd")
+        {
             return true;
         }
         if w.len() >= 4 && (w.starts_with("jaja") || w.starts_with("haha") || w.starts_with("jeje"))
@@ -937,13 +939,21 @@ mod tests {
         }
         for (text, lang) in [
             ("こんにちは、世界。元気ですか。", Lang::Ja),
+            ("今日は2026年1月2日です。", Lang::Ja),
             ("Привет, как у тебя дела сегодня?", Lang::Ru),
+            ("这是2026年的第一场会议。", Lang::Zh),
         ] {
             let outcome = language_of(text, Some(&[lang]), None);
             assert_eq!(
                 outcome.detected.map(|hit| hit.language),
                 Some(lang),
                 "supported non-Latin language rejected: {text:?}"
+            );
+            let check = language_of_for_check(text, Some(&[lang]), None);
+            assert_eq!(
+                check.detected.map(|hit| hit.language),
+                Some(lang),
+                "check entry point rejected non-Latin text: {text:?}"
             );
         }
         for text in ["npm install left-pad", "git status"] {
