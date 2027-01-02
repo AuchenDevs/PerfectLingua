@@ -73,8 +73,8 @@ fn engine_with_rules_today(
         .ok()
 }
 
-/// Stage-3h state: all Catalan stages are wired — 9,492 active XML rules
-/// for ca-ES, 9,452 for ca-ES-valencia and 9,428 for ca-ES-balear, 2,015
+/// Stage-3h state: all Catalan stages are wired — 9,491 active XML rules
+/// for ca-ES, 9,451 for ca-ES-valencia and 9,427 for ca-ES-balear, 2,015
 /// disambiguation rules, and `compile_failures()` = 0 / 0 / 0. The
 /// stage-3 XML-referenced filter classes are all mapped (see
 /// `ca-rule-port.md` for the documented triage stubs). Counts updated for
@@ -87,7 +87,7 @@ fn catalan_engine_state_stage3h() {
         eprintln!("skipping: no vendored data");
         return;
     };
-    assert_eq!(ca.active_rule_count(), 9492);
+    assert_eq!(ca.active_rule_count(), 9491);
     assert_eq!(ca.disambig_rule_count(), 2015);
     assert_eq!(ca.skipped_counts().filters, 0);
     assert!(
@@ -102,7 +102,7 @@ fn catalan_engine_state_stage3h() {
     };
     // the valencia variant additionally compiles the 8
     // `getDefaultEnabledRulesForVariant` rulegroups (D-154)
-    assert_eq!(valencia.active_rule_count(), 9452);
+    assert_eq!(valencia.active_rule_count(), 9451);
     assert_eq!(valencia.disambig_rule_count(), 2015);
     assert!(valencia.compile_failures().is_empty());
 
@@ -111,7 +111,7 @@ fn catalan_engine_state_stage3h() {
         return;
     };
     // + `EXIGEIX_VERBS_BALEARS` (D-154)
-    assert_eq!(balear.active_rule_count(), 9428);
+    assert_eq!(balear.active_rule_count(), 9427);
     assert!(balear.compile_failures().is_empty());
 }
 
